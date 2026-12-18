@@ -1,0 +1,9 @@
+{
+  "package": "Network Dashboard V1.6 \u2014 Copilot Onboarding Export",
+  "created_at": "2026-07-16T20:19:26-07:00",
+  "source": "Stable Platform copied read-only into dedicated export workspace",
+  "node_required": "22.x",
+  "runtime_port_default": 5190,
+  "file_count": 1129,
+  "notes": "Manifest excludes itself. Verification dependencies and generated build output were intentionally removed after staged validation."
+}

@@ -1,0 +1,45 @@
+{
+  "catalog": "PY27 final Order Form",
+  "py27_orderable_skus": 1467,
+  "legacy_model_identities": 583,
+  "coverage_before": {
+    "mapped_legacy_model_identities": 264,
+    "unmapped_legacy_model_identities": 319,
+    "mapped_sellthrough_units": 99780.0,
+    "unmapped_sellthrough_units": 25112.0,
+    "mapped_sellthrough_pct": 79.893
+  },
+  "coverage_after": {
+    "mapped_legacy_model_identities": 471,
+    "unresolved_legacy_model_identities": 1,
+    "excluded_legacy_model_identities": 111,
+    "mapped_sellthrough_units": 118583.0,
+    "unresolved_sellthrough_units": 6309.0,
+    "mapped_sellthrough_pct": 94.9484
+  },
+  "bdm_disposition_counts": {
+    "(blank)": 1,
+    "Comparables on order form, please re-review": 114,
+    "Discontinued": 73,
+    "Map to levo G4 equivalent": 21,
+    "Map to levo r": 15,
+    "Map to new sku model 4.0": 15,
+    "Map to new sku model Vado 4.0": 6,
+    "Map to vado x": 28,
+    "New product no history, map to prior Vado 5.0 6.0": 3,
+    "No new comparable tier exists, map quantities to nearest model": 7,
+    "Not on my27 order form, ignore": 1,
+    "discontinued": 35
+  },
+  "mapping_methods": {
+    "manual_corrected_mapping": 471
+  },
+  "governance": [
+    "Final PY27 order-form SKUs are the only runtime/recommendation/export products",
+    "BDM discontinued and ignore dispositions are excluded",
+    "The single blank BDM disposition remains unresolved and is not silently mapped",
+    "Family/model/tier rank before drivetrain; DI2/AXS/etc is a preference when available",
+    "Color is nonblocking; price is only a secondary tie-breaker",
+    "Explicit BDM routes govern Levo G4, Levo R, Vado X, Vado 4.0, Vado EVO and nearest-tier mappings"
+  ]
+}

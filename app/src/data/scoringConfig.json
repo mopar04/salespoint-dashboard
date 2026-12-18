@@ -1,0 +1,331 @@
+{
+  "programYear": "PY27",
+  "title": "PY27 Audit Review — Presence Observation + BDM-Verified Baseline",
+  "tiers": {
+    "ultra": 8.0,
+    "pro": 6.0
+  },
+  "premiumBikeCutoff": 4000,
+  "mixBands": {
+    "ultra": 80,
+    "pro": 60
+  },
+  "bookingClose": "2026-09-16",
+  "presenceRebate": {
+    "fullAt": 7.0,
+    "zeroAt": 5.0,
+    "maxPct": 5
+  },
+  "eligibilityFloor": [
+    "Credit account in good standing",
+    "Direct Debit enrolled and active"
+  ],
+  "scale": {
+    "1": "None / Significantly Below",
+    "5": "Pro Partner Threshold",
+    "10": "Ultra Partner Standard"
+  },
+  "categories": [
+    {
+      "id": "mix",
+      "name": "Brand & Premium Mix",
+      "weight": 0.3,
+      "blurb": "The clearest signal a store is built to sell Specialized at its best.",
+      "criteria": [
+        {
+          "id": "mix_overall",
+          "name": "Overall Specialized Representation",
+          "weight": 0.25,
+          "gate": true,
+          "anchors": {
+            "1": "25% floor share \u2014 minimum to be a Specialized retailer.",
+            "5": "60% floor share \u2014 Pro Partner threshold.",
+            "10": "80%+ floor share \u2014 Ultra Partner threshold."
+          }
+        },
+        {
+          "id": "mix_bike",
+          "name": "Premium Bike Floor Share ($4,000+)",
+          "weight": 0.2,
+          "gate": true,
+          "anchors": {
+            "1": "<25% of premium ($4k+) bikes are Specialized.",
+            "5": "60% Specialized share \u2014 Pro threshold (2.5% Premium Mix).",
+            "10": "80%+ Specialized share \u2014 Ultra threshold (full 5% Premium Mix)."
+          }
+        },
+        {
+          "id": "mix_equip",
+          "name": "Equipment Category Share",
+          "weight": 0.15,
+          "gate": true,
+          "anchors": {
+            "1": "25% Specialized share across equipment categories.",
+            "5": "60% Specialized share across equipment \u2014 Pro threshold.",
+            "10": "80%+ across each premium equipment category; matches bike share."
+          }
+        },
+        {
+          "id": "mix_npi",
+          "name": "NPI Representation",
+          "weight": 0.15,
+          "gate": true,
+          "anchors": {
+            "1": "<50% of NPI launches booked in trailing 12 months.",
+            "5": "75%+ of NPI launches booked and on floor at launch.",
+            "10": "100% of NPI booked, delivered pre-launch, on floor launch day."
+          }
+        },
+        {
+          "id": "mix_turbo",
+          "name": "Turbo Representation",
+          "weight": 0.15,
+          "gate": true,
+          "anchors": {
+            "1": "Little to no representation of the Turbo line.",
+            "5": "50% Turbo representation; leads ebike floor share with Turbo.",
+            "10": "80%+ Turbo floor share, full Turbo education + Turbo 3 class."
+          }
+        },
+        {
+          "id": "mix_sworks",
+          "name": "S-Works Participation",
+          "weight": 0.1,
+          "gate": true,
+          "anchors": {
+            "1": "Not participating in the S-Works Program.",
+            "5": "Enrolled with full 4-bike floorset; not fully meeting stocking.",
+            "10": "Enrolled, educated team, full inventory per current Sales Program."
+          }
+        }
+      ]
+    },
+    {
+      "id": "presence",
+      "name": "Premium Presence",
+      "weight": 0.25,
+      "blurb": "The in-store experience a rider walks into \u2014 scored on the four Tailwind pillars.",
+      "criteria": [
+        {
+          "id": "pp_interior",
+          "name": "Dealer Interior Environment",
+          "weight": 0.25,
+          "gate": true,
+          "anchors": {
+            "1": "Worn finishes, disorganized layout, Specialized not at entry.",
+            "5": "Functional but not refreshed in 10+ years; no clear hierarchy.",
+            "10": "Refreshed <5 yrs, premium finishes, Specialized featured; community hub."
+          }
+        },
+        {
+          "id": "pp_threshold",
+          "name": "Threshold / Entry Curation",
+          "weight": 0.25,
+          "gate": true,
+          "anchors": {
+            "1": "No premium product in first 10 ft; mismatched/worn fixtures.",
+            "5": "Specialized in entry zone but not hero; dated fixtures, heavy slatwall.",
+            "10": "Specialized hero in first 10 ft; launch story; minimal slatwall."
+          }
+        },
+        {
+          "id": "pp_merch",
+          "name": "Merchandising Storytelling",
+          "weight": 0.25,
+          "gate": false,
+          "anchors": {
+            "1": "High-density bikes 70%+ of floor; no category stories.",
+            "5": "High-density bikes 40-69%; some inconsistent category stories.",
+            "10": "High-density bikes <40%; clear Road/MTB/eMTB/Equipment stories."
+          }
+        },
+        {
+          "id": "pp_service",
+          "name": "Service Center",
+          "weight": 0.25,
+          "gate": true,
+          "anchors": {
+            "1": "Disorganized/unclean; no plans; no Turbo service capability.",
+            "5": "Clean, published plans, appointments; partial Turbo parts.",
+            "10": "Premium center: full Turbo cert, suspension service, stocked parts."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rider",
+      "name": "Rider Experience",
+      "weight": 0.17,
+      "blurb": "What turns a sale into a rider for life \u2014 after the bike leaves the floor.",
+      "criteria": [
+        {
+          "id": "rx_turbo",
+          "name": "Turbo Handover & Activation",
+          "weight": 0.35,
+          "gate": false,
+          "anchors": {
+            "1": "<50% Turbo rider activation rate (trailing 90 days).",
+            "5": "50-89% activation; handover process exists, inconsistent.",
+            "10": "90%+ activation, documented handover, bike registered."
+          }
+        },
+        {
+          "id": "rx_su",
+          "name": "Specialized University",
+          "weight": 0.3,
+          "gate": true,
+          "anchors": {
+            "1": "<25% of staff completed any SU courses (trailing 12 mo).",
+            "5": "25-74% completed required SU online courses.",
+            "10": "75%+ completed SU online + required in-person (OTR/SLC/regional)."
+          }
+        },
+        {
+          "id": "rx_demo",
+          "name": "Demo Center",
+          "weight": 0.25,
+          "gate": true,
+          "anchors": {
+            "1": "Not enrolled, or enrolled with no demo bikes available.",
+            "5": "Demo bikes available; no online booking/routes/follow-up.",
+            "10": "Online booking, suggested routes, post-ride follow-up workflow."
+          }
+        },
+        {
+          "id": "rx_events",
+          "name": "Rider Outreach Events",
+          "weight": 0.1,
+          "gate": false,
+          "anchors": {
+            "1": "Zero clinics/rides/community events (trailing 12 mo).",
+            "5": "1-12 events in trailing 12 months.",
+            "10": "12+ events/yr with Outride promotion + community partnerships."
+          }
+        }
+      ]
+    },
+    {
+      "id": "financial",
+      "name": "Financial Health",
+      "weight": 0.15,
+      "blurb": "Whether the account is run in a way that lets the relationship grow.",
+      "criteria": [
+        {
+          "id": "fh_credit",
+          "name": "Credit Health / Solvency",
+          "weight": 0.6,
+          "gate": false,
+          "anchors": {
+            "1": "Past due 6+ months, or hit 90+ days past due (trailing 12).",
+            "5": "Past due 1-5 months; not exceeding 60 days past due.",
+            "10": "Zero past-due months in trailing 12; reliably pays on time."
+          }
+        },
+        {
+          "id": "fh_turns",
+          "name": "Credit Line Turns (TTM)",
+          "weight": 0.4,
+          "gate": false,
+          "anchors": {
+            "1": "Sell-in (TTM) is less than 1x credit line.",
+            "5": "Sell-in (TTM) is 1-2x credit line.",
+            "10": "Sell-in (TTM) is 2x+ credit line."
+          }
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "name": "Booking Behavior",
+      "weight": 0.08,
+      "blurb": "Only 8% of the score \u2014 but it opens the entire downstream stack.",
+      "criteria": [
+        {
+          "id": "bb_qualified",
+          "name": "Qualified Booking",
+          "weight": 0.6,
+          "gate": true,
+          "anchors": {
+            "1": "Did not book by Sept 16 close, or below qualifying milestone.",
+            "5": "Booked by deadline at >=50% of milestone, equipment alongside.",
+            "10": "Booked by deadline at 100% of milestone, equipment matched."
+          }
+        },
+        {
+          "id": "bb_cancel",
+          "name": "Cancellation Discipline",
+          "weight": 0.4,
+          "gate": false,
+          "anchors": {
+            "1": "Cancelled >10% of booking \u2014 forfeits accelerator eligibility.",
+            "5": "Cancellations 5-10% \u2014 within tolerance, trending up.",
+            "10": "Cancellations <=5%; equipment held alongside bikes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "digital",
+      "name": "Digital Presence",
+      "weight": 0.05,
+      "blurb": "The smallest weight \u2014 but how a premium store shows up before the rider walks in.",
+      "criteria": [
+        {
+          "id": "dp_sconnect",
+          "name": "S-Connect",
+          "weight": 0.4,
+          "gate": true,
+          "anchors": {
+            "1": "Not enrolled, or no data flowing in trailing 90 days.",
+            "5": "Enrolled (S-Connect 2.0) sending data, but gaps/quality issues.",
+            "10": "Enrolled with complete, reliable data across all categories."
+          }
+        },
+        {
+          "id": "dp_website",
+          "name": "Website",
+          "weight": 0.2,
+          "gate": false,
+          "anchors": {
+            "1": "Specialized poorly represented; outdated/broken; inconsistent.",
+            "5": "Well represented, current; execution inconsistent; mobile functional.",
+            "10": "Total package: featured, mobile-optimized, inventory + booking integrated."
+          }
+        },
+        {
+          "id": "dp_social",
+          "name": "Social",
+          "weight": 0.2,
+          "gate": false,
+          "anchors": {
+            "1": "Inactive/inconsistent (<1 post/wk); Specialized rarely featured.",
+            "5": "2-4 posts/wk; Specialized in 25-50%; replies within 48h.",
+            "10": "4+ posts/wk across channels; 50%+ bike content; growing followers."
+          }
+        },
+        {
+          "id": "dp_crm",
+          "name": "Digital Outreach (CRM)",
+          "weight": 0.13,
+          "gate": false,
+          "anchors": {
+            "1": "No database, or list exists but unused; no email/SMS.",
+            "5": "Active DB (1,000+), monthly email, POS capture, some segmentation.",
+            "10": "Robust CRM, POS integration, weekly targeted email/SMS, triggers."
+          }
+        },
+        {
+          "id": "dp_marketing",
+          "name": "Digital Marketing",
+          "weight": 0.07,
+          "gate": false,
+          "anchors": {
+            "1": "No paid digital; stale Google Business Profile; no local ranking.",
+            "5": "GBP 4.0+, occasional paid social/Google Ads, basic analytics.",
+            "10": "Always-on paid across Google + Meta, GBP 4.5+, conversion tracking."
+          }
+        }
+      ]
+    }
+  ]
+}

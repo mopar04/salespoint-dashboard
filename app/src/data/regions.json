@@ -1,0 +1,44 @@
+[
+  {
+    "id": "us-nw",
+    "name": "US Northwest",
+    "country": "US",
+    "marketId": "noram"
+  },
+  {
+    "id": "us-sw",
+    "name": "US Southwest",
+    "country": "US",
+    "marketId": "noram"
+  },
+  {
+    "id": "us-ce",
+    "name": "US Central",
+    "country": "US",
+    "marketId": "noram"
+  },
+  {
+    "id": "us-ne",
+    "name": "US Northeast",
+    "country": "US",
+    "marketId": "noram"
+  },
+  {
+    "id": "us-se",
+    "name": "US Southeast",
+    "country": "US",
+    "marketId": "noram"
+  },
+  {
+    "id": "ca-w",
+    "name": "Canada West",
+    "country": "Canada",
+    "marketId": "noram"
+  },
+  {
+    "id": "ca-e",
+    "name": "Canada East",
+    "country": "Canada",
+    "marketId": "noram"
+  }
+]

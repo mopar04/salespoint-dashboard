@@ -1,0 +1,173 @@
+[
+  {
+    "id": "T01",
+    "code": "T01",
+    "regionId": "us-nw",
+    "rep": {
+      "name": "Dana Banerjee",
+      "email": "rep1@example-specialized.test"
+    }
+  },
+  {
+    "id": "T02",
+    "code": "T02",
+    "regionId": "us-nw",
+    "rep": {
+      "name": "Marcus Nguyen",
+      "email": "rep2@example-specialized.test"
+    }
+  },
+  {
+    "id": "T03",
+    "code": "T03",
+    "regionId": "us-sw",
+    "rep": {
+      "name": "Priya Lindgren",
+      "email": "rep3@example-specialized.test"
+    }
+  },
+  {
+    "id": "T04",
+    "code": "T04",
+    "regionId": "us-sw",
+    "rep": {
+      "name": "Devon Sato",
+      "email": "rep4@example-specialized.test"
+    }
+  },
+  {
+    "id": "T05",
+    "code": "T05",
+    "regionId": "us-ce",
+    "rep": {
+      "name": "Sofia Whitaker",
+      "email": "rep5@example-specialized.test"
+    }
+  },
+  {
+    "id": "T06",
+    "code": "T06",
+    "regionId": "us-ce",
+    "rep": {
+      "name": "Liam Marchetti",
+      "email": "rep6@example-specialized.test"
+    }
+  },
+  {
+    "id": "T07",
+    "code": "T07",
+    "regionId": "us-ce",
+    "rep": {
+      "name": "Nina Vasquez",
+      "email": "rep7@example-specialized.test"
+    }
+  },
+  {
+    "id": "T08",
+    "code": "T08",
+    "regionId": "us-ne",
+    "rep": {
+      "name": "Owen Mboya",
+      "email": "rep8@example-specialized.test"
+    }
+  },
+  {
+    "id": "T09",
+    "code": "T09",
+    "regionId": "us-ne",
+    "rep": {
+      "name": "Renee Reyes",
+      "email": "rep9@example-specialized.test"
+    }
+  },
+  {
+    "id": "T10",
+    "code": "T10",
+    "regionId": "us-se",
+    "rep": {
+      "name": "Cole Okafor",
+      "email": "rep10@example-specialized.test"
+    }
+  },
+  {
+    "id": "T11",
+    "code": "T11",
+    "regionId": "us-se",
+    "rep": {
+      "name": "Tara Holloway",
+      "email": "rep11@example-specialized.test"
+    }
+  },
+  {
+    "id": "T12",
+    "code": "T12",
+    "regionId": "us-se",
+    "rep": {
+      "name": "Hugo Park",
+      "email": "rep12@example-specialized.test"
+    }
+  },
+  {
+    "id": "T13",
+    "code": "T13",
+    "regionId": "ca-w",
+    "rep": {
+      "name": "Beth Connoly",
+      "email": "rep13@example-specialized.test"
+    }
+  },
+  {
+    "id": "T14",
+    "code": "T14",
+    "regionId": "ca-w",
+    "rep": {
+      "name": "Andre Banerjee",
+      "email": "rep14@example-specialized.test"
+    }
+  },
+  {
+    "id": "T15",
+    "code": "T15",
+    "regionId": "ca-w",
+    "rep": {
+      "name": "Kira Nguyen",
+      "email": "rep15@example-specialized.test"
+    }
+  },
+  {
+    "id": "T16",
+    "code": "T16",
+    "regionId": "ca-w",
+    "rep": {
+      "name": "Paul Lindgren",
+      "email": "rep16@example-specialized.test"
+    }
+  },
+  {
+    "id": "T17",
+    "code": "T17",
+    "regionId": "ca-e",
+    "rep": {
+      "name": "Dana Sato",
+      "email": "rep17@example-specialized.test"
+    }
+  },
+  {
+    "id": "T18",
+    "code": "T18",
+    "regionId": "ca-e",
+    "rep": {
+      "name": "Marcus Whitaker",
+      "email": "rep18@example-specialized.test"
+    }
+  },
+  {
+    "id": "T19",
+    "code": "T19",
+    "regionId": "ca-e",
+    "rep": {
+      "name": "Priya Marchetti",
+      "email": "rep19@example-specialized.test"
+    }
+  }
+]

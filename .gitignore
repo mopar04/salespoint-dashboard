@@ -1,0 +1,49 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+.cache/
+.venv/
+__pycache__/
+.pytest_cache/
+
+# REAL DATA: never commit (lives only in the OneDrive V3 folder on Zac's Mac)
+data/secured/*
+!data/secured/README.md
+!data/secured/*.sample.json
+app/public/prebook/data/onhand_feed.js
+app/public/prebook/data/monthly_model_sellthrough_profiles.js
+app/public/prebook/index.html
+source-authority/prebook/monthly_model_sellthrough_profiles.json
+**/audits.json
+!app/src/data/audits.json
+**/audit-photos.json
+**/retailer-overrides.json
+Operational Records/
+raw-intake-NOT-RUNTIME/
+*.csv.utf16
+*.xlsx
+*.csv
+!**/fixtures/**
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+sharepoint.config.json
+*.pem
+*.key
+appsettings.local.json
+
+# OneDrive / OS / editor cruft
+*-SPEC-G2X0H24HKP*
+*.bak
+*.tmp-*
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+source-authority/prebook/py27_catalog_runtime.json
+pipeline/sales-extract/data_overrides.json

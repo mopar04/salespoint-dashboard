@@ -1,0 +1,585 @@
+{
+  "_comment": "DE-IDENTIFIED SAMPLE roster — safe to commit. Names/emails are synthetic; region/territory IDs, codes, and structure are preserved so the app builds and runs. The REAL roster is injected at deploy from secure config (see README) and is git-ignored. Do NOT replace this file with real personnel data in the repo.",
+  "market": {
+    "id": "noram",
+    "name": "NorAm",
+    "countries": [
+      "US",
+      "Canada",
+      "Mexico"
+    ]
+  },
+  "regions": [
+    {
+      "id": "ca-e",
+      "name": "Canada East",
+      "country": "Canada",
+      "marketId": "noram"
+    },
+    {
+      "id": "ca-w",
+      "name": "Canada West",
+      "country": "Canada",
+      "marketId": "noram"
+    },
+    {
+      "id": "mx-bajio",
+      "name": "Mexico Bajio",
+      "country": "Mexico",
+      "marketId": "noram"
+    },
+    {
+      "id": "mx-centro",
+      "name": "Mexico Centro Este",
+      "country": "Mexico",
+      "marketId": "noram"
+    },
+    {
+      "id": "mx-cerc",
+      "name": "Mexico Cercanias y Pacifico",
+      "country": "Mexico",
+      "marketId": "noram"
+    },
+    {
+      "id": "mx-nat",
+      "name": "Mexico — National",
+      "country": "Mexico",
+      "marketId": "noram"
+    },
+    {
+      "id": "mx-sur",
+      "name": "Mexico Sur",
+      "country": "Mexico",
+      "marketId": "noram"
+    },
+    {
+      "id": "us-ce",
+      "name": "US Central",
+      "country": "US",
+      "marketId": "noram",
+      "leader": {
+        "name": "Rep 01 (Sample)",
+        "email": "rep.01.sample@example.com"
+      }
+    },
+    {
+      "id": "us-ne",
+      "name": "US Northeast",
+      "country": "US",
+      "marketId": "noram",
+      "leader": {
+        "name": "Rep 02 (Sample)",
+        "email": "rep.02.sample@example.com"
+      }
+    },
+    {
+      "id": "us-nw",
+      "name": "US Northwest",
+      "country": "US",
+      "marketId": "noram",
+      "leader": {
+        "name": "Rep 01 (Sample)",
+        "email": "rep.01.sample@example.com"
+      }
+    },
+    {
+      "id": "us-se",
+      "name": "US Southeast",
+      "country": "US",
+      "marketId": "noram",
+      "leader": {
+        "name": "Rep 03 (Sample)",
+        "email": "rep.03.sample@example.com"
+      }
+    },
+    {
+      "id": "us-sw",
+      "name": "US Southwest",
+      "country": "US",
+      "marketId": "noram",
+      "leader": {
+        "name": "Rep 04 (Sample)",
+        "email": "rep.04.sample@example.com"
+      }
+    }
+  ],
+  "territories": [
+    {
+      "id": "ca-e-11-21-26",
+      "code": "T11, 21, 26",
+      "regionId": "ca-e",
+      "rep": {
+        "name": "Rep 05 (Sample)",
+        "email": "rep.05.sample@example.com"
+      },
+      "location": "Canada"
+    },
+    {
+      "id": "ca-e-17",
+      "code": "T17",
+      "regionId": "ca-e",
+      "rep": {
+        "name": "Rep 06 (Sample)",
+        "email": "rep.06.sample@example.com"
+      },
+      "location": "Canada"
+    },
+    {
+      "id": "ca-e-32-37",
+      "code": "T32, 37",
+      "regionId": "ca-e",
+      "rep": {
+        "name": "Rep 07 (Sample)",
+        "email": "rep.07.sample@example.com"
+      },
+      "location": "Canada"
+    },
+    {
+      "id": "ca-w-40-42-43",
+      "code": "T40, 42, 43",
+      "regionId": "ca-w",
+      "rep": {
+        "name": "Rep 08 (Sample)",
+        "email": "rep.08.sample@example.com"
+      },
+      "location": "Canada"
+    },
+    {
+      "id": "ca-w-47",
+      "code": "T47",
+      "regionId": "ca-w",
+      "rep": {
+        "name": "Rep 09 (Sample)",
+        "email": "rep.09.sample@example.com"
+      },
+      "location": "Canada"
+    },
+    {
+      "id": "ca-w-52",
+      "code": "T52",
+      "regionId": "ca-w",
+      "rep": {
+        "name": "Rep 10 (Sample)",
+        "email": "rep.10.sample@example.com"
+      },
+      "location": "Canada"
+    },
+    {
+      "id": "ca-w-58",
+      "code": "T58",
+      "regionId": "ca-w",
+      "rep": {
+        "name": "Rep 11 (Sample)",
+        "email": "rep.11.sample@example.com"
+      },
+      "location": "Canada"
+    },
+    {
+      "id": "mx-bajio-MX-10",
+      "code": "TMX-10",
+      "regionId": "mx-bajio",
+      "rep": {
+        "name": "Rep 12 (Sample)",
+        "email": "rep.12.sample@example.com"
+      },
+      "location": "Aguascalientes MX"
+    },
+    {
+      "id": "mx-centro-MX-11",
+      "code": "TMX-11",
+      "regionId": "mx-centro",
+      "rep": {
+        "name": "Rep 13 (Sample)",
+        "email": "rep.13.sample@example.com"
+      },
+      "location": "Aguascalientes MX"
+    },
+    {
+      "id": "mx-cerc-MX-15",
+      "code": "TMX-15",
+      "regionId": "mx-cerc",
+      "rep": {
+        "name": "Rep 14 (Sample)",
+        "email": "rep.14.sample@example.com"
+      },
+      "location": "Aguascalientes MX"
+    },
+    {
+      "id": "mx-sur-MX-18",
+      "code": "TMX-18",
+      "regionId": "mx-sur",
+      "rep": {
+        "name": "Rep 15 (Sample)",
+        "email": "rep.15.sample@example.com"
+      },
+      "location": "Mexico City, MX"
+    },
+    {
+      "id": "us-ce-04s",
+      "code": "T04s",
+      "regionId": "us-ce",
+      "rep": {
+        "name": "Rep 16 (Sample)",
+        "email": "rep.16.sample@example.com"
+      },
+      "location": "SLC"
+    },
+    {
+      "id": "us-ce-32",
+      "code": "T32",
+      "regionId": "us-ce",
+      "rep": {
+        "name": "Rep 17 (Sample)",
+        "email": "rep.17.sample@example.com"
+      },
+      "location": "IN (remote)"
+    },
+    {
+      "id": "us-ce-33",
+      "code": "T33",
+      "regionId": "us-ce",
+      "rep": {
+        "name": "Rep 18 (Sample)",
+        "email": "rep.18.sample@example.com"
+      },
+      "location": "WI (remote)"
+    },
+    {
+      "id": "us-ce-39",
+      "code": "T39",
+      "regionId": "us-ce",
+      "rep": {
+        "name": "Rep 19 (Sample)",
+        "email": "rep.19.sample@example.com"
+      },
+      "location": "MO (remote)"
+    },
+    {
+      "id": "us-ce-4",
+      "code": "T4",
+      "regionId": "us-ce",
+      "rep": {
+        "name": "Open — TBD",
+        "email": ""
+      },
+      "location": ""
+    },
+    {
+      "id": "us-ce-43",
+      "code": "T43",
+      "regionId": "us-ce",
+      "rep": {
+        "name": "Rep 20 (Sample)",
+        "email": "rep.20.sample@example.com"
+      },
+      "location": ""
+    },
+    {
+      "id": "us-ne-20",
+      "code": "T20",
+      "regionId": "us-ne",
+      "rep": {
+        "name": "Rep 21 (Sample)",
+        "email": "rep.21.sample@example.com"
+      },
+      "location": "MD (remote)"
+    },
+    {
+      "id": "us-ne-28",
+      "code": "T28",
+      "regionId": "us-ne",
+      "rep": {
+        "name": "Open — TBD",
+        "email": ""
+      },
+      "location": ""
+    },
+    {
+      "id": "us-ne-29",
+      "code": "T29",
+      "regionId": "us-ne",
+      "rep": {
+        "name": "Rep 22 (Sample)",
+        "email": "rep.22.sample@example.com"
+      },
+      "location": "RI (remote)"
+    },
+    {
+      "id": "us-ne-42",
+      "code": "T42",
+      "regionId": "us-ne",
+      "rep": {
+        "name": "Rep 23 (Sample)",
+        "email": "rep.23.sample@example.com"
+      },
+      "location": "OH (remote)"
+    },
+    {
+      "id": "us-ne-44",
+      "code": "T44",
+      "regionId": "us-ne",
+      "rep": {
+        "name": "Rep 24 (Sample)",
+        "email": "rep.24.sample@example.com"
+      },
+      "location": "ME (remote)"
+    },
+    {
+      "id": "us-ne-45",
+      "code": "T45",
+      "regionId": "us-ne",
+      "rep": {
+        "name": "Rep 25 (Sample)",
+        "email": "rep.25.sample@example.com"
+      },
+      "location": "PA (remote)"
+    },
+    {
+      "id": "us-ne-46",
+      "code": "T46",
+      "regionId": "us-ne",
+      "rep": {
+        "name": "Rep 26 (Sample)",
+        "email": "rep.26.sample@example.com"
+      },
+      "location": "NY (remote)"
+    },
+    {
+      "id": "us-nw-2",
+      "code": "T2",
+      "regionId": "us-nw",
+      "rep": {
+        "name": "Rep 27 (Sample)",
+        "email": "rep.27.sample@example.com"
+      },
+      "location": "CO (remote)"
+    },
+    {
+      "id": "us-nw-23",
+      "code": "T23",
+      "regionId": "us-nw",
+      "rep": {
+        "name": "Rep 28 (Sample)",
+        "email": "rep.28.sample@example.com"
+      },
+      "location": "CO (remote)"
+    },
+    {
+      "id": "us-nw-34",
+      "code": "T34",
+      "regionId": "us-nw",
+      "rep": {
+        "name": "Open — TBD",
+        "email": ""
+      },
+      "location": "OR (remote)"
+    },
+    {
+      "id": "us-nw-35",
+      "code": "T35",
+      "regionId": "us-nw",
+      "rep": {
+        "name": "Rep 29 (Sample)",
+        "email": "rep.29.sample@example.com"
+      },
+      "location": "WA (remote)"
+    },
+    {
+      "id": "us-nw-37",
+      "code": "T37",
+      "regionId": "us-nw",
+      "rep": {
+        "name": "Rep 30 (Sample)",
+        "email": "rep.30.sample@example.com"
+      },
+      "location": ""
+    },
+    {
+      "id": "us-nw-8",
+      "code": "T8",
+      "regionId": "us-nw",
+      "rep": {
+        "name": "Rep 31 (Sample)",
+        "email": "rep.31.sample@example.com"
+      },
+      "location": "WA (remote)"
+    },
+    {
+      "id": "us-se-03s",
+      "code": "T03s",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 16 (Sample)",
+        "email": "rep.16.sample@example.com"
+      },
+      "location": "SLC"
+    },
+    {
+      "id": "us-se-15",
+      "code": "T15",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 32 (Sample)",
+        "email": "rep.32.sample@example.com"
+      },
+      "location": "AZ (remote)"
+    },
+    {
+      "id": "us-se-21",
+      "code": "T21",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 33 (Sample)",
+        "email": "rep.33.sample@example.com"
+      },
+      "location": "SC (remote)"
+    },
+    {
+      "id": "us-se-22",
+      "code": "T22",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 34 (Sample)",
+        "email": "rep.34.sample@example.com"
+      },
+      "location": "FL (remote)"
+    },
+    {
+      "id": "us-se-26",
+      "code": "T26",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 35 (Sample)",
+        "email": "rep.35.sample@example.com"
+      },
+      "location": "FL (remote)"
+    },
+    {
+      "id": "us-se-3",
+      "code": "T3",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 36 (Sample)",
+        "email": "rep.36.sample@example.com"
+      },
+      "location": "NC (remote)"
+    },
+    {
+      "id": "us-se-31",
+      "code": "T31",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 37 (Sample)",
+        "email": "rep.37.sample@example.com"
+      },
+      "location": "AL (remote)"
+    },
+    {
+      "id": "us-se-40",
+      "code": "T40",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 38 (Sample)",
+        "email": "rep.38.sample@example.com"
+      },
+      "location": "CO (remote)"
+    },
+    {
+      "id": "us-se-6",
+      "code": "T6",
+      "regionId": "us-se",
+      "rep": {
+        "name": "Rep 39 (Sample)",
+        "email": "rep.39.sample@example.com"
+      },
+      "location": "TX (remote)"
+    },
+    {
+      "id": "us-sw-10",
+      "code": "T10",
+      "regionId": "us-sw",
+      "rep": {
+        "name": "Rep 40 (Sample)",
+        "email": "rep.40.sample@example.com"
+      },
+      "location": "CA (remote)"
+    },
+    {
+      "id": "us-sw-13",
+      "code": "T13",
+      "regionId": "us-sw",
+      "rep": {
+        "name": "Rep 41 (Sample)",
+        "email": "rep.41.sample@example.com"
+      },
+      "location": "CA (remote)"
+    },
+    {
+      "id": "us-sw-17",
+      "code": "T17",
+      "regionId": "us-sw",
+      "rep": {
+        "name": "Rep 42 (Sample)",
+        "email": "rep.42.sample@example.com"
+      },
+      "location": "CA (remote)"
+    },
+    {
+      "id": "us-sw-19",
+      "code": "T19",
+      "regionId": "us-sw",
+      "rep": {
+        "name": "Open — TBD",
+        "email": ""
+      },
+      "location": ""
+    },
+    {
+      "id": "us-sw-24",
+      "code": "T24",
+      "regionId": "us-sw",
+      "rep": {
+        "name": "Rep 43 (Sample)",
+        "email": "rep.43.sample@example.com"
+      },
+      "location": "CA (remote)"
+    },
+    {
+      "id": "us-sw-25",
+      "code": "T25",
+      "regionId": "us-sw",
+      "rep": {
+        "name": "Rep 44 (Sample)",
+        "email": "rep.44.sample@example.com"
+      },
+      "location": "CA (remote)"
+    },
+    {
+      "id": "us-sw-38",
+      "code": "T38",
+      "regionId": "us-sw",
+      "rep": {
+        "name": "Rep 45 (Sample)",
+        "email": "rep.45.sample@example.com"
+      },
+      "location": "UT (remote)"
+    },
+    {
+      "id": "us-sw-38s",
+      "code": "T38s",
+      "regionId": "us-sw",
+      "rep": {
+        "name": "Rep 16 (Sample)",
+        "email": "rep.16.sample@example.com"
+      },
+      "location": "SLC"
+    }
+  ],
+  "assumptions": [
+    "Canada West = BC/Alberta/Prairies markets; Canada East = Ontario/Quebec markets.",
+    "Generic 'Canada' reps assigned West/East by territory (confirm at deploy).",
+    "DMD rows treated as region leaders, not sales territories.",
+    "Mexico regions included for structure but inactive until Mexico is in reports.",
+    "SAMPLE DATA: all rep/leader names and emails are synthetic placeholders."
+  ]
+}

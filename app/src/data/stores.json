@@ -1,0 +1,2515 @@
+[
+  {
+    "id": "S0001",
+    "retailerId": "R001",
+    "regionId": "us-nw",
+    "territoryId": "T01",
+    "name": "Cascade Cyclery",
+    "address": "9853 Main St",
+    "city": "Bend",
+    "state": "OR",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 415550,
+      "medianIncome": 84265
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0002",
+    "retailerId": "R002",
+    "regionId": "us-nw",
+    "territoryId": "T01",
+    "name": "Harbor Bike Lab",
+    "address": "7987 Main St",
+    "city": "Seattle",
+    "state": "WA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 584950,
+      "medianIncome": 131787
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0003",
+    "retailerId": "R003",
+    "regionId": "us-nw",
+    "territoryId": "T01",
+    "name": "Lakeshore Cyclery",
+    "address": "9777 Main St",
+    "city": "Seattle",
+    "state": "WA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 676264,
+      "medianIncome": 74907
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0004",
+    "retailerId": "R004",
+    "regionId": "us-nw",
+    "territoryId": "T01",
+    "name": "Cascade Bike Co.",
+    "address": "8795 Main St",
+    "city": "Seattle",
+    "state": "WA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 695922,
+      "medianIncome": 133437
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0005",
+    "retailerId": "R005",
+    "regionId": "us-nw",
+    "territoryId": "T01",
+    "name": "Granite Bicycle Studio",
+    "address": "9478 Main St",
+    "city": "Portland",
+    "state": "OR",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 964036,
+      "medianIncome": 113965
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0006",
+    "retailerId": "R006",
+    "regionId": "us-nw",
+    "territoryId": "T01",
+    "name": "Ridgeline Cyclery",
+    "address": "4279 Main St",
+    "city": "Seattle",
+    "state": "WA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 125989,
+      "medianIncome": 104438
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0007",
+    "retailerId": "R007",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Ridgeline Bike Lab",
+    "address": "1530 Main St",
+    "city": "Boise",
+    "state": "ID",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 119736,
+      "medianIncome": 59114
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0008",
+    "retailerId": "R008",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Sierra Cyclery",
+    "address": "4575 Main St",
+    "city": "Boise",
+    "state": "ID",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 884632,
+      "medianIncome": 88073
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0009",
+    "retailerId": "R009",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Ridgeline Bike Collective \u2014 Portland",
+    "address": "7694 Main St",
+    "city": "Portland",
+    "state": "OR",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1127418,
+      "medianIncome": 108353
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0010",
+    "retailerId": "R009",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Ridgeline Bike Collective \u2014 Seattle",
+    "address": "7106 Main St",
+    "city": "Seattle",
+    "state": "WA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 750929,
+      "medianIncome": 116772
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0011",
+    "retailerId": "R010",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Birch Pedal House \u2014 Seattle",
+    "address": null,
+    "city": "Seattle",
+    "state": "WA",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0012",
+    "retailerId": "R010",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Birch Pedal House \u2014 Portland",
+    "address": "1034 Main St",
+    "city": "Portland",
+    "state": "OR",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 560857,
+      "medianIncome": 138718
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0013",
+    "retailerId": "R011",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Cascade Ride Shop",
+    "address": "9205 Main St",
+    "city": "Portland",
+    "state": "OR",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 609539,
+      "medianIncome": 130551
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0014",
+    "retailerId": "R012",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Coastal Ride Shop",
+    "address": "6567 Main St",
+    "city": "Portland",
+    "state": "OR",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 282633,
+      "medianIncome": 99744
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0015",
+    "retailerId": "R013",
+    "regionId": "us-nw",
+    "territoryId": "T02",
+    "name": "Summit Bicycle Studio",
+    "address": "3201 Main St",
+    "city": "Portland",
+    "state": "OR",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 678789,
+      "medianIncome": 106151
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0016",
+    "retailerId": "R014",
+    "regionId": "us-sw",
+    "territoryId": "T03",
+    "name": "Harbor Bike Lab",
+    "address": "2278 Main St",
+    "city": "Phoenix",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 716452,
+      "medianIncome": 95264
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0017",
+    "retailerId": "R015",
+    "regionId": "us-sw",
+    "territoryId": "T03",
+    "name": "Granite Cyclery",
+    "address": "7665 Main St",
+    "city": "Phoenix",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 969918,
+      "medianIncome": 72534
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0018",
+    "retailerId": "R016",
+    "regionId": "us-sw",
+    "territoryId": "T03",
+    "name": "Coastal Wheelworks",
+    "address": null,
+    "city": "Las Vegas",
+    "state": "NV",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0019",
+    "retailerId": "R017",
+    "regionId": "us-sw",
+    "territoryId": "T03",
+    "name": "Harbor Bike Lab",
+    "address": "6301 Main St",
+    "city": "San Diego",
+    "state": "CA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 819826,
+      "medianIncome": 115595
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0020",
+    "retailerId": "R018",
+    "regionId": "us-sw",
+    "territoryId": "T03",
+    "name": "Lakeshore Wheelworks",
+    "address": null,
+    "city": "Las Vegas",
+    "state": "NV",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0021",
+    "retailerId": "R019",
+    "regionId": "us-sw",
+    "territoryId": "T03",
+    "name": "Maple Cycles",
+    "address": "8079 Main St",
+    "city": "Tucson",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 514516,
+      "medianIncome": 115474
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0022",
+    "retailerId": "R020",
+    "regionId": "us-sw",
+    "territoryId": "T03",
+    "name": "Birch Cycles",
+    "address": "238 Main St",
+    "city": "Tucson",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 46597,
+      "medianIncome": 124319
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0023",
+    "retailerId": "R021",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Aurora Bike Collective \u2014 Tucson",
+    "address": "8642 Main St",
+    "city": "Tucson",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 611713,
+      "medianIncome": 48680
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0024",
+    "retailerId": "R021",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Aurora Bike Collective \u2014 San Diego",
+    "address": "1037 Main St",
+    "city": "San Diego",
+    "state": "CA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 331248,
+      "medianIncome": 63837
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0025",
+    "retailerId": "R021",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Aurora Bike Collective \u2014 Phoenix",
+    "address": "169 Main St",
+    "city": "Phoenix",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 877738,
+      "medianIncome": 98358
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0026",
+    "retailerId": "R022",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Harbor Bike Lab",
+    "address": "4329 Main St",
+    "city": "Las Vegas",
+    "state": "NV",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 579053,
+      "medianIncome": 79906
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0027",
+    "retailerId": "R023",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Harbor Pedal House",
+    "address": "9582 Main St",
+    "city": "Tucson",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 407024,
+      "medianIncome": 113869
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0028",
+    "retailerId": "R024",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Lakeshore Bike Co.",
+    "address": null,
+    "city": "Las Vegas",
+    "state": "NV",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0029",
+    "retailerId": "R025",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Summit Bicycle Studio \u2014 Tucson",
+    "address": "2004 Main St",
+    "city": "Tucson",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 523681,
+      "medianIncome": 103014
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0030",
+    "retailerId": "R025",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Summit Bicycle Studio \u2014 Phoenix",
+    "address": "9239 Main St",
+    "city": "Phoenix",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1191251,
+      "medianIncome": 116148
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0031",
+    "retailerId": "R026",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Ridgeline Velo",
+    "address": "7513 Main St",
+    "city": "Las Vegas",
+    "state": "NV",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 711365,
+      "medianIncome": 72296
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0032",
+    "retailerId": "R027",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Cascade Bike Co. \u2014 San Diego",
+    "address": "6864 Main St",
+    "city": "San Diego",
+    "state": "CA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 273512,
+      "medianIncome": 82165
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0033",
+    "retailerId": "R027",
+    "regionId": "us-sw",
+    "territoryId": "T04",
+    "name": "Cascade Bike Co. \u2014 Tucson",
+    "address": "1105 Main St",
+    "city": "Tucson",
+    "state": "AZ",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1199654,
+      "medianIncome": 56656
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0034",
+    "retailerId": "R028",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Sierra Bicycle Studio",
+    "address": "4012 Main St",
+    "city": "Austin",
+    "state": "TX",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 619716,
+      "medianIncome": 49977
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0035",
+    "retailerId": "R029",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Birch Bike Lab \u2014 Chicago",
+    "address": "8215 Main St",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 616216,
+      "medianIncome": 104530
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0036",
+    "retailerId": "R029",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Birch Bike Lab \u2014 Austin",
+    "address": "4466 Main St",
+    "city": "Austin",
+    "state": "TX",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 497454,
+      "medianIncome": 104604
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0037",
+    "retailerId": "R029",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Birch Bike Lab \u2014 Denver",
+    "address": "5739 Main St",
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1064956,
+      "medianIncome": 78112
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0038",
+    "retailerId": "R030",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Copper Velo",
+    "address": "9848 Main St",
+    "city": "Austin",
+    "state": "TX",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 385593,
+      "medianIncome": 115061
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0039",
+    "retailerId": "R031",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Aurora Cyclery \u2014 Minneapolis",
+    "address": "3413 Main St",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 930507,
+      "medianIncome": 125741
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0040",
+    "retailerId": "R031",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Aurora Cyclery \u2014 Denver",
+    "address": "2640 Main St",
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 223002,
+      "medianIncome": 123035
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0041",
+    "retailerId": "R031",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Aurora Cyclery \u2014 Chicago",
+    "address": "9887 Main St",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 395969,
+      "medianIncome": 52758
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0042",
+    "retailerId": "R032",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Delta Bicycle Studio",
+    "address": "746 Main St",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1049673,
+      "medianIncome": 83399
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0043",
+    "retailerId": "R033",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Lakeshore Bike Co. \u2014 Denver",
+    "address": "4323 Main St",
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 473936,
+      "medianIncome": 73332
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0044",
+    "retailerId": "R033",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Lakeshore Bike Co. \u2014 Chicago",
+    "address": "2148 Main St",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 432848,
+      "medianIncome": 132881
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0045",
+    "retailerId": "R034",
+    "regionId": "us-ce",
+    "territoryId": "T05",
+    "name": "Lakeshore Bike Collective",
+    "address": "7411 Main St",
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 75748,
+      "medianIncome": 106704
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0046",
+    "retailerId": "R035",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Summit Bike Co. \u2014 Austin",
+    "address": "5505 Main St",
+    "city": "Austin",
+    "state": "TX",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 529291,
+      "medianIncome": 48981
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0047",
+    "retailerId": "R035",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Summit Bike Co. \u2014 Chicago",
+    "address": "4158 Main St",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 274488,
+      "medianIncome": 113099
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0048",
+    "retailerId": "R035",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Summit Bike Co. \u2014 Minneapolis",
+    "address": "8457 Main St",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 273742,
+      "medianIncome": 93705
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0049",
+    "retailerId": "R036",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Birch Velo \u2014 Denver",
+    "address": "501 Main St",
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 807009,
+      "medianIncome": 138836
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0050",
+    "retailerId": "R036",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Birch Velo \u2014 Austin",
+    "address": "2189 Main St",
+    "city": "Austin",
+    "state": "TX",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 384765,
+      "medianIncome": 114786
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0051",
+    "retailerId": "R036",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Birch Velo \u2014 Minneapolis",
+    "address": "5770 Main St",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 822605,
+      "medianIncome": 119621
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0052",
+    "retailerId": "R037",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Summit Bike Lab",
+    "address": "4161 Main St",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 715888,
+      "medianIncome": 119590
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0053",
+    "retailerId": "R038",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Ridgeline Velo \u2014 Denver",
+    "address": null,
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0054",
+    "retailerId": "R038",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Ridgeline Velo \u2014 Minneapolis",
+    "address": "7604 Main St",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 127617,
+      "medianIncome": 56385
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0055",
+    "retailerId": "R038",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Ridgeline Velo \u2014 Denver",
+    "address": "7756 Main St",
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1108923,
+      "medianIncome": 52834
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0056",
+    "retailerId": "R039",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Aurora Bike Collective",
+    "address": null,
+    "city": "Austin",
+    "state": "TX",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0057",
+    "retailerId": "R040",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Maple Wheelworks \u2014 Chicago",
+    "address": "1984 Main St",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 693468,
+      "medianIncome": 60902
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0058",
+    "retailerId": "R040",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Maple Wheelworks \u2014 Minneapolis",
+    "address": "8276 Main St",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 708726,
+      "medianIncome": 119142
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0059",
+    "retailerId": "R040",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Maple Wheelworks \u2014 Denver",
+    "address": null,
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0060",
+    "retailerId": "R041",
+    "regionId": "us-ce",
+    "territoryId": "T06",
+    "name": "Lakeshore Ride Shop",
+    "address": "8743 Main St",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 70159,
+      "medianIncome": 49622
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0061",
+    "retailerId": "R042",
+    "regionId": "us-ce",
+    "territoryId": "T07",
+    "name": "Maple Bicycle Studio",
+    "address": "1570 Main St",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 414729,
+      "medianIncome": 132819
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0062",
+    "retailerId": "R043",
+    "regionId": "us-ce",
+    "territoryId": "T07",
+    "name": "Granite Bicycle Studio",
+    "address": "3981 Main St",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 415839,
+      "medianIncome": 104352
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0063",
+    "retailerId": "R044",
+    "regionId": "us-ce",
+    "territoryId": "T07",
+    "name": "Granite Bike Collective",
+    "address": "6737 Main St",
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1164626,
+      "medianIncome": 102387
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0064",
+    "retailerId": "R045",
+    "regionId": "us-ne",
+    "territoryId": "T08",
+    "name": "Copper Ride Shop \u2014 Boston",
+    "address": "8640 Main St",
+    "city": "Boston",
+    "state": "MA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 942749,
+      "medianIncome": 126049
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0065",
+    "retailerId": "R045",
+    "regionId": "us-ne",
+    "territoryId": "T08",
+    "name": "Copper Ride Shop \u2014 Boston",
+    "address": "4143 Main St",
+    "city": "Boston",
+    "state": "MA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 832241,
+      "medianIncome": 50705
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0066",
+    "retailerId": "R045",
+    "regionId": "us-ne",
+    "territoryId": "T08",
+    "name": "Copper Ride Shop \u2014 Burlington",
+    "address": null,
+    "city": "Burlington",
+    "state": "VT",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0067",
+    "retailerId": "R046",
+    "regionId": "us-ne",
+    "territoryId": "T08",
+    "name": "Prairie Bike Co.",
+    "address": "3960 Main St",
+    "city": "Boston",
+    "state": "MA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 693751,
+      "medianIncome": 82863
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0068",
+    "retailerId": "R047",
+    "regionId": "us-ne",
+    "territoryId": "T08",
+    "name": "Aurora Bike Lab",
+    "address": "3140 Main St",
+    "city": "Boston",
+    "state": "MA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 186956,
+      "medianIncome": 65089
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0069",
+    "retailerId": "R048",
+    "regionId": "us-ne",
+    "territoryId": "T08",
+    "name": "Summit Cycles",
+    "address": "2569 Main St",
+    "city": "Brooklyn",
+    "state": "NY",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 653605,
+      "medianIncome": 90889
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0070",
+    "retailerId": "R049",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Copper Cyclery",
+    "address": "9718 Main St",
+    "city": "Brooklyn",
+    "state": "NY",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 350750,
+      "medianIncome": 113856
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0071",
+    "retailerId": "R050",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Birch Velo \u2014 Burlington",
+    "address": "1655 Main St",
+    "city": "Burlington",
+    "state": "VT",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 317268,
+      "medianIncome": 51497
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0072",
+    "retailerId": "R050",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Birch Velo \u2014 Burlington",
+    "address": "2912 Main St",
+    "city": "Burlington",
+    "state": "VT",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1078812,
+      "medianIncome": 124961
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0073",
+    "retailerId": "R051",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Granite Cyclery",
+    "address": "7660 Main St",
+    "city": "Brooklyn",
+    "state": "NY",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1164826,
+      "medianIncome": 77435
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0074",
+    "retailerId": "R052",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Birch Pedal House \u2014 Philadelphia",
+    "address": "3903 Main St",
+    "city": "Philadelphia",
+    "state": "PA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 777559,
+      "medianIncome": 133188
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0075",
+    "retailerId": "R052",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Birch Pedal House \u2014 Philadelphia",
+    "address": "9759 Main St",
+    "city": "Philadelphia",
+    "state": "PA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 630362,
+      "medianIncome": 136021
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0076",
+    "retailerId": "R052",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Birch Pedal House \u2014 Philadelphia",
+    "address": "4031 Main St",
+    "city": "Philadelphia",
+    "state": "PA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 290542,
+      "medianIncome": 92787
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0077",
+    "retailerId": "R053",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Delta Pedal House",
+    "address": "5681 Main St",
+    "city": "Burlington",
+    "state": "VT",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 381520,
+      "medianIncome": 131602
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0078",
+    "retailerId": "R054",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Granite Bicycle Studio \u2014 Boston",
+    "address": "8058 Main St",
+    "city": "Boston",
+    "state": "MA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 877457,
+      "medianIncome": 58400
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0079",
+    "retailerId": "R054",
+    "regionId": "us-ne",
+    "territoryId": "T09",
+    "name": "Granite Bicycle Studio \u2014 Brooklyn",
+    "address": "715 Main St",
+    "city": "Brooklyn",
+    "state": "NY",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 885642,
+      "medianIncome": 80547
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0080",
+    "retailerId": "R055",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Granite Velo",
+    "address": "9154 Main St",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 406885,
+      "medianIncome": 49423
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0081",
+    "retailerId": "R056",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Granite Ride Shop \u2014 Tampa",
+    "address": "3730 Main St",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 763559,
+      "medianIncome": 52349
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0082",
+    "retailerId": "R056",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Granite Ride Shop \u2014 Asheville",
+    "address": "2421 Main St",
+    "city": "Asheville",
+    "state": "NC",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 886735,
+      "medianIncome": 64836
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0083",
+    "retailerId": "R057",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Delta Bicycle Studio \u2014 Tampa",
+    "address": "4162 Main St",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 575477,
+      "medianIncome": 85613
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0084",
+    "retailerId": "R057",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Delta Bicycle Studio \u2014 Asheville",
+    "address": "3595 Main St",
+    "city": "Asheville",
+    "state": "NC",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 917488,
+      "medianIncome": 101123
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0085",
+    "retailerId": "R057",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Delta Bicycle Studio \u2014 Nashville",
+    "address": null,
+    "city": "Nashville",
+    "state": "TN",
+    "country": "US",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0086",
+    "retailerId": "R058",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Prairie Ride Shop \u2014 Asheville",
+    "address": "9559 Main St",
+    "city": "Asheville",
+    "state": "NC",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 656893,
+      "medianIncome": 84227
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0087",
+    "retailerId": "R058",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Prairie Ride Shop \u2014 Atlanta",
+    "address": "9372 Main St",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 332406,
+      "medianIncome": 80555
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0088",
+    "retailerId": "R059",
+    "regionId": "us-se",
+    "territoryId": "T10",
+    "name": "Cascade Cycles",
+    "address": "3600 Main St",
+    "city": "Asheville",
+    "state": "NC",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 151408,
+      "medianIncome": 98365
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0089",
+    "retailerId": "R060",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Coastal Velo",
+    "address": "7130 Main St",
+    "city": "Nashville",
+    "state": "TN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 702214,
+      "medianIncome": 81494
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0090",
+    "retailerId": "R061",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Harbor Cyclery \u2014 Nashville",
+    "address": "8555 Main St",
+    "city": "Nashville",
+    "state": "TN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 877981,
+      "medianIncome": 105575
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0091",
+    "retailerId": "R061",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Harbor Cyclery \u2014 Asheville",
+    "address": "1814 Main St",
+    "city": "Asheville",
+    "state": "NC",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 1076956,
+      "medianIncome": 54810
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0092",
+    "retailerId": "R061",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Harbor Cyclery \u2014 Atlanta",
+    "address": "6327 Main St",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 758316,
+      "medianIncome": 80109
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0093",
+    "retailerId": "R062",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Harbor Pedal House",
+    "address": "9322 Main St",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 439167,
+      "medianIncome": 100422
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0094",
+    "retailerId": "R063",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Sierra Bicycle Studio \u2014 Asheville",
+    "address": "8096 Main St",
+    "city": "Asheville",
+    "state": "NC",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 152640,
+      "medianIncome": 107977
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0095",
+    "retailerId": "R063",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Sierra Bicycle Studio \u2014 Nashville",
+    "address": "9426 Main St",
+    "city": "Nashville",
+    "state": "TN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 733151,
+      "medianIncome": 89305
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0096",
+    "retailerId": "R063",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Sierra Bicycle Studio \u2014 Nashville",
+    "address": "9843 Main St",
+    "city": "Nashville",
+    "state": "TN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 139600,
+      "medianIncome": 64839
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0097",
+    "retailerId": "R064",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Delta Wheelworks",
+    "address": "5135 Main St",
+    "city": "Nashville",
+    "state": "TN",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 873191,
+      "medianIncome": 86909
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0098",
+    "retailerId": "R065",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Prairie Bike Co. \u2014 Asheville",
+    "address": "7540 Main St",
+    "city": "Asheville",
+    "state": "NC",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 401776,
+      "medianIncome": 65565
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0099",
+    "retailerId": "R065",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Prairie Bike Co. \u2014 Tampa",
+    "address": "7744 Main St",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 465124,
+      "medianIncome": 49365
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0100",
+    "retailerId": "R065",
+    "regionId": "us-se",
+    "territoryId": "T11",
+    "name": "Prairie Bike Co. \u2014 Atlanta",
+    "address": "4868 Main St",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 244866,
+      "medianIncome": 53519
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0101",
+    "retailerId": "R066",
+    "regionId": "us-se",
+    "territoryId": "T12",
+    "name": "Aurora Wheelworks \u2014 Atlanta",
+    "address": "3058 Main St",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 528448,
+      "medianIncome": 57570
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0102",
+    "retailerId": "R066",
+    "regionId": "us-se",
+    "territoryId": "T12",
+    "name": "Aurora Wheelworks \u2014 Asheville",
+    "address": "5134 Main St",
+    "city": "Asheville",
+    "state": "NC",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 571196,
+      "medianIncome": 125308
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0103",
+    "retailerId": "R067",
+    "regionId": "us-se",
+    "territoryId": "T12",
+    "name": "Coastal Bike Co.",
+    "address": "5693 Main St",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 402539,
+      "medianIncome": 85037
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0104",
+    "retailerId": "R068",
+    "regionId": "us-se",
+    "territoryId": "T12",
+    "name": "Granite Cyclery",
+    "address": "6065 Main St",
+    "city": "Tampa",
+    "state": "FL",
+    "country": "US",
+    "demographics": {
+      "marketPopulation": 791593,
+      "medianIncome": 86539
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0105",
+    "retailerId": "R069",
+    "regionId": "ca-w",
+    "territoryId": "T13",
+    "name": "Granite Cycles",
+    "address": "9599 Main St",
+    "city": "Victoria",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 479983,
+      "medianIncome": 67636
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0106",
+    "retailerId": "R070",
+    "regionId": "ca-w",
+    "territoryId": "T13",
+    "name": "Cascade Ride Shop",
+    "address": "2444 Main St",
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 184332,
+      "medianIncome": 61810
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0107",
+    "retailerId": "R071",
+    "regionId": "ca-w",
+    "territoryId": "T13",
+    "name": "Lakeshore Ride Shop",
+    "address": "3722 Main St",
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 676595,
+      "medianIncome": 96685
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0108",
+    "retailerId": "R072",
+    "regionId": "ca-w",
+    "territoryId": "T13",
+    "name": "Cascade Ride Shop",
+    "address": null,
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0109",
+    "retailerId": "R073",
+    "regionId": "ca-w",
+    "territoryId": "T13",
+    "name": "Aurora Cyclery",
+    "address": "7328 Main St",
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 1072301,
+      "medianIncome": 121135
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0110",
+    "retailerId": "R074",
+    "regionId": "ca-w",
+    "territoryId": "T13",
+    "name": "Granite Cycles",
+    "address": "6324 Main St",
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 884127,
+      "medianIncome": 107200
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0111",
+    "retailerId": "R075",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Coastal Cycles",
+    "address": "2922 Main St",
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 1140384,
+      "medianIncome": 51808
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0112",
+    "retailerId": "R076",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Lakeshore Ride Shop \u2014 Vancouver",
+    "address": "3642 Main St",
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 1031617,
+      "medianIncome": 63625
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0113",
+    "retailerId": "R076",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Lakeshore Ride Shop \u2014 Vancouver",
+    "address": "417 Main St",
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 630612,
+      "medianIncome": 101732
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0114",
+    "retailerId": "R077",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Maple Cyclery \u2014 Vancouver",
+    "address": "8690 Main St",
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 72447,
+      "medianIncome": 98888
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0115",
+    "retailerId": "R077",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Maple Cyclery \u2014 Victoria",
+    "address": "3135 Main St",
+    "city": "Victoria",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 1007367,
+      "medianIncome": 63810
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0116",
+    "retailerId": "R078",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Lakeshore Velo",
+    "address": "3078 Main St",
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 570011,
+      "medianIncome": 66756
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0117",
+    "retailerId": "R079",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Harbor Bike Lab",
+    "address": "2071 Main St",
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 817918,
+      "medianIncome": 50704
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0118",
+    "retailerId": "R080",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Delta Ride Shop",
+    "address": null,
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0119",
+    "retailerId": "R081",
+    "regionId": "ca-w",
+    "territoryId": "T14",
+    "name": "Birch Wheelworks",
+    "address": "4610 Main St",
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 655611,
+      "medianIncome": 102792
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0120",
+    "retailerId": "R082",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Delta Bike Co.",
+    "address": null,
+    "city": "Victoria",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0121",
+    "retailerId": "R083",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Coastal Bike Co.",
+    "address": "4096 Main St",
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 72252,
+      "medianIncome": 89345
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0122",
+    "retailerId": "R084",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Lakeshore Bike Collective",
+    "address": "7160 Main St",
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 1113654,
+      "medianIncome": 57510
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0123",
+    "retailerId": "R085",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Maple Bicycle Studio \u2014 Kelowna",
+    "address": "9243 Main St",
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 285126,
+      "medianIncome": 99724
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0124",
+    "retailerId": "R085",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Maple Bicycle Studio \u2014 Victoria",
+    "address": null,
+    "city": "Victoria",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0125",
+    "retailerId": "R085",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Maple Bicycle Studio \u2014 Victoria",
+    "address": "6953 Main St",
+    "city": "Victoria",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 425182,
+      "medianIncome": 69435
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0126",
+    "retailerId": "R086",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Cascade Wheelworks",
+    "address": "7222 Main St",
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 102793,
+      "medianIncome": 81173
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0127",
+    "retailerId": "R087",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Aurora Pedal House",
+    "address": "8167 Main St",
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 947783,
+      "medianIncome": 53126
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0128",
+    "retailerId": "R088",
+    "regionId": "ca-w",
+    "territoryId": "T15",
+    "name": "Ridgeline Bike Co.",
+    "address": null,
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0129",
+    "retailerId": "R089",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Lakeshore Bike Lab \u2014 Vancouver",
+    "address": "1670 Main St",
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 586715,
+      "medianIncome": 86582
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0130",
+    "retailerId": "R089",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Lakeshore Bike Lab \u2014 Calgary",
+    "address": "3299 Main St",
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 911203,
+      "medianIncome": 86593
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0131",
+    "retailerId": "R090",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Lakeshore Cyclery \u2014 Calgary",
+    "address": "7762 Main St",
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 262155,
+      "medianIncome": 103034
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0132",
+    "retailerId": "R090",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Lakeshore Cyclery \u2014 Calgary",
+    "address": null,
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0133",
+    "retailerId": "R091",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Harbor Bike Lab",
+    "address": null,
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0134",
+    "retailerId": "R092",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Coastal Cyclery",
+    "address": "9467 Main St",
+    "city": "Kelowna",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 797813,
+      "medianIncome": 58227
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0135",
+    "retailerId": "R093",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Summit Velo \u2014 Calgary",
+    "address": null,
+    "city": "Calgary",
+    "state": "AB",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0136",
+    "retailerId": "R093",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Summit Velo \u2014 Vancouver",
+    "address": null,
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": null,
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0137",
+    "retailerId": "R094",
+    "regionId": "ca-w",
+    "territoryId": "T16",
+    "name": "Ridgeline Pedal House",
+    "address": "7834 Main St",
+    "city": "Victoria",
+    "state": "BC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 176669,
+      "medianIncome": 128899
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0138",
+    "retailerId": "R095",
+    "regionId": "ca-e",
+    "territoryId": "T18",
+    "name": "Cascade Bicycle Studio",
+    "address": "3852 Main St",
+    "city": "Montreal",
+    "state": "QC",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 772983,
+      "medianIncome": 93867
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0139",
+    "retailerId": "R096",
+    "regionId": "ca-e",
+    "territoryId": "T18",
+    "name": "Granite Wheelworks",
+    "address": "8042 Main St",
+    "city": "Toronto",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 193899,
+      "medianIncome": 97529
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0140",
+    "retailerId": "R097",
+    "regionId": "ca-e",
+    "territoryId": "T18",
+    "name": "Summit Bike Co.",
+    "address": "2837 Main St",
+    "city": "Toronto",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 754847,
+      "medianIncome": 88331
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0141",
+    "retailerId": "R098",
+    "regionId": "ca-e",
+    "territoryId": "T18",
+    "name": "Harbor Pedal House \u2014 Toronto",
+    "address": "4003 Main St",
+    "city": "Toronto",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 92528,
+      "medianIncome": 132751
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0142",
+    "retailerId": "R098",
+    "regionId": "ca-e",
+    "territoryId": "T18",
+    "name": "Harbor Pedal House \u2014 Halifax",
+    "address": "9839 Main St",
+    "city": "Halifax",
+    "state": "NS",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 940637,
+      "medianIncome": 126116
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0143",
+    "retailerId": "R098",
+    "regionId": "ca-e",
+    "territoryId": "T18",
+    "name": "Harbor Pedal House \u2014 Ottawa",
+    "address": "5466 Main St",
+    "city": "Ottawa",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 925083,
+      "medianIncome": 134031
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0144",
+    "retailerId": "R099",
+    "regionId": "ca-e",
+    "territoryId": "T18",
+    "name": "Sierra Cyclery",
+    "address": "5714 Main St",
+    "city": "Ottawa",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 755284,
+      "medianIncome": 108308
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0145",
+    "retailerId": "R100",
+    "regionId": "ca-e",
+    "territoryId": "T18",
+    "name": "Cascade Bike Collective",
+    "address": "2244 Main St",
+    "city": "Ottawa",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 914196,
+      "medianIncome": 79968
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0146",
+    "retailerId": "R101",
+    "regionId": "ca-e",
+    "territoryId": "T19",
+    "name": "Harbor Cycles",
+    "address": "4533 Main St",
+    "city": "Ottawa",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 1143545,
+      "medianIncome": 125018
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0147",
+    "retailerId": "R102",
+    "regionId": "ca-e",
+    "territoryId": "T19",
+    "name": "Harbor Velo",
+    "address": "8730 Main St",
+    "city": "Ottawa",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 58074,
+      "medianIncome": 97079
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0148",
+    "retailerId": "R103",
+    "regionId": "ca-e",
+    "territoryId": "T19",
+    "name": "Birch Velo",
+    "address": "2627 Main St",
+    "city": "Ottawa",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 120092,
+      "medianIncome": 131703
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0149",
+    "retailerId": "R104",
+    "regionId": "ca-e",
+    "territoryId": "T19",
+    "name": "Prairie Bike Co.",
+    "address": "5576 Main St",
+    "city": "Halifax",
+    "state": "NS",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 953348,
+      "medianIncome": 72620
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0150",
+    "retailerId": "R105",
+    "regionId": "ca-e",
+    "territoryId": "T19",
+    "name": "Summit Bike Collective",
+    "address": "6157 Main St",
+    "city": "Ottawa",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 750209,
+      "medianIncome": 119860
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  },
+  {
+    "id": "S0151",
+    "retailerId": "R106",
+    "regionId": "ca-e",
+    "territoryId": "T19",
+    "name": "Birch Pedal House",
+    "address": "7961 Main St",
+    "city": "Toronto",
+    "state": "ON",
+    "country": "Canada",
+    "demographics": {
+      "marketPopulation": 320705,
+      "medianIncome": 52751
+    },
+    "floorPlanUrl": null,
+    "status": "active"
+  }
+]

@@ -1,0 +1,69 @@
+# SalesPoint Dashboard (Network Dashboard V3: Bikes + Equipment)
+
+Retailer network dashboard and PY27 PreBook tool for Specialized NorAm, plus the
+Data Intake Studio pipeline that refreshes its feeds. Product Owner: Zac Weggeland.
+
+## Layout
+
+```
+app/                    React 18 + TS + Vite 6 + Tailwind v4 dashboard; PreBook at app/public/prebook
+tools/                  build-equipment-feed.mjs (eqsales.json -> equipment/index.json + details/)
+pipeline/sales-extract/ Python refresh pipeline + Streamlit UI (port 8501)
+pipeline/<siblings>/    onhand-extract, legacy-sku-map, bike-sales-build, track-street-sku
+docs/                   Architecture, data contract, operations (Copilot era, dated Aug 3)
+source-authority/       PY27 bridge/catalog contracts, Azure + storage contracts
+```
+
+## Run
+
+- Node **22.x** only (Node 26 caused filesystem errors). `cd app && npm ci && npm run dev`.
+- Runtime port is **5200** (pinned in vite.config.ts, strictPort). Older docs saying 5190 are stale.
+- Dashboard: http://127.0.0.1:5200/ · PreBook: http://127.0.0.1:5200/prebook/index.html
+- Build check: `cd app && npm run build`. Pipeline tests: `cd pipeline/sales-extract && python -m pytest`.
+
+## Data boundary (hard rule)
+
+Real data never enters git. The app reads runtime feeds through one seam:
+`vite.config.ts` serves a secured data root at `/local/*` (today `../data/secured/`
+in the OneDrive Cowork V3 folder on Zac's Mac). Treat the data source as swappable:
+it may move to a SharePoint library, Azure Blob/API or another store, so keep
+source locations in config (env var or a git-ignored local config), never hardcoded
+paths, and keep the feed contracts in `docs/DATA_CONTRACT.md` as the stable interface.
+In the cloud, work against the synthetic fixtures in `app/src/data/` (from
+`app/generate_data.py`) and `data/secured/README.md`. Never print, copy, or commit
+retailer names, account numbers, rep names/emails or sales figures from real files.
+"Code only" never means less data at runtime. The dashboard, Audit and PreBook need
+full sales history, on-hand inventory and every other feed to make recommendations
+and buying decisions; those load at runtime from the secured data source.
+PreBook: code lives in git; its data (`APPDATA`, on-hand, monthly sell-through
+profiles) loads at runtime from the secured data source, never from `app/public/`.
+
+## Non-negotiables (from the Copilot handoff)
+
+- Bikes and Equipment stay separate domains.
+- Available Quantity is evidence, never an automatic subtraction.
+- No recommendation or export SKU without a governed legacy->PY27 bridge.
+- Roll up by territory number.
+- Treat PreBook `APPDATA` contents as opaque: never edit its values or shape. Relocating it
+  byte-for-byte from index.html into a runtime feed file is approved by the Product Owner (Dec 18).
+- `/local/records/*` endpoints in vite.config.ts are dev adapters, not an API design.
+- No production migration code (Azure/SharePoint) until the Product Owner approves the plan.
+
+## Refresh flow (current)
+
+`Refresh Dashboard.command` -> `pipeline/sales-extract/pipeline_app.py` -> pipeline.py
+promotes feeds into the V3 folder (`destinations.py` resolves it; never "Cowork 1").
+Known gap: bikes are promoted to `data/secured/bikesales.json`, but the app reads
+`data/secured/sales.json`; nothing converts one to the other, while the header shows
+`data_freshness.json`'s latest month. See the first open issue/PR.
+
+## Hosting direction
+
+SPFx web part front end on SharePoint + Entra-authenticated API on Azure SQL + Blob
+(see source-authority and azure-migration notes). Sales/equipment feeds stay static,
+prebuilt files. Do not put sales data in SharePoint lists (5,000-item view threshold).
+
+## Working rules
+
+- Branch + pull request for every change; Zac reviews and merges.
+- Ignore OneDrive conflict copies (`*-SPEC-G2X0H24HKP.*`), `*.bak`, `*.tmp-*`.

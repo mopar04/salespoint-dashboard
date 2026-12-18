@@ -1,0 +1,293 @@
+/* Growth vs Premiumization quadrant.
+   Literal colours throughout, not --an-* variables: this chart renders inside
+   cards that set their own colour scope, and inherited variables have
+   resolved to invisible here before. */
+
+/* The whole block renders at 80%. Scaling the SVG alone would leave the
+   hover card anchored to a full-width wrapper and floating off the plot. */
+.pq-wrap { position: relative; display: block; width: 80%; }
+
+@media (max-width: 900px) {
+  .pq-wrap { width: 100%; }
+}
+
+.pq {
+  width: 100%; height: auto; display: block;
+  font-family: inherit;
+  user-select: none;
+}
+
+/* Quadrant washes. Only the two ends of the diagonal are tinted — shading all
+   four turns the plot into a colour chart and competes with the bubble fill,
+   which is the layer actually carrying direction. */
+.pq-q.good { fill: #1baf7a; opacity: .07; }
+.pq-q.bad { fill: #d03b3b; opacity: .05; }
+
+.pq-grid { stroke: #eceef2; stroke-width: 1; }
+.pq-axis { stroke: #d0d5dd; stroke-width: 1; }
+
+/* 0% growth: a solid line, because growing versus shrinking is an absolute
+   boundary rather than a benchmark. */
+.pq-div { stroke: #667085; stroke-width: 1.5; }
+.pq-divlab {
+  font-size: 10px; font-weight: 640; fill: #475467;
+  font-variant-numeric: tabular-nums;
+}
+
+/* National premium mix: dotted amber, because it is a MOVING benchmark
+   computed from the plotted set, not a fixed threshold. The two dividers
+   must not read as the same kind of line. */
+.pq-div-mix {
+  stroke: #eb9834; stroke-width: 1.5; stroke-dasharray: 5 4;
+}
+.pq-divlab-mix {
+  font-size: 10px; font-weight: 680; fill: #8a5c00;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Network mean growth: a secondary reference, deliberately lighter than the
+   0% divider. Growing and growing-faster-than-the-network are different
+   questions and must not read as equally important lines. */
+.pq-mean { stroke: #98a2b3; stroke-width: 1; stroke-dasharray: 4 4; }
+.pq-meanlab { font-size: 9.5px; fill: #98a2b3; font-variant-numeric: tabular-nums; }
+
+.pq-tick { font-size: 10px; fill: #667085; font-variant-numeric: tabular-nums; }
+.pq-axislab { font-size: 11px; font-weight: 600; fill: #475467; }
+
+/* Only the diagonal is named. Legible but recessive — these are context for
+   a position, not a headline. */
+.pq-corner text {
+  font-size: 11.5px; font-weight: 680; letter-spacing: .01em;
+}
+.pq-corner text.good { fill: #0b6b49; opacity: .5; }
+.pq-corner text.bad { fill: #a52222; opacity: .45; }
+
+/* Bubbles */
+/* Only bubbles that go somewhere get the pointer. A hand cursor on an
+   inert bubble promises a click that does nothing. */
+.pq-bub circle { cursor: default; }
+.pq-bub.clickable circle { cursor: pointer; }
+
+.pq-bub circle {
+  stroke: #ffffff; stroke-width: 1;
+  opacity: .85;
+  transition: opacity .12s ease, stroke-width .12s ease;
+}
+.pq-bub:hover circle { opacity: 1; stroke-width: 2; }
+
+/* Peers recede so the account in question reads first. This page answers
+   "where do I sit", not "what does the network look like". */
+.pq-bub.dim circle { opacity: .3; }
+.pq-bub.dim:hover circle { opacity: .62; }
+
+.pq-bub.focus circle {
+  opacity: 1; stroke: #101828; stroke-width: 2.5;
+}
+
+.pq-clampmark {
+  font-size: 11px; font-weight: 700; fill: #ffffff;
+  pointer-events: none;
+}
+
+.pq-focuslab {
+  font-size: 11.5px; font-weight: 700; fill: #101828;
+  paint-order: stroke; stroke: #ffffff; stroke-width: 3px;
+}
+
+/* Tooltip */
+.pq-tip {
+  position: absolute; top: 10px; right: 10px; z-index: 30;
+  width: 268px; padding: 11px 12px 10px;
+  background: #ffffff; border: 1px solid #e4e7ec; border-radius: 9px;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, .16);
+  pointer-events: none;
+}
+.pq-tip-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; padding-bottom: 7px; margin-bottom: 7px;
+  border-bottom: 1px solid #f0f1f4;
+}
+.pq-tip-head b { font-size: 12.5px; font-weight: 690; color: #101828; }
+.pq-tip-q {
+  flex: none; font-size: 9.5px; font-weight: 700; padding: 2px 6px;
+  border-radius: 999px; text-transform: uppercase; letter-spacing: .03em;
+}
+/* Chips match the bubble fill exactly: green invest, blue stable, orange
+   opportunity, red potential divestment. A chip whose colour disagreed with
+   its bubble would be worse than no chip. */
+.pq-tip-q.compounding { background: rgba(27, 175, 122, .14); color: #0b6b49; }
+.pq-tip-q.premium-at-risk { background: rgba(59, 130, 246, .13); color: #1d4ed8; }
+.pq-tip-q.growth-to-convert { background: rgba(235, 152, 52, .16); color: #8a5c00; }
+.pq-tip-q.structural-risk { background: rgba(208, 59, 59, .12); color: #a52222; }
+
+.pq-tip-rows { display: block; }
+.pq-tip-rows span {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-size: 11.5px; line-height: 1.85; color: #475467;
+}
+.pq-tip-rows i { font-style: normal; }
+.pq-tip-rows b {
+  font-weight: 660; color: #101828; font-variant-numeric: tabular-nums;
+}
+
+.pq-tip-note {
+  margin: 7px 0 0; padding-top: 7px; border-top: 1px solid #f0f1f4;
+  font-size: 10.5px; line-height: 1.5; color: #667085;
+}
+.pq-tip-note.warn { color: #a52222; }
+
+.pq-tip-action {
+  margin: 7px 0 0; padding-top: 7px; border-top: 1px solid #f0f1f4;
+  font-size: 10.5px; line-height: 1.5; color: #101828; font-weight: 560;
+}
+
+/* Caption. A screenshot travels without its page, so the lens, both dividers,
+   the windows, the floor and the entity count all live here. */
+.pq-caption { margin-top: 10px; }
+
+.pq-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
+  padding-bottom: 8px; margin-bottom: 8px;
+  border-bottom: 1px solid #eceef2;
+  font-size: 10.5px; color: #475467;
+}
+.pq-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.pq-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.pq-legend-size { color: #98a2b3; margin-left: auto; }
+
+.pq-cap-line {
+  margin: 0 0 4px; font-size: 10.5px; line-height: 1.55; color: #475467;
+}
+.pq-cap-line.muted { color: #98a2b3; }
+.pq-cap-line b { color: #101828; font-weight: 660; }
+
+.pq-cap-warn {
+  margin: 6px 0 0; padding: 7px 9px; border-radius: 7px;
+  background: rgba(208, 59, 59, .06);
+  border: 1px solid rgba(208, 59, 59, .18);
+  font-size: 10.5px; line-height: 1.5; color: #a52222; font-weight: 560;
+}
+.pq-cap-warn.subtle {
+  background: rgba(250, 178, 25, .07);
+  border-color: rgba(250, 178, 25, .22);
+  color: #8a5c00; font-weight: 500;
+}
+
+/* Persistent territory labels. A halo keeps them legible over a bubble
+   without needing an opaque plate behind every one. */
+.pq-bublab {
+  font-size: 10px; font-weight: 640; fill: #344054;
+  paint-order: stroke; stroke: #ffffff; stroke-width: 2.5px;
+  pointer-events: none;
+}
+
+/* Ranked companion table — the chart shows position, this shows magnitude. */
+.pq-movers {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid #eceef2;
+}
+.pq-movers-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 10px; margin-bottom: 8px;
+  font-size: 12px; font-weight: 680; color: #101828;
+}
+.pq-movers-sub {
+  font-size: 10.5px; font-weight: 500; color: #98a2b3;
+  font-variant-numeric: tabular-nums;
+}
+
+.pq-movers-table { width: 100%; border-collapse: collapse; }
+.pq-movers-table th {
+  text-align: left; font-size: 10px; font-weight: 640;
+  text-transform: uppercase; letter-spacing: .04em; color: #98a2b3;
+  padding: 0 8px 5px 0; border-bottom: 1px solid #eceef2;
+}
+.pq-movers-table th.num, .pq-movers-table td.num { text-align: right; }
+.pq-movers-table td {
+  padding: 6px 8px 6px 0; font-size: 11.5px; color: #475467;
+  border-bottom: 1px solid #f5f6f8;
+  font-variant-numeric: tabular-nums;
+}
+.pq-movers-table td.name {
+  font-weight: 600; color: #101828;
+  max-width: 220px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pq-movers-table tbody tr { cursor: pointer; }
+.pq-movers-table tbody tr:hover { background: rgba(0, 0, 0, .022); }
+.pq-movers-table tbody tr.focus { background: rgba(59, 130, 246, .06); }
+.pq-movers-table tbody tr.focus td.name { font-weight: 700; }
+
+.pq-delta.premiumizing { color: #0b6b49; font-weight: 640; }
+.pq-delta.de-premiumizing { color: #a52222; font-weight: 640; }
+.pq-delta.holding { color: #667085; }
+
+.pq-movers-more {
+  appearance: none; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 11px; font-weight: 620; color: #475467;
+  padding: 8px 0 0;
+}
+.pq-movers-more:hover { color: #101828; text-decoration: underline; }
+
+/* Lens toggle + scope controls */
+.pq-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  margin-bottom: 12px;
+}
+.pq-lens { display: inline-flex; border: 1px solid #d0d5dd; border-radius: 8px; overflow: hidden; }
+.pq-lens button {
+  appearance: none; border: 0; background: #fff; cursor: pointer;
+  font: inherit; font-size: 11.5px; font-weight: 600; color: #475467;
+  padding: 6px 12px; transition: background .12s ease, color .12s ease;
+}
+.pq-lens button + button { border-left: 1px solid #d0d5dd; }
+.pq-lens button.on { background: #101828; color: #fff; }
+.pq-lens button:disabled { opacity: .45; cursor: not-allowed; }
+
+.pq-scope-note { font-size: 11px; color: #667085; }
+.pq-scope-note b { color: #101828; font-weight: 640; }
+
+/* Verdict panel — the retailer page must never require reading a scatter
+   plot unaided. */
+.pq-verdict {
+  border: 1px solid #e4e7ec; border-left: 3px solid #101828;
+  border-radius: 9px; padding: 12px 14px; margin-bottom: 14px;
+  background: #fcfcfd;
+}
+.pq-verdict.compounding { border-left-color: #1baf7a; }
+.pq-verdict.premium-at-risk { border-left-color: #3b82f6; }
+.pq-verdict.growth-to-convert { border-left-color: #eb9834; }
+.pq-verdict.structural-risk { border-left-color: #d03b3b; }
+
+.pq-verdict-q {
+  font-size: 14px; font-weight: 700; color: #101828; margin: 0 0 3px;
+}
+.pq-verdict-sub { margin: 0 0 8px; font-size: 11.5px; color: #667085; }
+.pq-verdict-figs {
+  display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 8px;
+}
+.pq-verdict-figs span {
+  display: inline-flex; flex-direction: column; gap: 1px;
+  font-size: 10.5px; color: #667085;
+}
+.pq-verdict-figs b {
+  font-size: 14px; font-weight: 690; color: #101828;
+  font-variant-numeric: tabular-nums;
+}
+.pq-verdict-action {
+  margin: 0; font-size: 11.5px; line-height: 1.55; color: #344054;
+}
+
+/* Discussion point, never a verdict on the retailer. */
+.pq-verdict-caveat {
+  margin: 8px 0 0; padding-top: 8px; border-top: 1px solid #eceef2;
+  font-size: 10.5px; line-height: 1.5; color: #98a2b3;
+}
+
+@media (max-width: 720px) {
+  .pq-tip { position: static; width: auto; margin-top: 10px; }
+  .pq-legend-size { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-bub circle { transition: none; }
+}
