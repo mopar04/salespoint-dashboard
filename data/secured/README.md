@@ -5,10 +5,16 @@ the authenticated API in the Azure target).
 
 | File | Committed? | Notes |
 |---|---|---|
-| `sales.json` | ✅ Yes | Bikes sell-in/sell-through feed |
-| `equipment/` | ✅ Yes | Compact index + lazy scope-detail files |
+| `sales.json` | ❌ No | Bikes sell-in/sell-through feed (real data) |
+| `equipment/` | ❌ No | Compact index + lazy scope-detail files (real data) |
+| `prebook/appdata.js` | ❌ No | PreBook `window.APPDATA`, moved byte-for-byte out of index.html |
+| `prebook/onhand_feed.js` | ❌ No | PreBook on-hand side-car (`window.PREBOOK_ONHAND`), written by the pipeline |
+| `prebook/monthly_model_sellthrough_profiles.js` | ❌ No | PreBook monthly history profiles |
 | `roster.sample.json` | ✅ Yes | **DE-IDENTIFIED** — synthetic names/emails, real structure |
 | `roster.json` | ❌ **No — git-ignored** | **Real personnel data. Never commit.** |
+
+This whole folder is git-ignored except this README and `*.sample.json`. Point the
+app at a different copy with `SALESPOINT_DATA_DIR=/path/to/secured npm run dev`.
 
 ## Why roster.json is not in the repo
 

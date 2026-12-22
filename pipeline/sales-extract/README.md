@@ -162,7 +162,7 @@ The UI generates this per run against whichever version folder you point it at
 |---|---|---|
 | `eqsales.json` | `data/secured/equipment/eqsales.json` | Input to the builder — the dashboard doesn't read it directly |
 | *(then run)* `tools/build-equipment-feed.mjs` | writes `data/secured/equipment/index.json` + `details/*.json` | **This is what refreshes Equipment** |
-| `onhand_feed.js` | `app/public/prebook/data/onhand_feed.js` | Side-car global; never touches `window.APPDATA` |
+| `onhand_feed.js` | `data/secured/prebook/onhand_feed.js` | Side-car global; never touches `window.APPDATA` |
 | `bikesales.json` | 🛑 **staging only** | Must clear the governed legacy→PY27 bridge. The pipeline then rebuilds `sales.json` from it with `build_sales_json.py` (never copy it over `sales.json`) |
 | `diagnostics_*.json` | keep in staging | Evidence for what was loaded and excluded |
 

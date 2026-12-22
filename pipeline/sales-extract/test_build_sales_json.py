@@ -70,6 +70,24 @@ class BuildSalesJson(unittest.TestCase):
         self.assertEqual(next(r for r in out["retailers"] if r["id"] == "R-9000002")["name"], "SAMPLE BIKE SHOP")
         self.assertEqual(summary["retailersAdded"], 1)
 
+    def test_new_account_gets_territory_by_number(self):
+        t = template(3)
+        t["stores"][0].update(territoryId="us-xx-12", regionId="us-xx")
+        self.bikes["records"][2]["territory"] = "US-12"
+        out, summary = B.build(self.bikes, t)
+        store = next(s for s in out["stores"] if s["id"] == "S-9000002")
+        self.assertEqual((store["territoryId"], store["regionId"]), ("us-xx-12", "us-xx"))
+        self.assertEqual(summary["addedWithoutTerritory"], 0)
+
+    def test_ambiguous_or_unknown_territory_is_left_blank(self):
+        idx = B.territory_index({"stores": [
+            {"territoryId": "us-xx-12", "regionId": "us-xx"},
+            {"territoryId": "us-yy-12", "regionId": "us-yy"},
+            {"territoryId": "ca-e-10-11", "regionId": "ca-e"}]})
+        self.assertEqual(B.resolve_territory("US-12", idx), ("", ""))
+        self.assertEqual(B.resolve_territory("US-99", idx), ("", ""))
+        self.assertEqual(B.resolve_territory("CA-11", idx), ("ca-e-10-11", "ca-e"))
+
     def test_account_only_outside_window_is_dropped(self):
         out, _ = B.build(self.bikes, template(3))
         self.assertNotIn("R-9000003", out["sales"])

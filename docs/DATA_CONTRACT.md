@@ -8,7 +8,9 @@
 | Bikes | `data/secured/sales.json` | Bike sell-in/sell-through state only |
 | Equipment summary | `data/secured/equipment/index.json` | Compact startup summary by scope |
 | Equipment details | `data/secured/equipment/details/<scope>.json` | Lazy category/family/model drill data |
-| PreBook monthly profile | `app/public/prebook/data/monthly_model_sellthrough_profiles.js` | Factual retailer/model monthly history for sell-in horizon calculation |
+| PreBook catalog/retailers | `data/secured/prebook/appdata.js` | `window.APPDATA`, opaque; moved byte-for-byte from the old inline block |
+| PreBook on-hand | `data/secured/prebook/onhand_feed.js` | `window.PREBOOK_ONHAND` side-car from the pipeline |
+| PreBook monthly profile | `data/secured/prebook/monthly_model_sellthrough_profiles.js` | Factual retailer/model monthly history for sell-in horizon calculation |
 
 ## Standardized historical source format
 

@@ -159,6 +159,34 @@ def _add(obj, rec, start, n):
     return True
 
 
+COUNTRY_LABEL = {"US": "US", "CA": "Canada", "MX": "Mexico"}
+
+
+def territory_index(template: dict):
+    """{(country, "12") or (country, "12A"): {(territoryId, regionId), ...}}.
+
+    Built from the ids the template's stores already use ("us-xx-12",
+    "ca-x-10-11"), so the lookup follows territory NUMBER, not name.
+    """
+    index = {}
+    for s in template.get("stores", []):
+        tid = str(s.get("territoryId") or "")
+        parts = tid.split("-")
+        for token in parts[1:]:
+            if re.fullmatch(r"\d+[A-Za-z]?", token):
+                key = (parts[0].upper(), token.lstrip("0").upper())
+                index.setdefault(key, set()).add((tid, s.get("regionId") or ""))
+    return index
+
+
+def resolve_territory(code, index):
+    """(territoryId, regionId) for a source code like "US-12"; blank if the
+    number is unknown or ambiguous (never guessed)."""
+    m = re.match(r"^([A-Z]{2})-0*(\d+[A-Z]?)$", str(code or "").strip().upper())
+    hits = index.get((m.group(1), m.group(2)), set()) if m else set()
+    return next(iter(hits)) if len(hits) == 1 else ("", "")
+
+
 def build(bikesales: dict, template: dict, months: int | None = None):
     """Return (sales_json, summary). `summary` holds counts only."""
     all_months = list(bikesales.get("meta", {}).get("months") or [])
@@ -195,23 +223,26 @@ def build(bikesales: dict, template: dict, months: int | None = None):
     sales = {rid: _finish(o) for rid, o in sales.items()
              if rid in template_ids or rid in first_rec}
 
-    added_retailers = 0
+    added_retailers = unassigned = 0
+    territories = territory_index(template)
     for rid in sorted(first_rec):
         if rid in known:
             continue
         rec = first_rec[rid]
         acct = rid[2:]
+        tid, region = resolve_territory(rec.get("territory"), territories)
+        unassigned += not tid
         result.setdefault("retailers", []).append({
             "id": rid, "name": _retailer_name(rec.get("customer"), acct),
-            "territoryId": "", "accountNumber": acct,
+            "territoryId": tid, "accountNumber": acct,
             "creditGood": True, "directDebit": True,
         })
         if rid not in stores:
             result.setdefault("stores", []).append({
-                "id": f"S-{acct}", "retailerId": rid, "regionId": "",
-                "territoryId": "", "name": _retailer_name(rec.get("customer"), acct),
+                "id": f"S-{acct}", "retailerId": rid, "regionId": region,
+                "territoryId": tid, "name": _retailer_name(rec.get("customer"), acct),
                 "address": "", "city": "", "state": rec.get("locationState") or "",
-                "country": rec.get("market") or "", "demographics": {},
+                "country": COUNTRY_LABEL.get(rec.get("market"), rec.get("market") or ""), "demographics": {},
                 "floorPlanUrl": "", "status": "Active",
             })
         added_retailers += 1
@@ -229,6 +260,7 @@ def build(bikesales: dict, template: dict, months: int | None = None):
     summary = {
         "months": n, "firstMonth": window[0], "lastMonth": window[-1],
         "retailers": len(result["sales"]), "retailersAdded": added_retailers,
+        "addedWithoutTerritory": unassigned,
         "recordsContributing": contributing,
     }
     return result, summary

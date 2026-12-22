@@ -1,0 +1,1363 @@
+**index.html**
+
+**index.html**
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PY27 Tailwind &middot; Prebook Auto-Builder</title>
+<style>
+:root{
+  --red:#E31C24; --ink:#14171A; --ink2:#3d444b; --mut:#6b7480; --line:#e4e7eb;
+  --bg:#f5f6f8; --card:#ffffff; --good:#0a8f4e; --good-bg:#e6f6ee; --warn:#b26a00;
+  --bad:#c01722; --bad-bg:#fdebec; --blue:#0b6bcb; --gold:#9a6b00; --pro:#0b6bcb; --ultra:#7a2bd6;
+  --shadow:0 1px 3px rgba(20,23,26,.08),0 1px 2px rgba(20,23,26,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);font-size:14px;line-height:1.45}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* header */
+header.app{background:var(--ink);color:#fff;border-bottom:3px solid var(--red)}
+header.app .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:16px}
+.brand .mark{background:var(--red);color:#fff;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-weight:900}
+.brand small{font-weight:600;color:#aeb6c0;font-size:11px;display:block;letter-spacing:.04em;text-transform:uppercase}
+.retsel{margin-left:auto;display:flex;align-items:center;gap:8px}
+.retsel select{background:#21262c;color:#fff;border:1px solid #353c44;border-radius:7px;padding:8px 10px;font-size:13px}
+.retsel select:hover{border-color:#4a525b}
+.retsel label{font-size:11px;color:#aeb6c0;text-transform:uppercase;letter-spacing:.05em}
+.casc-sep{color:#6b7480;font-size:15px;font-weight:700}
+.verbadge{font-size:10px;font-weight:700;letter-spacing:.04em;color:#aeb6c0;background:#21262c;border:1px solid #353c44;border-radius:6px;padding:3px 8px;text-transform:uppercase}
+@media(max-width:900px){.retsel{flex-wrap:wrap;gap:5px}.casc-sep{display:none}}
+/* stepper */
+.stepper{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;box-shadow:var(--shadow)}
+.stepper .wrap{display:flex;gap:4px}
+.step{flex:1;display:flex;align-items:center;gap:10px;padding:13px 14px;border:none;background:none;color:var(--mut);
+  border-bottom:3px solid transparent;text-align:left}
+.step:hover{background:#fafbfc}
+.step .n{width:24px;height:24px;border-radius:50%;background:#eef0f3;color:var(--mut);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.step.active{color:var(--ink);border-bottom-color:var(--red)}
+.step.active .n{background:var(--red);color:#fff}
+.step .t{font-weight:700;font-size:13px}.step .s{font-size:11px;color:var(--mut)}
+/* layout */
+main{padding:22px 0 60px}
+.panel{display:none}.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700;margin-bottom:7px}
+.kpi{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.kpi.sm{font-size:20px}
+.sub{font-size:12px;color:var(--mut);margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.pill.std{background:#eef0f3;color:#4a525b}.pill.pro{background:#e4effb;color:var(--pro)}.pill.ultra{background:#f0e6fb;color:var(--ultra)}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.sectiontitle{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sectiontitle h2{font-size:17px}.sectiontitle .ln{flex:1;height:1px;background:var(--line)}
+table.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{background:#fafbfc;text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:9px 12px;border-bottom:1px solid #f0f2f4;text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover{background:#fafbfc}
+.tbl tfoot td{font-weight:800;background:#fafbfc;border-top:2px solid var(--line)}
+.muted{color:var(--mut)}.mono{font-variant-numeric:tabular-nums}
+.delta{font-weight:700}.delta.up{color:var(--good)}.delta.dn{color:var(--bad)}
+.bar{height:8px;background:#eef0f3;border-radius:5px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:5px}
+.note{background:#fffaf0;border:1px solid #f0e2c0;border-radius:10px;padding:11px 13px;font-size:12.5px;color:#6b5a2d}
+.note b{color:#5a4a1d}
+.flex{display:flex;gap:14px}.flex.wrap{flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:14px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;color:var(--ink)}
+.btn:hover{border-color:#c7ccd2;background:#fafbfc}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.primary:hover{background:#c4161d}
+.btn.ghost{background:transparent}
+.btn.lg{padding:13px 22px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* Recommended Buy — supply-month horizon */
+.supply-strip{margin:14px 0 16px;padding:14px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
+.supply-hd{display:flex;align-items:start;justify-content:space-between;gap:18px;margin-bottom:10px}.supply-hd h3{font-size:13px}.supply-meta{white-space:nowrap;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.supply-controls{display:flex;align-items:center;gap:12px;width:100%}.month-chips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;flex:1;min-width:0}.month-chip{width:100%;min-width:0;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 6px;font-weight:700;font-size:12px;color:var(--ink);white-space:nowrap}.month-chip:hover{border-color:#93b9e5;background:#f4f8fd}.month-chip[aria-pressed="true"]{background:var(--pro);border-color:var(--pro);color:#fff}.month-chip[aria-pressed="true"]:hover{background:#095ead;border-color:#095ead}.month-short{display:none}
+.supply-actions{margin-left:auto;display:flex;gap:6px;flex:none}.supply-actions .btn{min-width:80px;padding:9px 10px;font-size:12px}.supply-source{display:block;margin-top:9px;font-size:11.5px;color:var(--mut)}
+@media(max-width:1100px){.month-long{display:none}.month-short{display:inline}}
+@media(max-width:760px){.supply-hd{display:block}.supply-meta{margin-top:7px}.supply-controls{align-items:flex-start;flex-direction:column}.month-chips{width:100%;grid-template-columns:repeat(6,minmax(0,1fr))}.supply-actions{margin-left:0;align-self:flex-end}.supply-actions .btn{min-width:80px}}
+/* optimizer */
+.opt{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+@media(max-width:980px){.opt{grid-template-columns:1fr}}
+.impact{position:sticky;top:78px}
+.impact .card{padding:0;overflow:hidden}
+.impact .hd{background:var(--ink);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.impact .hd h3{color:#fff;margin:0;font-size:13px}
+.irow{display:flex;justify-content:space-between;align-items:baseline;padding:10px 16px;border-bottom:1px solid #f0f2f4}
+.irow .l{font-size:12.5px;color:var(--ink2)}.irow .v{font-weight:800;font-variant-numeric:tabular-nums}
+.irow.tot{background:#fafbfc}.irow.tot .l{font-weight:800;color:var(--ink)}.irow.tot .v{font-size:18px}
+.flash{animation:flash 1.1s ease}
+@keyframes flash{0%{background:#fff7cc}100%{background:transparent}}
+.modgrp{margin-bottom:18px}
+.modgrp>h4{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:9px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:9px 16px;font-weight:700;font-size:13px;color:var(--ink2)}
+.seg button.on{color:#fff}
+.seg button.on[data-t="Standard"]{background:#4a525b}.seg button.on[data-t="Pro"]{background:var(--pro)}.seg button.on[data-t="Ultra"]{background:var(--ultra)}
+.qbtns{display:flex;gap:10px;flex-wrap:wrap}
+.qbtn{flex:1;min-width:150px;border:1.5px dashed #c7ccd2;background:#fff;border-radius:11px;padding:13px;text-align:left}
+.qbtn:hover:not(:disabled){border-color:var(--red);background:#fff8f8}
+.qbtn .qt{font-weight:800;font-size:14px;display:flex;align-items:center;gap:7px}
+.qbtn .qs{font-size:11.5px;color:var(--mut);margin-top:3px}
+.qbtn.met{border-style:solid;border-color:var(--good);background:var(--good-bg)}
+.qbtn.met .qt{color:var(--good)}
+.sld{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.sld label{font-size:12.5px;width:140px;color:var(--ink2)}
+.sld input[type=range]{flex:1;accent-color:var(--red)}
+.sld .vv{width:54px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:7px}
+.chk input{accent-color:var(--red);width:16px;height:16px}
+/* page-3 editor */
+.bktile{border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:10px;background:#fff}
+.bktile .bh{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.bktile .bh .nm{font-weight:800;font-size:13px}
+.bktile .bstat{margin-left:auto;font-size:11px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.bktile .sld label{width:118px}
+.qin,.cwin{border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+.qin:focus,.cwin:focus{outline:2px solid var(--red);outline-offset:-1px}
+.cw{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;color:var(--ink2);margin:0 7px 4px 0;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.alloc .irow{padding:6px 0;border-bottom:1px solid #f0f2f4}
+.edhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.edhd select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;min-width:200px}
+.edscroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.edscroll table{border:none;box-shadow:none;width:100%}
+.edscroll thead th{position:sticky;top:0;z-index:1}
+/* editor highlighting */
+tr.autorow>td{background:#eafaf0}
+tr.autorow:hover>td{background:#e0f5e8}
+.qin.up{color:var(--good);font-weight:800}
+.qin.dn{color:var(--bad);font-weight:800}
+.qin.manual{border-color:var(--warn);background:#fff8ec}
+.allocmodel{display:flex;justify-content:space-between;padding:3px 0 3px 18px;font-size:11.5px;color:var(--ink2)}
+.allocscroll{max-height:300px;overflow:auto;margin:0 -4px;padding:0 4px}
+.szin{border:1px solid var(--line);border-radius:6px;padding:3px 5px;font-size:11px;width:38px;text-align:right}
+/* full-screen editor */
+.fsmodal{display:none;position:fixed;inset:0;background:rgba(20,23,26,.55);z-index:100;padding:22px}
+.fsmodal.show{display:block}
+.fsmodal .inner{background:#fff;border-radius:14px;max-width:1280px;margin:0 auto;height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.35)}
+.fsmodal .fshd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.fsmodal .fshd h3{font-size:15px}
+.fsmodal .fsbody{flex:1;overflow:auto;padding:6px 18px 18px}
+.fsmodal select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-weight:700;font-size:13px}
+.fsbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink2)}
+.fsbtn:hover{border-color:var(--red);color:var(--red)}
+/* svg chart */
+.chart{width:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.progwrap{margin:11px 0}
+.progwrap .lab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.qgate{font-size:11px;color:var(--mut)}
+.hl{display:flex;flex-direction:column;gap:8px}
+.hl .it{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;background:#fafbfc;border:1px solid var(--line);border-radius:10px}
+.hl .it .ic{width:26px;height:26px;border-radius:7px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;font-size:13px}
+.hl .it b{display:block}.hl .it span{font-size:12.5px;color:var(--ink2)}
+.gauge{position:relative}
+.banner{background:linear-gradient(100deg,#1a1d21,#2a2f36);color:#fff;border-radius:14px;padding:20px 22px;display:flex;gap:20px;align-items:center;box-shadow:var(--shadow)}
+.banner .big{font-size:30px;font-weight:800}
+.confirmbox{background:var(--good-bg);border:1px solid #b7e3c9;border-radius:12px;padding:16px;margin-top:14px;display:none}
+.confirmbox.show{display:block}
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
+.tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:#eef0f3;color:#5a626b;text-transform:uppercase}
+.tag.prem{background:#f0e6fb;color:var(--ultra)}.tag.std{background:#eef0f3;color:#5a626b}
+.scroll{max-height:440px;overflow:auto;border-radius:12px;border:1px solid var(--line)}
+.scroll table{border:none}
+.right{text-align:right}
+.tiny{font-size:11px}
+</style>
+</head>
+<body>
+<header class="app"><div class="wrap">
+  <div class="brand"><span class="mark">S</span><div>Prebook Auto-Builder<small>PY27 Tailwind &middot; USA</small></div></div>
+  <span class="verbadge" title="Build version — confirm you're on the latest">BUILD 2026-07-12 &middot; PY27-BRIDGE</span>
+  <div class="retsel">
+    <select id="selMarket" title="Market" style="min-width:74px"></select>
+    <span class="casc-sep">&rsaquo;</span>
+    <select id="selRegion" title="Region" style="min-width:120px"></select>
+    <span class="casc-sep">&rsaquo;</span>
+    <select id="selTerr" title="Territory" style="min-width:96px"></select>
+    <span class="casc-sep">&rsaquo;</span>
+    <select id="selShop" title="Shop" style="min-width:280px"></select>
+  </div>
+</div></header>
+
+<nav class="stepper"><div class="wrap">
+  <button class="step active" data-p="0"><span class="n">1</span><span><span class="t">Store Overview</span><br><span class="s">Performance &amp; program</span></span></button>
+  <button class="step" data-p="1"><span class="n">2</span><span><span class="t">Recommended Buy</span><br><span class="s">Baseline from last year</span></span></button>
+  <button class="step" data-p="2"><span class="n">3</span><span><span class="t">Optimize My Order</span><br><span class="s">Modifiers &amp; tiers</span></span></button>
+  <button class="step" data-p="3"><span class="n">4</span><span><span class="t">Review &amp; Confirm</span><br><span class="s">Credit line &amp; upload</span></span></button>
+</div></nav>
+
+<main class="wrap">
+  <!-- STEP 1 -->
+  <section class="panel active" id="p0">
+    <div id="bootmsg" style="max-width:720px;margin:56px auto;padding:26px;background:#fff;border:1px solid #e4e7eb;border-radius:14px;box-shadow:0 1px 3px rgba(20,23,26,.1)">
+      <h2 style="margin-bottom:10px">Starting the Prebook Auto-Builder…</h2>
+      <p style="color:#6b7480;margin:0 0 10px">If this message doesn't disappear within a second, the viewer you're using is blocking interactive content.
+        <b>Open the file in a web browser</b> (Chrome, Edge, or Safari): download it from your files, then double-click the downloaded <b>.html</b> file.</p>
+      <div id="booterr" style="margin-top:8px;color:#c01722;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:pre-wrap"></div>
+    </div>
+  </section>
+  <!-- STEP 2 -->
+  <section class="panel" id="p1"></section>
+  <!-- STEP 3 -->
+  <section class="panel" id="p2"></section>
+  <!-- STEP 4 -->
+  <section class="panel" id="p3"></section>
+  <div class="foot" id="foot"></div>
+</main>
+<div id="fsModal" class="fsmodal"></div>
+
+<script>window.addEventListener('error',function(e){var b=document.getElementById('booterr');if(b){b.textContent+=(e.message||'script error')+' (line '+(e.lineno||'?')+')\n';}});</script>
+<script src="data/supply_month_logic.js"></script>
+<script src="/local/prebook/monthly_model_sellthrough_profiles.js"></script>
+<script src="/local/prebook/onhand_feed.js"></script>
+<script src="/local/prebook/appdata.js"></script>
+<script>if(!window.APPDATA){document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML='<div style="font:16px system-ui;padding:40px;max-width:640px">'+'<h2>PreBook data not loaded</h2><p>Expected <code>prebook/appdata.js</code> in the secured data folder. '+'Run <code>node tools/migrate-prebook-data.mjs</code> once, or check <code>SALESPOINT_DATA_DIR</code>.</p></div>';});throw new Error("PreBook: window.APPDATA missing");}</script>
+<script>
+"use strict";
+const D = window.APPDATA, R = D.rules;
+const fmt$ = n => (n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString();
+const fmt$2 = n => "$"+(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct = n => (n*100).toFixed(0)+"%";
+const pct1 = n => (n*100).toFixed(1)+"%";
+const TIERCLR={Standard:"#4a525b",Pro:"#0b6bcb",Ultra:"#7a2bd6"};
+const SEGMENT_COLORS=['#e4cf98','#0b6bcb','#7a2bd6'];
+const LENSNAME={performance:"Performance (Road / MTB / Levo)",turboActive:"Turbo Active (Vado / Como / Haul)",fitness:"Fitness"};
+
+// ---- index data ----
+const MODELS={}; D.models.forEach(m=>MODELS[m.i]=m);
+const RET=D.retailers;
+// retailer -> facts
+const RFACTS={};
+D.facts.forEach(([ri,mi,sinq,sinr,stq])=>{ (RFACTS[ri]=RFACTS[ri]||[]).push({mi,sinq,sinr,stq}); });
+
+// ---- helpers ----
+function unitCost(f){ // wholesale the retailer pays (robust to models not in this retailer's history)
+  if(!f) return 0;
+  if(f.sinq>0) return f.sinr/f.sinq;
+  const m=MODELS[f.mi]; return m ? (m.prog || (m.msrp? m.msrp*0.62 : 0)) : 0;
+}
+function modelMSRP(f){ const m=f?MODELS[f.mi]:null; if(m&&m.msrp) return m.msrp; const c=unitCost(f); return c>0? c/0.62 : 0; }
+function factFor(mi){ return (RFACTS[curRet]||[]).find(x=>x.mi==mi) || {mi:+mi,sinq:0,sinr:0,stq:0}; }
+function marginCat(m){
+  if(m.tier==="SW") return "sworks";
+  if(m.lens==="turboActive") return "turboActive";
+  if(m.lens==="performance" && m.exp==="TURBO") return "turboPerf"; // Levo/Kenevo/Creo
+  return "analog";
+}
+function bandMargin(cat,msrp,tier){ const t=R.margins[cat]; for(const b of t){ if(msrp>=b.min) return b[tier]; } return t[t.length-1][tier]; }
+
+// ====== STATE ======
+let curRet=null;       // retailer index
+let baseline={};       // mi -> qty (recommended)
+const SUPPLY_MONTHS=window.PREBOOK_SUPPLY_MONTHS.MONTHS;
+const SUPPLY_MONTH_DISPLAY=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SUPPLY_MONTH_LABELS={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+let selectedSupplyMonths=Object.fromEntries(SUPPLY_MONTHS.map(month=>[month,true]));
+let order={};          // mi -> qty (working, step3)
+let equip={};          // placeholder idx -> {units}
+let tier="Pro";        // selected program tier
+let anticip=0;         // anticipation discount pct
+let prevSnapshot=null; // for net-change flashing
+let bmods={};        // per rider-experience bucket: {EXP:{all:0,prem:0}}
+let manual={};       // {mi:qty} manual quantity overrides (win over sliders, persist)
+let colorsplit={};   // {mi:[{name,pct}]} placeholder colorway allocation
+let sizesplit={};    // {mi:[{name,pct}]} placeholder size allocation (full-screen editor)
+let fsOpen=false;    // full-screen editor open
+let equipPct=0;      // equipment attach % of bike cost
+let editCat=null;    // selected category in the product editor
+let qualifyActive=null;  // legacy action state retained for compatibility
+let qualifySnap=null;
+let previewTier=null;   // temporary higher-tier economic scenario; never changes verified tier
+let previewTimer=null;
+
+// ====== BDM PROGRAM FOUNDATION ======
+// Legacy mode keeps the original V1 behavior intact. Audit mode lets the BDM
+// apply known program results before reviewing order economics and recommendations.
+const DEFAULT_FOUNDATION={auditTier:"Standard",presenceRate:0,mixRate:0,booking:false,financial:false,sconnect:false,education:false,npi:false,turboGrowth:false};
+let foundation={...DEFAULT_FOUNDATION};
+function effectiveTier(requested){ return previewTier && requested===previewTier ? previewTier : foundation.auditTier; }
+function toggleTierPreview(T){
+  if(T===foundation.auditTier)return;
+  if(previewTier===T){ previewTier=null; clearTimeout(previewTimer); previewTimer=null; render(2,true); return; }
+  previewTier=T; clearTimeout(previewTimer); previewTimer=setTimeout(()=>{previewTier=null;previewTimer=null;render(2,true)},10000); render(2,true);
+}
+function maxFoundationRate(T){ return T==="Ultra" ? 0.05 : T==="Pro" ? 0.025 : 0; }
+function premiumRate(T){
+  const max=maxFoundationRate(T);
+  return Math.min(max,foundation.presenceRate)+Math.min(max,foundation.mixRate);
+}
+function foundationReady(T){ return T!=="Standard" && foundation.booking && foundation.financial && foundation.sconnect && foundation.education && foundation.npi; }
+function turboGrowthReady(){ return foundation.turboGrowth; }
+function foundationStatus(){
+  if(foundation.auditTier==="Standard") return "Standard pricing foundation";
+  return foundationReady(foundation.auditTier) ? "Program foundation verified" : "Program foundation incomplete";
+}
+function resetFoundation(){ foundation={...DEFAULT_FOUNDATION}; tier="Standard"; render(0); }
+function foundationCardHTML(){
+  const actual=effectiveTier(tier), cap=maxFoundationRate(actual);
+  const rateOptions=(selected)=>[0,0.025,0.05].map(v=>`<option value="${v}"${selected===v?" selected":""}${v>cap?" disabled":""}>${pct1(v)}</option>`).join("");
+  const checks=[
+    ["booking","Qualifying booking",">= 50% Bike & Equipment Milestone"],
+    ["financial","Financial standing","Credit current + Direct Debit active"],
+    ["sconnect","S-Connect data","Current sell-through reporting active"],
+    ["education","Education complete","Required Specialized University / certification complete"],
+    ["npi","NPI participation","Program requirement confirmed"],
+    ["turboGrowth","Turbo Active growth","10%+ PY26 Active revenue growth confirmed"],
+  ];
+  return `<div class="card" style="margin-top:18px;border-left:4px solid var(--blue)">
+    <div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap">
+      <div style="flex:1;min-width:270px"><h3 style="color:var(--blue)">BDM program foundation</h3><div class="sub">Apply known audit and program results before reviewing pricing, rebate opportunity, and order recommendations.</div></div>
+      <span class="pill ${foundationReady(actual)?"good":"std"}">${foundationStatus()}</span>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:14px">
+      <div class="tiny"><b>Verified Tailwind tier</b><div style="display:flex;margin-top:5px">${['Standard','Pro','Ultra'].map((t,i)=>{const clr=SEGMENT_COLORS[i];return `<button type="button" data-tier-option="${t}" style="flex:1;padding:8px 6px;border:1px solid ${clr};${i?'border-left:0;':''}border-radius:${i===0?'7px 0 0 7px':i===2?'0 7px 7px 0':'0'};background:${foundation.auditTier===t?clr:'#fff'};color:${i===0?'#15191d':foundation.auditTier===t?'#fff':clr};font-weight:800">${t}</button>`}).join('')}</div></div>
+      <div class="tiny"><b>Premium Presence rate</b><div style="display:flex;margin-top:5px">${[0,.025,.05].map((v,i)=>{const disabled=v>cap,clr=SEGMENT_COLORS[i];return `<button type="button" data-presence-option="${v}" ${disabled?'disabled':''} style="flex:1;padding:8px 6px;border:1px solid ${clr};${i?'border-left:0;':''}border-radius:${i===0?'7px 0 0 7px':i===2?'0 7px 7px 0':'0'};background:${foundation.presenceRate===v?clr:'#fff'};color:${i===0?'#15191d':foundation.presenceRate===v?'#fff':clr};font-weight:800;opacity:${disabled ? .42 : 1}">${pct1(v)}</button>`}).join('')}</div></div>
+      <div class="tiny"><b>Premium Mix rate</b><div style="display:flex;margin-top:5px">${[0,.025,.05].map((v,i)=>{const disabled=v>cap,clr=SEGMENT_COLORS[i];return `<button type="button" data-mix-option="${v}" ${disabled?'disabled':''} style="flex:1;padding:8px 6px;border:1px solid ${clr};${i?'border-left:0;':''}border-radius:${i===0?'7px 0 0 7px':i===2?'0 7px 7px 0':'0'};background:${foundation.mixRate===v?clr:'#fff'};color:${i===0?'#15191d':foundation.mixRate===v?'#fff':clr};font-weight:800;opacity:${disabled ? .42 : 1}">${pct1(v)}</button>`}).join('')}</div></div>
+    </div>
+    <div class="tiny muted" style="margin-top:10px">Presence and Mix are independent, quarterly audit inputs. In audit mode, on-invoice value reflects only the BDM-selected components; future rebates remain conditional on the readiness checks below.</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;margin-top:14px;align-items:stretch">${checks.map(([key,label,detail])=>`<button type="button" class="foundationCheck" data-foundation="${key}" aria-pressed="${foundation[key]?'true':'false'}" style="min-height:72px;padding:12px 14px;border:1px solid ${foundation[key]?'#a8d8b7':'#d8dde3'};border-radius:10px;background:${foundation[key]?'#eaf7ee':'#fff'};color:#15191d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px"><span style="font-size:18px;line-height:1;color:${foundation[key]?'#148a45':'#9aa3ad'}">${foundation[key]?'✓':'○'}</span><span style="font-weight:800">${label}</span><span class="tiny" style="color:#5d6873">${detail}</span></button>`).join('')}</div>
+    <div class="tiny muted" style="margin-top:14px;text-align:center">Audit mode is a BDM-reviewed scenario foundation, not a system-of-record verification.</div>
+  </div>`;
+}
+function wireFoundation(){
+  document.querySelectorAll('[data-tier-option]').forEach(el=>el.onclick=()=>{foundation.auditTier=el.dataset.tierOption;tier=foundation.auditTier;const cap=maxFoundationRate(tier);foundation.presenceRate=Math.min(foundation.presenceRate,cap);foundation.mixRate=Math.min(foundation.mixRate,cap);render(0);});
+  document.querySelectorAll('[data-presence-option]').forEach(el=>el.onclick=()=>{foundation.presenceRate=parseFloat(el.dataset.presenceOption);render(0);});
+  document.querySelectorAll('[data-mix-option]').forEach(el=>el.onclick=()=>{foundation.mixRate=parseFloat(el.dataset.mixOption);render(0);});
+  document.querySelectorAll("[data-foundation]").forEach(el=>el.onclick=()=>{const key=el.dataset.foundation; foundation[key]=!foundation[key];render(0);});
+}
+
+// ====== BASELINE ALGORITHM ======
+// A recorded zero sell-through is demand evidence, not missing data: do not replenish it.
+// rec = 0 when sell-through is zero; otherwise retain the conservative 70%–120% sell-in guardrail.
+function buildAnnualBaseline(ri){
+  const out={};
+  (RFACTS[ri]||[]).forEach(f=>{
+    const si=f.sinq, st=f.stq;
+    if(si<=0 && st<=0) return;
+    if(st<=0) return;
+    let rec=Math.max(st, 0.7*si);
+    rec=Math.min(rec, si>0?1.2*si:rec);
+    rec=Math.round(rec);
+    if(rec>0) out[f.mi]=rec;
+  });
+  return out;
+}
+function supplyProfile(ri=curRet){ return window.PREBOOK_SUPPLY_MONTHS.profileSummary(window.PREBOOK_MONTHLY_MODEL_SELLTHROUGH,ri,buildAnnualBaseline(ri),selectedSupplyMonths); }
+function selectedDemandShare(){ return supplyProfile().share; }
+let onhandOffsetPct = 0.5; // default: subtract 50% of on-hand from the recommendation
+let onhandStats = null;
+function onhandFor(ri, name){ const feed=window.PREBOOK_ONHAND; if(!feed||!feed.onhand) return null; const r=feed.onhand[String(ri)]; if(!r) return null; return r[name]||null; }
+function applyOnHandOffset(baselineByMi, ri){
+  const feed=window.PREBOOK_ONHAND; onhandStats=null;
+  if(!feed||!feed.onhand) return baselineByMi;
+  const groups={};
+  for(const mi in baselineByMi){ const m=MODELS[mi]; if(!m||!m.model) continue; (groups[m.model]=groups[m.model]||[]).push(mi); }
+  const out=Object.assign({}, baselineByMi);
+  let considered=0, removed=0, lines=0, stale=0; const latest=feed.asOfLatest;
+  for(const name in groups){
+    const oh=onhandFor(ri,name); if(!oh||!oh.qty) continue;
+    const mis=groups[name]; const D=mis.reduce((s,mi)=>s+(baselineByMi[mi]||0),0); if(D<=0) continue;
+    considered+=oh.qty; if(oh.asOf && latest && oh.asOf!==latest) stale++;
+    if(onhandOffsetPct<=0) continue;
+    const reduction=Math.min(D, Math.round(onhandOffsetPct*oh.qty)); if(reduction<=0) continue;
+    removed+=reduction; lines++;
+    const shares=mis.map(mi=>{ const raw=reduction*((baselineByMi[mi]||0)/D); return {mi, raw, floor:Math.floor(raw)}; });
+    let assigned=shares.reduce((s,x)=>s+x.floor,0), rem=reduction-assigned;
+    shares.sort((a,b)=>(b.raw-b.floor)-(a.raw-a.floor));
+    for(let k=0;k<shares.length&&rem>0;k++){ shares[k].floor++; rem--; }
+    shares.forEach(x=>{ const v=Math.max(0,(baselineByMi[x.mi]||0)-x.floor); if(v>0) out[x.mi]=v; else delete out[x.mi]; });
+  }
+  onhandStats={considered, removed, lines, stale, pct:onhandOffsetPct};
+  return out;
+}
+function onhandControlHTML(){
+  const feed=window.PREBOOK_ONHAND; if(!feed||!feed.onhand) return '';
+  const s=onhandStats||{considered:0,removed:0,lines:0,stale:0}; const pct=Math.round(onhandOffsetPct*100);
+  const asOf=feed.asOfLatest||'\u2014';
+  const staleNote = s.stale>0 ? ` \u00b7 <span style="color:var(--warn)">${s.stale} line(s) have older stock reads \u2014 verify before trusting</span>` : '';
+  return `<div class="supply-strip" aria-label="On-hand inventory offset">
+    <div class="supply-hd"><div><h3>On-hand inventory offset</h3>
+      <div class="sub">Reduce the recommended buy by a share of what this retailer is already sitting on. On-hand is evidence for a <b>partial</b> reduction, not a full backout. Latest stock read: ${asOf}${staleNote}.</div></div>
+      <div class="supply-meta"><b id="onhandPctLbl">${pct}%</b> of on-hand removed</div></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+      <input id="onhandSlider" type="range" min="0" max="100" step="5" value="${pct}" style="flex:1"/>
+      <button class="btn" id="onhandReset">Reset to 50%</button></div>
+    <div class="sub" style="margin-top:6px">Considering <b>${s.considered}</b> on-hand unit(s) across mapped lines \u00b7 removing <b>${s.removed}</b> unit(s) from this recommendation at ${pct}%.</div>
+  </div>`;
+}
+function buildBaseline(ri){
+  const annual=buildAnnualBaseline(ri), feed=window.PREBOOK_MONTHLY_MODEL_SELLTHROUGH;
+  const scaled=window.PREBOOK_SUPPLY_MONTHS.scaleAnnualBaseline(annual,mi=>window.PREBOOK_SUPPLY_MONTHS.demandShare(selectedSupplyMonths,window.PREBOOK_SUPPLY_MONTHS.modelProfile(feed,ri,mi).weights));
+  return applyOnHandOffset(scaled, ri);
+}
+function selectedSupplyMonthNames(){ return SUPPLY_MONTH_DISPLAY.filter(month=>selectedSupplyMonths[month]); }
+function supplyHorizonHTML(){ const profile=supplyProfile(), names=selectedSupplyMonthNames(), share=profile.share;
+  return `<div class="supply-strip" aria-label="PY27 sell-in month selection"><div class="supply-hd"><div><h3>PY27 sell-in horizon — two-month lead from prior-year sell-through</h3><div class="sub">Choose the months to receive sell-in. Each selected month is sized from the equivalent prior-year sell-through month two months later (for example: April sell-in ← June sell-through).</div></div><div class="supply-meta"><b>${names.length}/12 months</b> selected &middot; <b>${pct1(share)}</b> demand covered</div></div><div class="supply-controls"><div class="month-chips" role="group" aria-label="Selectable sell-in months">${SUPPLY_MONTH_DISPLAY.map(month=>`<button type="button" class="month-chip" data-supply-month="${month}" aria-pressed="${selectedSupplyMonths[month]?'true':'false'}" aria-label="${SUPPLY_MONTH_LABELS[month]} sell-in"><span class="month-long">${SUPPLY_MONTH_LABELS[month]}</span><span class="month-short">${month}</span></button>`).join('')}</div><div class="supply-actions"><button type="button" class="btn" id="supplySelectAll">Select all</button><button type="button" class="btn" id="supplyClear">Deselect all</button></div></div><span class="supply-source"><b>Demand profile:</b> ${profile.source}. Each matching annual model uses its own actual monthly sell-through fractions; fallback is used only where that retailer × model is unmapped.</span></div>`;
+}
+function wireSupplyHorizon(){ document.querySelectorAll('[data-supply-month]').forEach(button=>button.onclick=()=>{selectedSupplyMonths[button.dataset.supplyMonth]=!selectedSupplyMonths[button.dataset.supplyMonth];baseline=buildBaseline(curRet);loadOrderFromBaseline();renderRecommended();}); const all=document.getElementById('supplySelectAll'),clear=document.getElementById('supplyClear'); if(all)all.onclick=()=>{SUPPLY_MONTHS.forEach(month=>selectedSupplyMonths[month]=true);baseline=buildBaseline(curRet);loadOrderFromBaseline();renderRecommended();}; if(clear)clear.onclick=()=>{SUPPLY_MONTHS.forEach(month=>selectedSupplyMonths[month]=false);baseline=buildBaseline(curRet);loadOrderFromBaseline();renderRecommended();}; const ohS=document.getElementById('onhandSlider'); if(ohS){ ohS.oninput=()=>{const l=document.getElementById('onhandPctLbl'); if(l)l.textContent=ohS.value+'%';}; ohS.onchange=()=>{ onhandOffsetPct=(+ohS.value)/100; baseline=buildBaseline(curRet); loadOrderFromBaseline(); renderRecommended(); }; } const ohR=document.getElementById('onhandReset'); if(ohR){ ohR.onclick=()=>{ onhandOffsetPct=0.5; baseline=buildBaseline(curRet); loadOrderFromBaseline(); renderRecommended(); }; } }
+
+// ====== RETAILER ROLLUP (PY26 actuals) ======
+function rollup(ri){
+  const fs=RFACTS[ri]||[]; let sinr=0,sinq=0,stq=0,premR=0,bikeR=0;
+  const byLens={}; const byPrem={prem:0,std:0};
+  fs.forEach(f=>{ const m=MODELS[f.mi];
+    sinr+=f.sinr; sinq+=f.sinq; stq+=f.stq; bikeR+=f.sinr;
+    if(m.prem){premR+=f.sinr; byPrem.prem+=f.sinr;} else byPrem.std+=f.sinr;
+    byLens[m.lens]=(byLens[m.lens]||0)+f.sinr;
+  });
+  const premShare = bikeR? premR/bikeR : 0;
+  const stRate = sinq? stq/sinq : 0;
+  // estimated current tier (proxy from premium share + sell-through)
+  let estTier="Standard";
+  if(premShare>=0.80 && stRate>=0.75) estTier="Ultra";
+  else if(premShare>=0.60) estTier="Pro";
+  return {sinr,sinq,stq,premShare,stRate,byLens,byPrem,models:fs.length,estTier,milestone:sinr};
+}
+
+// ====== FINANCE ENGINE (works on any {mi:qty} + equip) ======
+function compute(ord, eq, requestedTier, antPct, whatIf){
+  const T=whatIf?requestedTier:effectiveTier(requestedTier);
+  let bikeCost=0, premBikeCost=0, stdBikeCost=0, taCost=0, units=0, premUnits=0;
+  let bikeMSRPtot=0, baseMarginWeighted=0;
+  for(const mi in ord){ const q=ord[mi]; if(!q) continue; const m=MODELS[mi];
+    const f=(RFACTS[curRet]||[]).find(x=>x.mi==mi) || {mi:+mi,sinq:0,sinr:0,stq:0};
+    const c=unitCost(f), msrp=modelMSRP(f);
+    const ext=q*c; bikeCost+=ext; units+=q;
+    if(m.prem){premBikeCost+=ext; premUnits+=q;} else stdBikeCost+=ext;
+    if(m.lens==="turboActive") taCost+=ext;
+    const mc=marginCat(m); baseMarginWeighted += bandMargin(mc,msrp,T)*ext; bikeMSRPtot+=q*msrp;
+  }
+  // equipment placeholders
+  let equipCost=0;
+  D.equipPlaceholder.forEach((e,idx)=>{ const u=(eq[idx]||0); if(!u) return; equipCost+=u*e.prog; });
+  const orderCost = bikeCost+equipCost;
+  const stRate = Math.min(1, rollup(curRet).stRate || 0.75);
+  // Future rebates are only applied in BDM audit mode when program readiness is confirmed.
+  const rb=R.rebates, eligible=whatIf?(T!=="Standard"):foundationReady(T);
+  const potentialBikeRebate = bikeCost*rb.bike.sellIn[T] + (bikeCost*stRate)*rb.bike.sellThru[T];
+  const potentialEquipRebate= equipCost*rb.equip.sellIn[T] + (equipCost*stRate)*rb.equip.sellThru[T];
+  const potentialTurboGrowth= taCost*rb.turboActiveGrowth[T];
+  const bikeRebate = eligible ? potentialBikeRebate : 0;
+  const equipRebate= eligible ? potentialEquipRebate : 0;
+  const taGrowth   = eligible && (whatIf||turboGrowthReady()) ? potentialTurboGrowth : 0;
+  const rebate = bikeRebate+equipRebate+taGrowth;
+  // On-invoice pricing uses the audited Presence and Mix components in foundation mode.
+  const premiumIncentive = orderCost*premiumRate(T);
+  const anticipation  = (orderCost-premiumIncentive)*antPct;
+  const onInvoice = premiumIncentive+anticipation;
+  const netInvest = orderCost - onInvoice;
+  const totalReturn = rebate + onInvoice;
+  const netCost = orderCost - onInvoice - rebate;
+  const baseMarginPct = bikeCost? baseMarginWeighted/bikeCost : 0;
+  const earnedMargin = baseMarginPct + premiumRate(T) + (bikeCost? (bikeRebate/bikeCost) : 0);
+  const premShare = bikeCost? premBikeCost/bikeCost : 0;
+  const milestone = rollup(curRet).milestone || 1;
+  const bookingPct = orderCost/milestone;
+  return {tier:T,orderCost,bikeCost,equipCost,units,premUnits,premBikeCost,stdBikeCost,taCost,
+    rebate,bikeRebate,equipRebate,taGrowth,potentialBikeRebate,potentialEquipRebate,potentialTurboGrowth,programEligible:eligible,premiumRate:premiumRate(T),premiumIncentive,anticipation,onInvoice,netInvest,
+    totalReturn,netCost,baseMarginPct,earnedMargin,premShare,bookingPct,milestone,stRate};
+}
+
+// ====== QUALIFY ACTIONS (mutate order to reach a tier) ======
+function seedPremiumManual(targetExtra){
+  // Spread a residual premium requirement across distinct active product families;
+  // never concentrate a qualification action in one flagship SKU.
+  if(targetExtra<=0)return; const lenses=new Set(Object.keys(rollup(curRet).byLens));
+  let cands=D.models.filter(m=>m.prem&&m.prog&&lenses.has(m.lens)); if(!cands.length)cands=D.models.filter(m=>m.prem&&m.prog);
+  const seen=new Set(); cands=cands.sort((a,b)=>a.prog-b.prog).filter(m=>{const family=m.cat||m.model;if(seen.has(family))return false;seen.add(family);return true;}).slice(0,8); if(!cands.length)return;
+  let added=0,i=0; while(added<targetExtra&&i<5000){const m=cands[i%cands.length];manual[m.i]=(manual[m.i]!==undefined?manual[m.i]:(order[m.i]||0))+1;added+=m.prog;i++;}
+}
+function rebalanceToPremium(targetShare){
+  // Qualification is a composition change first: replace standard investment with
+  // premium investment before adding spend. This prevents a single-SKU dollar spike.
+  let c=compute(order,equip,tier,anticip), need=targetShare*c.bikeCost-c.premBikeCost; if(need<=0)return;
+  const standard=Object.keys(order).filter(mi=>MODELS[mi]&&!MODELS[mi].prem&&(order[mi]||0)>0);
+  const available=standard.reduce((sum,mi)=>sum+(order[mi]||0)*unitCost(factFor(mi)),0), shift=Math.min(need,available*.85);
+  standard.forEach(mi=>{const q=order[mi]||0, share=(q*unitCost(factFor(mi)))/Math.max(available,1), cut=Math.min(q,Math.floor((shift*share)/unitCost(factFor(mi))));if(cut>0)manual[mi]=q-cut;});
+  rebuildOrder(); c=compute(order,equip,tier,anticip); need=targetShare*c.stdBikeCost/(1-targetShare)-c.premBikeCost; seedPremiumManual(Math.max(0,need)); rebuildOrder();
+}
+// snapshot / restore for the revertible qualify toggle
+function snapState(){ return {bmods:JSON.parse(JSON.stringify(bmods)),manual:Object.assign({},manual),equipPct,tier}; }
+function restoreState(s){ bmods=JSON.parse(JSON.stringify(s.bmods)); manual=Object.assign({},s.manual); equipPct=s.equipPct; tier=s.tier; rebuildOrder(); }
+function setQualify(T){
+  if(qualifyActive===T){ if(qualifySnap) restoreState(qualifySnap); qualifyActive=null; qualifySnap=null; render(2,true); return; }
+  if(qualifyActive && qualifySnap) restoreState(qualifySnap);   // switching tiers: revert prior first
+  qualifySnap=snapState();                                      // capture state to revert to
+  applyQualify(T); qualifyActive=T; render(2,true);
+}
+function applyQualify(T){
+  const need=R.tierQual[T]; if(!need) return; const t=need.premiumShareMin;
+  // COMPOUND on the user's current Buy sliders (do NOT reset them). Premium share is reached by
+  // seeding premium product (there is no premium-shift slider) — volume via the Buy slider.
+  let c=compute(order,equip,T,anticip);
+  // 1) BOOKING — scale every bucket's Buy slider by the factor needed to reach the milestone
+  if(c.bookingPct < need.bookingPctMin){
+    const factor=need.bookingPctMin/Math.max(c.bookingPct,0.001);
+    buckets().forEach(ex=>{ const bm=bmods[ex]||{all:0};
+      bm.all=Math.round((Math.max(0.70,Math.min(1.40,(1+(bm.all||0)/100)*factor)))*100-100); bmods[ex]=bm; });
+    rebuildOrder(); c=compute(order,equip,T,anticip);
+    if(c.bookingPct < need.bookingPctMin-0.005){ // sliders capped at +40% -> top up via manual
+      const f=need.bookingPctMin/Math.max(c.bookingPct,0.001);
+      for(const mi in order) manual[mi]=Math.max(1,Math.round(order[mi]*f)); rebuildOrder(); c=compute(order,equip,T,anticip);
+    }
+  }
+  // 2) PREMIUM SHARE — rebalance existing standard spend into diversified premium
+  // families first; only a small residual may require new premium units.
+  rebalanceToPremium(t); c=compute(order,equip,T,anticip);
+  if(c.premShare < t-0.001){ seedPremiumManual(t*c.stdBikeCost/(1-t)-c.premBikeCost); rebuildOrder(); c=compute(order,equip,T,anticip); }
+  // 3) final booking safety top-up
+  if(c.bookingPct < need.bookingPctMin-0.005){
+    const f=need.bookingPctMin/Math.max(c.bookingPct,0.001);
+    for(const mi in order) manual[mi]=Math.max(1,Math.round(order[mi]*f)); rebuildOrder(); c=compute(order,equip,T,anticip);
+  }
+  if(T==="Ultra"){ // matching equipment — bump until the 12% gate clears (rounding-safe on small orders)
+    equipPct=Math.max(equipPct,13); rebuildOrder();
+    let cc=compute(order,equip,T,anticip), g=0;
+    while(cc.equipCost < cc.bikeCost*0.12 && g++<12){ equipPct+=2; rebuildOrder(); cc=compute(order,equip,T,anticip); }
+  }
+  tier=T;
+}
+
+// ====== SVG mini charts ======
+function svgBars(data,opt){ // data:[{label,value,color}]
+  const w=opt.w||440,h=opt.h||Math.max(80,data.length*30+10),pad=opt.pad||120;
+  const max=Math.max(1,...data.map(d=>d.value));
+  let y=6,rows="";
+  data.forEach(d=>{ const bw=(w-pad-70)*(d.value/max);
+    rows+=`<text x="0" y="${y+13}" font-size="12" fill="#3d444b">${d.label}</text>`+
+      `<rect x="${pad}" y="${y+3}" width="${Math.max(2,bw)}" height="14" rx="3" fill="${d.color}"/>`+
+      `<text x="${pad+Math.max(2,bw)+6}" y="${y+14}" font-size="11" fill="#6b7480">${opt.fmt?opt.fmt(d.value):d.value}</text>`;
+    y+=26; });
+  return `<svg class="chart" viewBox="0 0 ${w} ${y+6}" width="100%">${rows}</svg>`;
+}
+function donut(parts,size){ // parts:[{label,value,color}]
+  size=size||150; const r=size/2-12, cx=size/2, cy=size/2, C=2*Math.PI*r;
+  const tot=parts.reduce((a,p)=>a+p.value,0)||1; let off=0, arcs="";
+  parts.forEach(p=>{ const frac=p.value/tot; const len=frac*C;
+    arcs+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${p.color}" stroke-width="20"
+      stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`; off+=len; });
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${arcs}
+    <circle cx="${cx}" cy="${cy}" r="${r-12}" fill="#fff"/></svg>`;
+}
+function progBar(val,target,clr){ const p=Math.min(1,val/target); const met=val>=target-1e-9;
+  return `<div class="bar"><i style="width:${(p*100).toFixed(1)}%;background:${met?'var(--good)':clr}"></i></div>`; }
+
+// ====== RENDER: STEP 1 OVERVIEW ======
+function renderOverview(){
+  const r=RET[curRet], ru=rollup(curRet);
+  const el=document.getElementById("p0");
+  const lensData=Object.entries(ru.byLens).map(([k,v])=>({label:LENSNAME[k]||k,value:v,
+    color:k==="performance"?"#E31C24":k==="turboActive"?"#0b6bcb":"#0a8f4e"}));
+  const tierPill=`<span class="pill ${ru.estTier.toLowerCase()}">${ru.estTier}</span>`;
+  el.innerHTML=`
+  <div class="banner">
+    <div><div class="tiny" style="color:#aeb6c0;text-transform:uppercase;letter-spacing:.06em">${r.state} &middot; Acct ${r.acct} &middot; ${r.loc||""}</div>
+      <div class="big">${r.name}</div>
+      <div style="color:#cfd5dc;margin-top:4px">PY27 planning foundation begins with the BDM's verified audit and program results.</div></div>
+    <div style="margin-left:auto;text-align:right">
+      <div class="tiny" style="color:#aeb6c0;text-transform:uppercase;letter-spacing:.06em">PY26 Sell-In</div>
+      <div class="big">${fmt$(ru.sinr)}</div></div>
+  </div>
+  ${foundationCardHTML()}
+
+  <div class="sectiontitle"><h2>Last year at a glance (PY26)</h2><span class="ln"></span></div>
+  <div class="grid cards">
+    <div class="card"><h3>Sell-In Investment</h3><div class="kpi">${fmt$(ru.sinr)}</div><div class="sub">${ru.sinq.toLocaleString()} units purchased</div></div>
+    <div class="card"><h3>Sell-Through</h3><div class="kpi">${ru.stq.toLocaleString()}</div><div class="sub">units sold to riders</div></div>
+    <div class="card"><h3>Sell-Through Rate</h3><div class="kpi">${pct(ru.stRate)}</div><div class="sub">${ru.stRate>=0.85?'<span class="pill good">Healthy</span>':ru.stRate>=0.6?'<span class="pill std">On track</span>':'<span class="pill bad">Watch inventory</span>'}</div></div>
+    <div class="card"><h3>Premium Mix Share</h3><div class="kpi">${pct(ru.premShare)}</div><div class="sub">of sell-in $ in premium tiers</div></div>
+    <div class="card"><h3>Models Carried</h3><div class="kpi sm">${ru.models}</div><div class="sub">distinct bike models</div></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1.3fr 1fr;margin-top:18px">
+    <div class="card"><h3>PY26 sell-in by experience lens</h3>${svgBars(lensData,{fmt:fmt$,pad:230,w:560})}</div>
+    <div class="card"><h3>Premium vs standard investment</h3>
+      <div class="flex" style="align-items:center;gap:18px">
+        ${donut([{label:"Premium",value:ru.byPrem.prem,color:"#7a2bd6"},{label:"Standard",value:ru.byPrem.std,color:"#c7ccd2"}],150)}
+        <div><div style="margin-bottom:8px"><span class="tag prem">Premium</span> ${fmt$(ru.byPrem.prem)} <span class="muted">(${pct(ru.premShare)})</span></div>
+        <div><span class="tag std">Standard</span> ${fmt$(ru.byPrem.std)} <span class="muted">(${pct(1-ru.premShare)})</span></div>
+        <div class="sub" style="margin-top:10px">Premium tiers per the Specialized model-tier taxonomy: Expert+ (Performance), 5.0/6.0 (Turbo&nbsp;Active), 4.0+ (Fitness).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sectiontitle"><h2>PY27 Tailwind foundation</h2><span class="ln"></span></div>
+  <div class="hl" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+    <div class="it"><span class="ic">1</span><div><b>Tier comes from the quarterly scorecard</b><span>Set the BDM-verified Standard, Pro, or Ultra result in the foundation above; historical sell-through does not infer an official tier.</span></div></div>
+    <div class="it"><span class="ic">2</span><div><b>Presence and Mix are independent</b><span>Apply the current quarterly Premium Presence and Premium Mix rates separately before reviewing on-invoice economics.</span></div></div>
+    <div class="it"><span class="ic">3</span><div><b>Rebates remain contingent</b><span>Sell-in, sell-through, and Turbo Active value depend on verified program readiness and actual PY27 performance.</span></div></div>
+    <div class="it"><span class="ic">4</span><div><b>Equipment Mix needs category verification</b><span>Program Mix uses Specialized share by premium equipment category; placeholder equipment dollars do not establish qualification.</span></div></div>
+    <div class="it"><span class="ic">5</span><div><b>Booking close requires operations confirmation</b><span>The final program collateral contains conflicting close dates. Confirm the controlled date before generating production uploads.</span></div></div>
+    <div class="it"><span class="ic">6</span><div><b>Early-pay anticipation discount</b><span>Pay in full early for up to 3.0% off (by 09/15), tapering to 1.5% by 12/15 — applied as a planning scenario.</span></div></div>
+  </div>
+  <div style="margin-top:18px"><button class="btn primary lg" onclick="go(1)">See ${r.name.split(' ')[0]}'s recommended buy &rarr;</button></div>`;
+  wireFoundation();
+}
+
+// ====== RENDER: STEP 2 RECOMMENDED BUY ======
+function catKey(m){ return m.lens; }
+const EXP_META={
+  MOUNTAIN:{name:"Mountain",clr:"#0a8f4e"}, ROAD:{name:"Road",clr:"#E31C24"},
+  TURBO:{name:"Turbo / E-Bike",clr:"#0b6bcb"}, FITNESS:{name:"Fitness",clr:"#9a6b00"},
+  OTHER:{name:"Other",clr:"#6b7480"}
+};
+function toggleFam(fid){
+  const rows=document.querySelectorAll(".fam_"+fid), cr=document.getElementById("cr_"+fid);
+  let open=false;
+  rows.forEach(r=>{ const show=r.style.display==="none"; r.style.display=show?"table-row":"none"; open=show; });
+  if(cr) cr.textContent=open?"▾":"▸";
+}
+function renderRecommended(){
+  const el=document.getElementById("p1"); const ru=rollup(curRet);
+  // group: Rider Experience -> Family (Item Category) -> Model
+  const exps={}; let totU=0,totC=0,premC=0;
+  for(const mi in baseline){ const q=baseline[mi]; const m=MODELS[mi];
+    const f=factFor(mi); const c=unitCost(f); const ext=q*c;
+    const ex=(m.exp||"OTHER").toUpperCase(); const fam=m.cat||m.model;
+    totU+=q; totC+=ext; if(m.prem)premC+=ext;
+    const E=exps[ex]||(exps[ex]={u:0,c:0,sinq:0,stq:0,fams:{}});
+    E.u+=q;E.c+=ext;E.sinq+=f.sinq;E.stq+=f.stq;
+    const F=E.fams[fam]||(E.fams[fam]={u:0,c:0,sinq:0,stq:0,models:[]});
+    F.u+=q;F.c+=ext;F.sinq+=f.sinq;F.stq+=f.stq;
+    F.models.push({model:m.model,tier:m.tier,prem:m.prem,q,sinq:f.sinq,stq:f.stq,c,ext});
+  }
+  const dU=totU-ru.sinq, dC=totC-ru.sinr;
+  let html=`
+  <div class="sectiontitle"><h2>Recommended PY27 baseline buy — ${RET[curRet].name}</h2><span class="ln"></span></div>
+  <div class="note"><b>PY27 orderable catalog:</b> Every recommendation and export row is a valid PY27 Order Form SKU. Retailer-level PY26 sell-through is carried through the approved legacy-to-PY27 Bridge; type labels are not used as a match gate, while family, model, tier, and frame identity are preserved. Epic 8 is historical evidence only and resolves to Epic 9 successors.
+  <br><br><b>How this is built:</b> Each PY27 successor model is re-ordered to <b>maintain proven demand, adjusted for real sell-through</b>:
+   recommended qty = clamp( max(sell-through, 70% of sell-in), between 70% and 120% of last year's sell-in ). Models with no sell-through fall back to last year's sell-in.
+   Grouped by <b>rider experience</b>, then by <b>category</b> — click a category to expand its models. You'll fine-tune everything in Step 3.
+   ${D.catalogBridge&&D.catalogBridge.reviewRequiredCount?`<br><br><b>BDM review required:</b> ${D.catalogBridge.reviewRequiredCount} legacy identity remains intentionally unresolved because its BDM disposition is blank; it is excluded from the baseline. <a href="data/unresolved_successor_mapping.csv" download>Download unresolved mapping report</a>.`:''}</div>
+  ${supplyHorizonHTML()}
+  ${onhandControlHTML()}
+  <div class="grid cards" style="margin-top:14px">
+    <div class="card"><h3>Baseline Units</h3><div class="kpi">${totU.toLocaleString()}</div><div class="sub">${fmtDelta(dU,true)} vs PY26</div></div>
+    <div class="card"><h3>Baseline Investment</h3><div class="kpi">${fmt$(totC)}</div><div class="sub">${fmtDelta(dC)} vs PY26 sell-in</div></div>
+    <div class="card"><h3>Premium Share</h3><div class="kpi">${pct(totC?premC/totC:0)}</div><div class="sub">of baseline $</div></div>
+    <div class="card"><h3>Avg Unit</h3><div class="kpi sm">${fmt$(totU?totC/totU:0)}</div><div class="sub">wholesale</div></div>
+  </div>`;
+  const exOrder=Object.keys(exps).sort((a,b)=>exps[b].c-exps[a].c);
+  exOrder.forEach(ex=>{ const E=exps[ex]; const meta=EXP_META[ex]||EXP_META.OTHER;
+    const nf=Object.keys(E.fams).length; const stR=E.sinq?E.stq/E.sinq:0;
+    html+=`<div class="card" style="margin-top:16px;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:11px;padding:13px 16px;border-left:4px solid ${meta.clr};background:#fafbfc">
+        <span style="font-weight:800;font-size:15px">${meta.name}</span>
+        <span class="pill" style="background:${meta.clr}1f;color:${meta.clr}">${nf} ${nf===1?'category':'categories'} &middot; ${E.u.toLocaleString()} units</span>
+        <span class="muted tiny">ST ${pct(stR)}</span>
+        <span style="margin-left:auto;font-weight:800;font-size:15px">${fmt$(E.c)}</span>
+      </div>
+      <table class="tbl" style="border:none;box-shadow:none">
+        <thead><tr><th>Category / Model</th><th>PY26 In</th><th>PY26 Sold</th><th>ST%</th><th>PY27 Rec</th><th>Avg $</th><th>Ext $</th></tr></thead><tbody>`;
+    const fams=Object.keys(E.fams).sort((a,b)=>E.fams[b].c-E.fams[a].c);
+    fams.forEach((fam,fi)=>{ const F=E.fams[fam]; const fid=(ex+"_"+fi).replace(/[^A-Za-z0-9_]/g,"");
+      const fstR=F.sinq?F.stq/F.sinq:0, avg=F.u?F.c/F.u:0, nM=F.models.length;
+      const anyPrem=F.models.some(x=>x.prem);
+      html+=`<tr class="famrow" onclick="toggleFam('${fid}')" style="cursor:pointer">
+        <td><span class="caret" id="cr_${fid}" style="display:inline-block;width:15px;color:${meta.clr}">▸</span><b>${fam}</b>
+          <span class="muted tiny">${nM} model${nM>1?'s':''}</span>${anyPrem?' <span class="tag prem">Premium</span>':''}</td>
+        <td>${F.sinq}</td><td>${F.stq}</td><td>${pct(fstR)}</td><td><b>${F.u}</b></td><td>${fmt$(avg)}</td><td><b>${fmt$(F.c)}</b></td></tr>`;
+      F.models.sort((a,b)=>b.ext-a.ext).forEach(md=>{ const ms=md.sinq?md.stq/md.sinq:0;
+        html+=`<tr class="mrow fam_${fid}" style="display:none;background:#fcfcfd">
+          <td style="padding-left:34px">${md.model} <span class="tag ${md.prem?'prem':'std'}">${md.prem?'Premium':'Std'}${md.tier?' &middot; '+md.tier:''}</span></td>
+          <td>${md.sinq}</td><td>${md.stq}</td><td>${pct(ms)}</td><td>${md.q}</td><td>${fmt$2(md.c)}</td><td>${fmt$(md.ext)}</td></tr>`; });
+    });
+    html+=`</tbody></table></div>`;
+  });
+  html+=`<div class="flex" style="margin-top:18px">
+    <button class="btn" onclick="go(0)">&larr; Overview</button>
+    <button class="btn primary lg" onclick="loadOrderFromBaseline();go(2)">Optimize this order &rarr;</button>
+  </div>`;
+  el.innerHTML=html;
+  wireSupplyHorizon();
+}
+function fmtDelta(v,isUnit){ const s=v>=0?"+":""; const cls=v>=0?"up":"dn";
+  return `<span class="delta ${cls}">${s}${isUnit?Math.round(v).toLocaleString():fmt$(v)}</span>`; }
+
+// ====== RENDER: STEP 3 OPTIMIZE ======
+// ---- order rebuild from per-bucket sliders + manual overrides ----
+function buckets(){ const s=new Set(); for(const mi in baseline) s.add((MODELS[mi].exp||"OTHER").toUpperCase()); return [...s]; }
+function bucketsOrdered(){ const ord=["MOUNTAIN","ROAD","TURBO","FITNESS","OTHER"]; const p=buckets();
+  return ord.filter(x=>p.includes(x)).concat(p.filter(x=>!ord.includes(x))); }
+// Bucket sliders AUTO-DEPLOY proportionally (the baseline already follows PY sell-through):
+// a model's qty = its slider-scaled target, unless the editor has a manual override.
+// The slider's scaled target is the ALLOCATION POOL; lowering a unit below its target frees
+// that money back into the pool to redeploy, raising it spends the pool back down.
+function rebuildOrder(){
+  order={}; const keys=new Set([...Object.keys(baseline),...Object.keys(manual)]);
+  keys.forEach(mi=>{ const m=MODELS[mi]; if(!m) return;
+    const q = Object.prototype.hasOwnProperty.call(manual,mi) ? Math.max(0,manual[mi]|0) : scaledQty(mi);
+    if(q>0) order[mi]=q;
+  });
+  rebuildEquip();
+}
+// what one model's qty would be if the bucket sliders were deployed (used for budget math + qualify)
+function scaledQty(mi){ const m=MODELS[mi]; if(!m)return 0; const ex=(m.exp||"OTHER").toUpperCase(),bm=bmods[ex]||{all:0,mode:'balanced'};
+  // Premium mode biases only the slider-driven incremental recommendation. At 0%,
+  // every bucket remains identical to its balanced sell-through baseline.
+  if(bm.mode==='premium'&&!m.prem)return baseline[mi]||0;
+  return Math.max(0,Math.round((baseline[mi]||0)*(1+(bm.all||0)/100))); }
+// allocation budget (from sliders) vs deployment (order vs baseline)
+function allocState(){
+  let poolTotal=0,poolPrem=0,spTotal=0,spPrem=0;
+  for(const mi in baseline){ const m=MODELS[mi]; const c=unitCost(factFor(mi));
+    const add=(scaledQty(mi)-(baseline[mi]||0))*c; poolTotal+=add; if(m.prem)poolPrem+=add; }
+  const keys=new Set([...Object.keys(baseline),...Object.keys(order)]);
+  keys.forEach(mi=>{ const m=MODELS[mi]; if(!m)return; const c=unitCost(factFor(mi));
+    const d=((order[mi]||0)-(baseline[mi]||0))*c; spTotal+=d; if(m.prem)spPrem+=d; });
+  return {poolTotal,poolPrem,spTotal,spPrem,totalRem:poolTotal-spTotal,premRem:poolPrem-spPrem};
+}
+function rebuildEquip(){ equip={}; let bikeCost=0; for(const mi in order) bikeCost+=order[mi]*unitCost(factFor(mi));
+  const need=bikeCost*equipPct/100; const w=[.18,.12,.14,.14,.12,.12,.1,.08];
+  D.equipPlaceholder.forEach((e,i)=>{ equip[i]=Math.round(need*(w[i]||1/D.equipPlaceholder.length)/e.prog); }); }
+function bucketCosts(ord){ const o={}; for(const mi in ord){ const m=MODELS[mi]; if(!m)continue;
+  const ex=(m.exp||"OTHER").toUpperCase(); o[ex]=(o[ex]||0)+ord[mi]*unitCost(factFor(mi)); } return o; }
+// ---- placeholder colorways ----
+const COLORWAYS=["Gloss Black","Satin Carbon","Flo Red","Storm Grey","Blue Ghost","White/Silver","Olive Green","Desert Sand"];
+function modelColors(mi){ const s=(Math.abs(+mi))%COLORWAYS.length; return [0,1,2].map(k=>COLORWAYS[(s+k)%COLORWAYS.length]); }
+function getSplit(mi){ if(colorsplit[mi]) return colorsplit[mi]; const cols=modelColors(mi); const ev=Math.floor(100/cols.length);
+  colorsplit[mi]=cols.map((c,i)=>({name:c,pct:i===0?100-ev*(cols.length-1):ev})); return colorsplit[mi]; }
+// placeholder size run (editable in full-screen mode; real size SKUs land with the PY27 form)
+const SIZES=["S","M","L","XL"];
+function getSizeSplit(mi){ if(sizesplit[mi]) return sizesplit[mi]; const ev=Math.floor(100/SIZES.length);
+  sizesplit[mi]=SIZES.map((s,i)=>({name:s,pct:i===0?100-ev*(SIZES.length-1):ev})); return sizesplit[mi]; }
+// prior-year vs current-selected overlaid bar
+function pyBar(py,cur,clr){ const max=Math.max(1,py,cur), w=120;
+  return `<svg width="${w+44}" height="28" viewBox="0 0 ${w+44} 28">
+    <rect x="0" y="3" width="${(py/max*w).toFixed(1)}" height="9" rx="2" fill="#c7ccd2"/>
+    <text x="${w+4}" y="11" font-size="9" fill="#9aa1a9">${py} PY</text>
+    <rect x="0" y="15" width="${(cur/max*w).toFixed(1)}" height="9" rx="2" fill="${clr}"/>
+    <text x="${w+4}" y="23" font-size="9" fill="${clr}">${cur} now</text></svg>`;
+}
+
+function loadOrderFromBaseline(){
+  bmods={}; buckets().forEach(ex=>bmods[ex]={all:0,prem:0});
+  manual={}; colorsplit={}; sizesplit={}; equipPct=0; qualifyActive=null; qualifySnap=null; editCat=null;
+  tier=foundation.auditTier; anticip=0; prevSnapshot=null;
+  rebuildOrder();
+}
+function famExists(fam){ for(const mi in baseline){ const m=MODELS[mi]; if(m&&(m.cat||m.model)===fam) return true; } return false; }
+function defaultCat(){ const fc={}; for(const mi in baseline){ const m=MODELS[mi]; const fam=m.cat||m.model; fc[fam]=(fc[fam]||0)+(order[mi]||0)*unitCost(factFor(mi)); }
+  return Object.keys(fc).sort((a,b)=>fc[b]-fc[a])[0]; }
+
+function qualifierChecklistHTML(T,c){ const need=R.tierQual[T], rows=[
+  {label:`Premium mix ${pct(c.premShare)} / ${pct(need.premiumShareMin)}`,met:c.premShare>=need.premiumShareMin},
+  {label:`Booking ${pct(c.bookingPct)} / ${pct(need.bookingPctMin)} milestone`,met:c.bookingPct>=need.bookingPctMin},
+  ...(T==='Ultra'?[{label:`Equipment attach ${pct(c.bikeCost?c.equipCost/c.bikeCost:0)} / 12%`,met:c.equipCost>=c.bikeCost*.12}]:[]),
+ ]; const complete=rows.every(r=>r.met); return `<div class="qbtn ${complete?'met':''}" aria-label="${T} qualification progress"><div class="qt">${complete?'✓ ':''}${T} qualifier <span class="pill ${T==='Ultra'?'ultra':'pro'}">${T}</span></div><div class="qs">${rows.map(r=>`<label class="qualcheck"><input type="checkbox" disabled ${r.met?'checked':''}><span>${r.label}</span></label>`).join('')}</div></div>`; }
+
+function renderOptimize(flash){
+  const el=document.getElementById("p2");
+  if(!editCat || !famExists(editCat)) editCat=defaultCat();
+  tier=foundation.auditTier;
+  const impactTier=previewTier||tier;
+  const c=compute(order,equip,impactTier,anticip);
+  const base=compute(baseline,{},"Standard",0);
+  const py26=rollup(curRet);
+  const proNeed=R.tierQual.Pro, ultraNeed=R.tierQual.Ultra;
+  const proMet = c.premShare>=proNeed.premiumShareMin && c.bookingPct>=proNeed.bookingPctMin;
+  const ultraMet = c.premShare>=ultraNeed.premiumShareMin && c.bookingPct>=ultraNeed.bookingPctMin && c.equipCost>=c.bikeCost*0.12;
+  el.innerHTML=`
+  <div class="opt">
+    <div class="left">
+      <div class="sectiontitle"><h2>Optimize my order</h2><span class="ln"></span></div>
+
+      <div class="card modgrp">
+        <h4>Partnership tier — drives margin, rebates &amp; incentive</h4>
+        <div class="seg" id="tierseg" style="align-items:center;gap:9px">
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid ${TIERCLR[tier]}55;border-radius:8px;background:${TIERCLR[tier]}12;color:${TIERCLR[tier]};font-weight:800"><span style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.78">Verified tier</span><span style="height:18px;width:1px;background:${TIERCLR[tier]}55"></span><span>${tier}</span></span>
+          ${['Pro','Ultra'].filter(t=>t!==tier).map(t=>`<button data-preview="${t}" class="${previewTier===t?'on':''}" style="border-radius:8px">Preview ${t} benefits</button>`).join('')}
+        </div>
+        <div class="tiny muted" style="margin-top:7px">Preview shows potential order benefits only. Your verified tier remains ${tier}; preview resets after 10 seconds.</div>
+        <div class="qbtns" style="margin-top:14px">
+          ${qualifierChecklistHTML('Pro',c)}
+          ${qualifierChecklistHTML('Ultra',c)}
+        </div>
+      </div>
+
+      <div class="card modgrp">
+        <h4>Buy investment by rider experience</h4>
+        <div class="tiny muted" style="margin-bottom:10px">Choose <b>Balanced</b> to retain the sell-through-led recommendation mix, or <b>Premium</b> to apply that same sell-through logic only to Premium models in that experience group. Then grow or trim the buy with the slider.</div>
+        <div id="bucketTiles">${bucketsOrdered().map(bucketTileHTML).join("")}</div>
+      </div>
+
+      <div class="card modgrp alloc">
+        <h4>Investment allocation</h4>
+        <div class="tiny muted" style="margin-bottom:6px">Net $ added vs the recommended baseline — your pool to deploy in the editor below.</div>
+        <div id="allocBox">${allocBoxHTML()}</div>
+      </div>
+
+      <div class="card modgrp">
+        <h4>Equipment attach <span class="muted tiny">(placeholder — PY27 TBD)</span></h4>
+        <div class="sld"><label>Equipment $ attach</label><input type="range" id="m_equip" min="0" max="25" value="${equipPct}"><span class="vv" id="v_equip">${equipPct}%</span></div>
+        <div class="tiny muted">% of bike investment across placeholder bands. Equipment earns the richest rebates (8% / 10%) and counts toward your milestone.</div>
+      </div>
+
+      <div class="card modgrp">
+        <h4>Early-pay anticipation discount</h4>
+        <div class="seg" id="antseg">
+          <button data-a="0" class="${anticip===0?'on':''}">None</button>
+          ${R.anticipation.map(a=>`<button data-a="${a.pct}" class="${anticip===a.pct?'on':''}">${pct1(a.pct)} &middot; by ${a.by}</button>`).join("")}
+        </div>
+        <style>#antseg button.on{background:#0a8f4e;color:#fff}</style>
+      </div>
+
+      <div class="card modgrp">
+        <div style="display:flex;align-items:center;gap:10px">
+          <h4 style="margin-bottom:0">Product editor — adjust quantities &amp; colorways</h4>
+          <button class="fsbtn" style="margin-left:auto" onclick="openFullscreen()">&#9974; Full-screen edit mode</button>
+        </div>
+        <div class="edhd" style="margin-top:11px">
+          <label class="muted tiny">Category</label>
+          <select id="catSel">${categoryOptions()}</select>
+          <span class="muted tiny">Type a quantity to fine-tune — manual edits stick. <b style="color:var(--good)">Green row</b> = auto-allocated by a slider; <b style="color:var(--warn)">amber field</b> = manually edited.</span>
+        </div>
+        <div id="editorBody">${editorTableHTML()}</div>
+      </div>
+    </div>
+
+    <!-- STICKY RIGHT: impact + qualifier + margin (always in view) -->
+    <div class="impact">
+      <div class="card">
+        <div class="hd"><h3>Live order impact</h3><span class="pill" id="tierPill" style="color:#fff;background:${TIERCLR[tier]}">${tier}</span>${previewTier?`<span class="pill" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:linear-gradient(135deg,#e8f4ff,#fff);color:#075ba9;border:1px solid #9bceff;box-shadow:0 1px 5px #0003"><span style="font-size:9px;letter-spacing:.08em;font-weight:900">PREVIEW</span><span style="height:14px;width:1px;background:#9bceff"></span><span style="font-weight:800">${previewTier} benefits</span></span>`:''}</div>
+        <div id="impactBody">${impactRows(c,base,py26)}</div>
+      </div>
+      <div class="card" style="margin-top:12px;padding:13px 15px">
+        <h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:9px">Tier qualifier progress</h4>
+        <div id="rightProgress">${progressHTML(c)}</div>
+      </div>
+      <div class="card" style="margin-top:12px;padding:13px 15px">
+        <h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:7px">Program return by tier</h4>
+        <div id="rightMargin">${marginMiniHTML()}</div>
+      </div>
+      <div class="flex" style="margin-top:12px">
+        <button class="btn" onclick="go(1)">&larr; Recommended</button>
+        <button class="btn primary" style="flex:1" onclick="go(3)">Review &amp; confirm &rarr;</button>
+      </div>
+      <button class="btn ghost" style="width:100%;margin-top:8px;color:var(--mut)" onclick="resetPage()">&#8635; Reset page to recommended baseline</button>
+    </div>
+  </div>`;
+  wireOptimize();
+  if(flash) flashImpact();
+}
+function bucketTileHTML(ex){ const meta=EXP_META[ex]||EXP_META.OTHER; const bm=bmods[ex]||{all:0,mode:'balanced'},mode=bm.mode||'balanced';
+  return `<div class="bktile" style="border-left:4px solid ${meta.clr}">
+    <div class="bh"><span class="nm">${meta.name}</span><span class="bstat" id="bstat_${ex}">${bucketStatLine(ex)}</span></div>
+    <div class="bucketmode" data-ex="${ex}" style="display:flex;justify-content:center;gap:0;margin:8px 0 10px"><button data-mode="balanced" style="min-width:118px;padding:7px 14px;border:1px solid #cfd5dc;border-radius:7px 0 0 7px;background:${mode==='balanced'?'#0b6bcb':'#fff'};color:${mode==='balanced'?'#fff':'#15191d'};font-weight:800">Balanced</button><button data-mode="premium" style="min-width:118px;padding:7px 14px;border:1px solid #cfd5dc;border-left:0;border-radius:0 7px 7px 0;background:${mode==='premium'?'#0b6bcb':'#fff'};color:${mode==='premium'?'#fff':'#15191d'};font-weight:800">Premium</button></div>
+    <div class="sld"><label>Buy investment</label><input type="range" class="bsl" data-ex="${ex}" data-k="all" min="-30" max="40" value="${bm.all}"><span class="vv" id="bv_${ex}_all">${(bm.all>0?'+':'')+bm.all}%</span></div>
+    <div id="bkd_${ex}">${bucketDeltaLine(ex)}</div>
+  </div>`;
+}
+// units & $ change vs baseline from the Buy slider — visual bar + figures (live during drag)
+function bucketDeltaLine(ex,overrideAll){
+  if(overrideAll==null){ const actual=bucketActualDelta(ex), dU=actual.dU,dC=actual.dC,cls=dC>=0?'up':'dn',baseC=[...Object.keys(baseline)].reduce((sum,mi)=>{const m=MODELS[mi];return (!m||(m.exp||"OTHER").toUpperCase()!==ex)?sum:sum+(baseline[mi]||0)*unitCost(factFor(mi));},0),mag=baseC?Math.min(1,Math.abs(dC)/(baseC*.4)):0;
+    return `<div style="display:flex;align-items:center;gap:10px;margin-top:2px"><div class="bar" style="flex:1;height:7px"><i style="width:${(mag*100).toFixed(0)}%;background:${dC>=0?'var(--good)':'var(--bad)'}"></i></div><span class="delta ${cls}" style="font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums">${dU>=0?'+':''}${dU.toLocaleString()} u &middot; ${dC>=0?'+':''}${fmt$(dC)}</span></div>`;
+  }
+  const all=(overrideAll!=null)?overrideAll:((bmods[ex]||{}).all||0);
+  let baseU=0,curU=0,baseC=0,curC=0;
+  for(const mi in baseline){ const m=MODELS[mi]; if((m.exp||"OTHER").toUpperCase()!==ex)continue; const c=unitCost(factFor(mi));
+    const bq=baseline[mi]||0; const cq=Math.max(0,Math.round(bq*(1+all/100))); baseU+=bq; curU+=cq; baseC+=bq*c; curC+=cq*c; }
+  const dU=curU-baseU, dC=curC-baseC, cls=dC>=0?'up':'dn';
+  const mag=baseC?Math.min(1,Math.abs(dC)/(baseC*0.4)):0;     // bar scaled so a ~40% swing fills it
+  return `<div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+    <div class="bar" style="flex:1;height:7px"><i style="width:${(mag*100).toFixed(0)}%;background:${dC>=0?'var(--good)':'var(--bad)'}"></i></div>
+    <span class="delta ${cls}" style="font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums">${dU>=0?'+':''}${dU.toLocaleString()} u &middot; ${dC>=0?'+':''}${fmt$(dC)}</span>
+  </div>`;
+}
+function bucketAuth(ex){ let a=0; for(const mi in baseline){ const m=MODELS[mi]; if((m.exp||"OTHER").toUpperCase()!==ex)continue; a+=(scaledQty(mi)-(baseline[mi]||0))*unitCost(factFor(mi)); } return a; }
+function bucketActualDelta(ex){ let baseU=0,curU=0,baseC=0,curC=0; const keys=new Set([...Object.keys(baseline),...Object.keys(order)]);
+  keys.forEach(mi=>{ const m=MODELS[mi]; if(!m||(m.exp||"OTHER").toUpperCase()!==ex)return; const c=unitCost(factFor(mi)); const bq=baseline[mi]||0,cq=order[mi]||0; baseU+=bq;curU+=cq;baseC+=bq*c;curC+=cq*c; });
+  return {dU:curU-baseU,dC:curC-baseC};
+}
+function bucketStatLine(ex){ let u=0,tot=0;
+  for(const mi in order){ const m=MODELS[mi]; if((m.exp||"OTHER").toUpperCase()!==ex)continue; u+=order[mi]; tot+=order[mi]*unitCost(factFor(mi)); }
+  return `${u.toLocaleString()} u &middot; ${fmt$(tot)}`;
+}
+function allocBoxHTML(){ const a=allocState(); let rows="";
+  bucketsOrdered().forEach(ex=>{ const bm=bmods[ex]||{all:0,prem:0}, actual=bucketActualDelta(ex); if(!bm.all&&!bm.prem&&Math.abs(actual.dC)<=0.5)return;
+    const meta=EXP_META[ex]||EXP_META.OTHER, label=(bm.all||bm.prem)?`${bm.all>0?`+${bm.all}% buy`:'Qualifier allocation'}`:'Qualifier allocation';
+    rows+=`<div class="irow"><span class="l"><span class="dot" style="background:${meta.clr}"></span>${meta.name} <span class="muted tiny">${label}</span></span><span class="v delta ${actual.dC>=0?'up':'dn'}">${actual.dC>=0?'+':''}${fmt$(actual.dC)}</span></div>`;
+    const ms=[]; const keys=new Set([...Object.keys(baseline),...Object.keys(order)]); keys.forEach(mi=>{ const m=MODELS[mi]; if(!m||(m.exp||"OTHER").toUpperCase()!==ex)return; const add=((order[mi]||0)-(baseline[mi]||0))*unitCost(factFor(mi)); if(Math.abs(add)>0.5)ms.push({m,add,units:(order[mi]||0)-(baseline[mi]||0)}); });
+    ms.sort((x,y)=>Math.abs(y.add)-Math.abs(x.add)); ms.slice(0,6).forEach(({m,add,units})=>{ rows+=`<div class="allocmodel"><span>${m.model} ${m.prem?'<span class="tag prem" style="font-size:9px">P</span>':''} <span class="muted">${units>=0?'+':''}${units}u</span></span><span style="font-weight:700;color:${m.prem?'var(--ultra)':'var(--ink2)'}">${add>=0?'+':''}${fmt$(add)}</span></div>`; });
+    if(ms.length>6)rows+=`<div class="allocmodel muted">+${ms.length-6} more models…</div>`;
+  });
+  if(!rows)rows=`<div class="irow"><span class="l muted">Move the bucket sliders above to allocate investment</span><span class="v"></span></div>`;
+  return `<div class="allocscroll">${rows}</div><div class="irow tot"><span class="l">Total allocated</span><span class="v" style="color:var(--blue)">${fmt$(a.spTotal)}</span></div><div class="irow" style="padding-top:2px;border-bottom:none"><span class="l" style="color:var(--ultra)">&#8627; of which premium</span><span class="v" style="color:var(--ultra)">${fmt$(a.spPrem)}</span></div>`;
+}
+function allocFooterHTML(){ const a=allocState(); let note="";
+  if(a.poolTotal<1) note=`<div class="tiny muted" style="margin-top:5px;text-align:right">Allocate with the bucket sliders, then deploy it here.</div>`;
+  else if(a.premRem<=0.5 && a.totalRem>0.5) note=`<div style="color:var(--ultra);font-weight:700;font-size:11.5px;margin-top:5px;text-align:right">&#10003; Premium allocation goals met</div>`;
+  else if(a.totalRem<=0.5 && a.premRem>0.5) note=`<div style="color:var(--warn);font-weight:700;font-size:11.5px;margin-top:5px;text-align:right">Shift allocations to premium to reach target</div>`;
+  else if(a.totalRem<=0.5 && a.premRem<=0.5) note=`<div style="color:var(--good);font-weight:700;font-size:11.5px;margin-top:5px;text-align:right">&#10003; Allocation fully deployed — goal accomplished</div>`;
+  else note=`<div class="tiny muted" style="margin-top:5px;text-align:right">Deploy quantities to draw down your allocation.</div>`;
+  return `<div style="display:flex;gap:22px;justify-content:flex-end">
+    <div style="text-align:right"><div class="tiny muted">Total add'l investment allocation</div>
+      <div style="font-weight:800;font-size:15px;color:${a.totalRem<-0.5?'var(--bad)':'var(--blue)'}">${fmt$(a.totalRem)}<span class="muted tiny"> left</span></div></div>
+    <div style="text-align:right"><div class="tiny" style="color:var(--ultra)">Premium add'l investment allocation</div>
+      <div style="font-weight:800;font-size:15px;color:var(--ultra)">${fmt$(a.premRem)}<span class="muted tiny"> left</span></div></div>
+  </div>${note}`;
+}
+function categoryOptions(){ const fams={};
+  for(const mi in baseline){ const m=MODELS[mi]; const fam=m.cat||m.model; const ex=(m.exp||"OTHER").toUpperCase();
+    if(!fams[fam]) fams[fam]={ex,v:0}; fams[fam].v+=(order[mi]||0)*unitCost(factFor(mi)); }
+  const byExp={}; Object.entries(fams).forEach(([fam,o])=>{ (byExp[o.ex]=byExp[o.ex]||[]).push([fam,o.v]); });
+  let html=""; bucketsOrdered().forEach(ex=>{ if(!byExp[ex])return; const meta=EXP_META[ex]||EXP_META.OTHER;
+    html+=`<optgroup label="${meta.name}">`+byExp[ex].sort((a,b)=>b[1]-a[1]).map(([fam])=>`<option value="${String(fam).replace(/"/g,'&quot;')}"${fam===editCat?' selected':''}>${fam}</option>`).join("")+`</optgroup>`; });
+  return html;
+}
+function editorTableHTML(){ const fam=editCat;
+  const keys=new Set([...Object.keys(baseline),...Object.keys(order)]);
+  const rows=[...keys].filter(mi=>{ const m=MODELS[mi]; return m && (m.cat||m.model)===fam; });
+  rows.sort((a,b)=>(order[b]||0)*unitCost(factFor(b))-(order[a]||0)*unitCost(factFor(a)));
+  let body="",catBase=0,catCur=0;
+  rows.forEach(mi=>{ const m=MODELS[mi]; const c=unitCost(factFor(mi)); const baseQ=baseline[mi]||0; const q=order[mi]||0;
+    catBase+=baseQ*c; catCur+=q*c; const split=getSplit(mi);
+    const isManual=Object.prototype.hasOwnProperty.call(manual,mi);
+    const isAuto=!isManual && scaledQty(mi)!==baseQ;             // slider-allocated -> whole row highlight
+    const cls=q>baseQ?'up':(q<baseQ?'dn':'');                    // qty value color once adjusted
+    body+=`<tr class="${isAuto?'autorow':''}" id="row_${mi}">
+      <td style="text-align:left">${m.model} <span class="tag ${m.prem?'prem':'std'}">${m.prem?'Prem':'Std'}${m.tier?' &middot; '+m.tier:''}</span>${isAuto?' <span class="muted tiny">auto-allocated</span>':''}</td>
+      <td>${baseQ}</td>
+      <td><input type="number" min="0" class="qin ${isManual?'manual':''} ${cls}" data-mi="${mi}" data-base="${baseQ}" value="${q}" style="width:62px"></td>
+      <td>${fmt$2(c)}</td>
+      <td id="ext_${mi}">${fmt$(q*c)}</td>
+      <td style="text-align:left;min-width:240px">${split.map((s,si)=>`<span class="cw"><input type="number" min="0" max="100" class="cwin" data-mi="${mi}" data-si="${si}" value="${s.pct}" style="width:40px">% ${s.name}</span>`).join("")}</td>
+    </tr>`; });
+  if(!rows.length) body=`<tr><td colspan="6" class="muted">No models in this category.</td></tr>`;
+  const dC=catCur-catBase;
+  return `<div class="edscroll"><table class="tbl">
+    <thead><tr><th>Model</th><th>Base</th><th>Qty</th><th>Unit $</th><th>Ext $</th><th>Colorway split (placeholder)</th></tr></thead>
+    <tbody>${body}</tbody></table></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:11px 2px;flex-wrap:wrap">
+      <div><span class="l muted">Category investment — base ${fmt$(catBase)} &rarr; now </span>
+        <span class="v" id="edTotals">${fmt$(catCur)} <span class="${dC>=0?'delta up':'delta dn'}">${(dC>=0?'+':'')+fmt$(dC)}</span></span></div>
+      <div id="allocFooter">${allocFooterHTML()}</div>
+    </div>`;
+}
+function renderEditor(){ setHTML("editorBody", editorTableHTML()); wireEditorInputs(); }
+function impactRows(c,base,py26){
+  const dInvest=c.netInvest-py26.sinr;
+  const row=(l,v,extra="")=>`<div class="irow"><span class="l">${l}</span><span class="v">${v} ${extra}</span></div>`;
+  const rebateLabel=c.programEligible?"Rebate credits (conditional H1+H2)":"Potential rebate opportunity (foundation pending)";
+  const rebateValue=c.programEligible?fmt$(c.rebate):fmt$(c.potentialBikeRebate+c.potentialEquipRebate+c.potentialTurboGrowth);
+  return `
+    ${row("Order units", c.units.toLocaleString())}
+    ${row("Gross order cost", fmt$(c.orderCost))}
+    ${row("On-invoice savings", "&minus;"+fmt$(c.onInvoice))}
+    ${row("Presence + Mix applied", pct1(c.premiumRate))}
+    <div class="irow tot"><span class="l">Net investment</span><span class="v">${fmt$(c.netInvest)}</span></div>
+    ${row(rebateLabel, rebateValue)}
+    ${!c.programEligible?row("Foundation status", "Complete BDM toggles before treating rebates as earned"):""}
+    ${row("Premium incentive", fmt$(c.premiumIncentive))}
+    ${c.anticipation>0?row("Anticipation discount", fmt$(c.anticipation)):""}
+    <div class="irow tot"><span class="l">Total program return</span><span class="v" style="color:var(--good)">${fmt$(c.totalReturn)}</span></div>
+    ${row("Effective net cost", fmt$(c.netCost))}
+    ${row("Base / earned margin", pct1(c.baseMarginPct)+" &rarr; "+pct1(c.earnedMargin))}
+    <div class="irow"><span class="l">Net change vs PY26 investment</span><span class="v ${dInvest>=0?'delta up':'delta dn'}">${(dInvest>=0?'+':'')+fmt$(dInvest)}</span></div>
+    <div class="irow"><span class="l">Premium share</span><span class="v">${pct(c.premShare)}</span></div>`;
+}
+function progressHTML(c){ const eqr=c.bikeCost?c.equipCost/c.bikeCost:0;
+  return `<div class="progwrap"><div class="lab"><span>Premium mix</span><span><b>${pct(c.premShare)}</b> &middot; 60 / 80%</span></div>${progBar(c.premShare,0.60,'#0b6bcb')}</div>
+  <div class="progwrap"><div class="lab"><span>Booking vs milestone</span><span><b>${pct(c.bookingPct)}</b> &middot; 50 / 100%</span></div>${progBar(c.bookingPct,0.50,'#0b6bcb')}</div>
+  <div class="progwrap"><div class="lab"><span>Matching equip (Ultra)</span><span><b>${pct(eqr)}</b> &middot; 12%+</span></div>${progBar(eqr,0.12,'#7a2bd6')}</div>`;
+}
+function marginMiniHTML(){ const tiers=["Standard","Pro","Ultra"]; const vals=tiers.map(t=>compute(order,equip,t,anticip,true)); const std=vals[0].totalReturn;
+  return `<div class="muted tiny" style="margin-bottom:6px">Projected at each tier’s full qualification</div>`+tiers.map((t,i)=>`<div class="irow"><span class="l"><span class="dot" style="background:${TIERCLR[t]}"></span>${t}</span><span class="v">${fmt$(vals[i].totalReturn)} <span class="muted tiny">${pct1(vals[i].earnedMargin)}</span>${i>0?` <span class="delta up tiny">+${fmt$(vals[i].totalReturn-std)}</span>`:''}</span></div>`).join("");
+}
+function setHTML(id,h){ const e=document.getElementById(id); if(e) e.innerHTML=h; }
+function flashImpact(){ document.querySelectorAll("#impactBody .irow .v").forEach(v=>{v.classList.remove("flash");void v.offsetWidth;v.classList.add("flash");}); }
+function softRefresh(noFlash){ const c=compute(order,equip,previewTier||tier,anticip); const base=compute(baseline,{},"Standard",0); const py26=rollup(curRet);
+  setHTML("impactBody",impactRows(c,base,py26)); setHTML("allocBox",allocBoxHTML());
+  setHTML("rightProgress",progressHTML(c)); setHTML("rightMargin",marginMiniHTML());
+  setHTML("allocFooter",allocFooterHTML());
+  bucketsOrdered().forEach(ex=>{ setHTML("bstat_"+ex,bucketStatLine(ex)); setHTML("bkd_"+ex,bucketDeltaLine(ex)); });
+  const tp=document.getElementById("tierPill"); if(tp){tp.textContent=tier;tp.style.background=TIERCLR[tier];}
+  if(!noFlash) flashImpact();
+}
+function updateEdTotals(){ const fam=editCat; let cb=0,cc=0;
+  const keys=new Set([...Object.keys(baseline),...Object.keys(order)]);
+  [...keys].forEach(mi=>{ const m=MODELS[mi]; if(!m||(m.cat||m.model)!==fam)return; const c=unitCost(factFor(mi)); cb+=(baseline[mi]||0)*c; cc+=(order[mi]||0)*c; });
+  const el=document.getElementById("edTotals"); if(el){ const d=cc-cb; el.innerHTML=`${fmt$(cc)} <span class="${d>=0?'delta up':'delta dn'}">${(d>=0?'+':'')+fmt$(d)}</span>`; }
+}
+function resetPage(){ loadOrderFromBaseline(); render(2,true); }
+function wireOptimize(){
+  document.querySelectorAll("#tierseg [data-preview]").forEach(b=>b.onclick=()=>toggleTierPreview(b.dataset.preview));
+  document.querySelectorAll("#antseg button").forEach(b=>b.onclick=()=>{anticip=parseFloat(b.dataset.a); render(2,true);});
+  // Qualifier cards are state readouts; sliders, equipment, and product edits drive their checks.
+  document.querySelectorAll(".bucketmode button").forEach(b=>b.onclick=()=>{ const ex=b.closest('.bucketmode').dataset.ex; bmods[ex]=bmods[ex]||{all:0}; bmods[ex].mode=b.dataset.mode; qualifyActive=null; qualifySnap=null; rebuildOrder(); render(2,true); });
+  document.querySelectorAll(".bsl").forEach(s=>{ const ex=s.dataset.ex,k=s.dataset.k;
+    s.oninput=()=>{ const v=+s.value; document.getElementById("bv_"+ex+"_"+k).textContent=(v>0?"+":"")+v+"%";
+      setHTML("bkd_"+ex,bucketDeltaLine(ex,v));                  // live unit/$ change on the tile
+      bmods[ex]=bmods[ex]||{all:0}; bmods[ex][k]=v; qualifyActive=null; qualifySnap=null;
+      rebuildOrder(); softRefresh(true);                        // live allocation box + impact, no flash
+    };
+    s.onchange=()=>{ bmods[ex]=bmods[ex]||{all:0}; bmods[ex][k]=+s.value; qualifyActive=null; qualifySnap=null; rebuildOrder(); render(2,true); };
+  });
+  const eq=document.getElementById("m_equip");
+  if(eq){ eq.oninput=()=>{document.getElementById("v_equip").textContent=eq.value+"%";};
+    eq.onchange=()=>{ equipPct=+eq.value; rebuildEquip(); softRefresh(); }; }
+  const cs=document.getElementById("catSel"); if(cs) cs.onchange=()=>{ editCat=cs.value; renderEditor(); };
+  wireEditorInputs();
+}
+function wireEditorInputs(){
+  document.querySelectorAll(".qin").forEach(inp=>{ inp.oninput=()=>{ const mi=inp.dataset.mi; const base=+inp.dataset.base||0; const v=Math.max(0,parseInt(inp.value||"0",10)||0);
+    manual[mi]=v; qualifyActive=null; qualifySnap=null; rebuildOrder();
+    const ext=document.getElementById("ext_"+mi); if(ext) ext.textContent=fmt$((order[mi]||0)*unitCost(factFor(mi)));
+    // a manual edit converts the row from auto-highlight to a highlighted field, and recolors the value
+    const rowEl=document.getElementById("row_"+mi); if(rowEl) rowEl.classList.remove("autorow");
+    inp.classList.add("manual"); inp.classList.toggle("up",v>base); inp.classList.toggle("dn",v<base);
+    updateEdTotals(); softRefresh(); }; });
+  document.querySelectorAll(".cwin").forEach(inp=>{ inp.oninput=()=>{ const mi=inp.dataset.mi,si=+inp.dataset.si;
+    const s=getSplit(mi); s[si].pct=Math.max(0,Math.min(100,parseInt(inp.value||"0",10)||0)); }; });
+}
+// ---- full-screen edit mode: bigger table + PY-vs-now bars + editable size allocation ----
+function fullscreenTableHTML(){ const fam=editCat;
+  const keys=new Set([...Object.keys(baseline),...Object.keys(order)]);
+  const rows=[...keys].filter(mi=>{ const m=MODELS[mi]; return m && (m.cat||m.model)===fam; });
+  rows.sort((a,b)=>(order[b]||0)*unitCost(factFor(b))-(order[a]||0)*unitCost(factFor(a)));
+  let body="";
+  rows.forEach(mi=>{ const m=MODELS[mi]; const c=unitCost(factFor(mi)); const baseQ=baseline[mi]||0; const q=order[mi]||0; const f=factFor(mi);
+    const isManual=Object.prototype.hasOwnProperty.call(manual,mi); const isAuto=!isManual && scaledQty(mi)!==baseQ; const cls=q>baseQ?'up':(q<baseQ?'dn':'');
+    const sizes=getSizeSplit(mi); const split=getSplit(mi); const meta=EXP_META[(m.exp||"OTHER").toUpperCase()]||EXP_META.OTHER;
+    body+=`<tr class="${isAuto?'autorow':''}" id="fsrow_${mi}">
+      <td style="text-align:left">${m.model} <span class="tag ${m.prem?'prem':'std'}">${m.prem?'Prem':'Std'}${m.tier?' &middot; '+m.tier:''}</span></td>
+      <td id="fsbar_${mi}">${pyBar(f.sinq||0,q,meta.clr)}</td>
+      <td>${baseQ}</td>
+      <td><input type="number" min="0" class="qin fsqin ${isManual?'manual':''} ${cls}" data-mi="${mi}" data-base="${baseQ}" value="${q}" style="width:64px"></td>
+      <td>${fmt$2(c)}</td>
+      <td id="fsext_${mi}">${fmt$(q*c)}</td>
+      <td style="text-align:left">${sizes.map((s,si)=>`<span class="cw"><input type="number" min="0" max="100" class="szin fssz" data-mi="${mi}" data-si="${si}" value="${s.pct}">% ${s.name}</span>`).join("")}</td>
+      <td style="text-align:left;min-width:210px">${split.map((s,si)=>`<span class="cw"><input type="number" min="0" max="100" class="cwin fscw" data-mi="${mi}" data-si="${si}" value="${s.pct}" style="width:38px">% ${s.name}</span>`).join("")}</td>
+    </tr>`; });
+  if(!rows.length) body=`<tr><td colspan="8" class="muted">No models in this category.</td></tr>`;
+  return `<table class="tbl">
+    <thead><tr><th>Model</th><th>PY26 vs now</th><th>Base</th><th>Qty</th><th>Unit $</th><th>Ext $</th><th>Size allocation (placeholder)</th><th>Colorway</th></tr></thead>
+    <tbody>${body}</tbody></table>`;
+}
+function openFullscreen(){ fsOpen=true; const M=document.getElementById("fsModal");
+  M.innerHTML=`<div class="inner">
+    <div class="fshd"><h3>Product editor — ${RET[curRet].name}</h3>
+      <label class="muted tiny" style="margin-left:6px">Category</label>
+      <select id="fsCat">${categoryOptions()}</select>
+      <button class="fsbtn" style="margin-left:auto" onclick="closeFullscreen()">&#10005; Close</button></div>
+    <div class="fsbody"><div id="fsTable">${fullscreenTableHTML()}</div>
+      <div class="tiny muted" style="margin-top:8px">Bars: prior-year sell-in (grey) vs your current selected qty (color). Size allocation is a placeholder run pending the PY27 form — fully editable.</div>
+    </div></div>`;
+  M.classList.add("show");
+  document.getElementById("fsCat").onchange=function(){ editCat=this.value; setHTML("fsTable",fullscreenTableHTML()); wireFsInputs(); };
+  wireFsInputs();
+}
+function closeFullscreen(){ fsOpen=false; const M=document.getElementById("fsModal"); M.classList.remove("show"); M.innerHTML=""; renderEditor(); softRefresh(); }
+function wireFsInputs(){
+  document.querySelectorAll(".fsqin").forEach(inp=>{ inp.oninput=()=>{ const mi=inp.dataset.mi; const base=+inp.dataset.base||0; const v=Math.max(0,parseInt(inp.value||"0",10)||0);
+    manual[mi]=v; qualifyActive=null; qualifySnap=null; rebuildOrder();
+    const ext=document.getElementById("fsext_"+mi); if(ext) ext.textContent=fmt$((order[mi]||0)*unitCost(factFor(mi)));
+    const bar=document.getElementById("fsbar_"+mi); if(bar){ const m=MODELS[mi]; const meta=EXP_META[(m.exp||"OTHER").toUpperCase()]||EXP_META.OTHER; bar.innerHTML=pyBar(factFor(mi).sinq||0,order[mi]||0,meta.clr); }
+    const rowEl=document.getElementById("fsrow_"+mi); if(rowEl) rowEl.classList.remove("autorow");
+    inp.classList.add("manual"); inp.classList.toggle("up",v>base); inp.classList.toggle("dn",v<base);
+    softRefresh(); }; });
+  document.querySelectorAll(".fssz").forEach(inp=>{ inp.oninput=()=>{ const mi=inp.dataset.mi,si=+inp.dataset.si; const s=getSizeSplit(mi); s[si].pct=Math.max(0,Math.min(100,parseInt(inp.value||"0",10)||0)); }; });
+  document.querySelectorAll(".fscw").forEach(inp=>{ inp.oninput=()=>{ const mi=inp.dataset.mi,si=+inp.dataset.si; const s=getSplit(mi); s[si].pct=Math.max(0,Math.min(100,parseInt(inp.value||"0",10)||0)); }; });
+}
+
+// ====== RENDER: STEP 4 REVIEW ======
+function renderReview(){
+  const el=document.getElementById("p3");
+  const c=compute(order,equip,tier,anticip); const py26=rollup(curRet);
+  const creditLine=py26.sinr*1.5;                 // proxy: 1.5x prior sell-in (open-to-buy)
+  const util=creditLine>0?c.netInvest/creditLine:0;
+  const overLine=c.netInvest>creditLine;
+  // category summary
+  const cats={}; for(const mi in order){const m=MODELS[mi];const f=factFor(mi);const ext=order[mi]*unitCost(f);
+    const k=m.prem?"Premium bikes":"Standard bikes"; cats[k]=(cats[k]||{u:0,c:0}); cats[k].u+=order[mi]; cats[k].c+=ext;}
+  let eqU=0,eqC=0; D.equipPlaceholder.forEach((e,i)=>{if(equip[i]){eqU+=equip[i];eqC+=equip[i]*e.prog;}});
+  const dInvest=c.netInvest-py26.sinr;
+  el.innerHTML=`
+  <div class="sectiontitle"><h2>Review &amp; confirm — ${RET[curRet].name}</h2><span class="ln"></span></div>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr">
+    <div class="card">
+      <h3>Order summary</h3>
+      <table class="tbl" style="border:none;box-shadow:none">
+        <thead><tr><th>Category</th><th>Units</th><th>Investment</th></tr></thead><tbody>
+        ${Object.entries(cats).map(([k,v])=>`<tr><td>${k}</td><td>${v.u}</td><td>${fmt$(v.c)}</td></tr>`).join("")}
+        <tr><td>Equipment <span class="muted tiny">(placeholder)</span></td><td>${eqU}</td><td>${fmt$(eqC)}</td></tr>
+        </tbody><tfoot><tr><td>Gross order</td><td>${c.units+eqU}</td><td>${fmt$(c.orderCost)}</td></tr></tfoot>
+      </table>
+      <div style="margin-top:12px" class="col">
+        <div class="irow" style="padding:8px 0"><span class="l">On-invoice savings (incentive + anticipation)</span><span class="v">&minus;${fmt$(c.onInvoice)}</span></div>
+        <div class="irow" style="padding:8px 0;border-top:1px solid var(--line)"><span class="l"><b>Net investment now</b></span><span class="v" style="font-size:18px">${fmt$(c.netInvest)}</span></div>
+        <div class="irow" style="padding:8px 0"><span class="l">Rebate credits (paid H1 Feb / H2 Aug 2027)</span><span class="v" style="color:var(--good)">${fmt$(c.rebate)}</span></div>
+        <div class="irow" style="padding:8px 0;border-top:1px solid var(--line)"><span class="l"><b>Effective net cost after program</b></span><span class="v" style="font-size:18px">${fmt$(c.netCost)}</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Credit line assessment</h3>
+        <div class="flex" style="align-items:center;gap:18px;margin-top:6px">
+          <div class="gauge">${gauge(util)}</div>
+          <div>
+            <div class="sub">Estimated open-to-buy</div><div class="kpi sm">${fmt$(creditLine)}</div>
+            <div class="sub" style="margin-top:8px">Net investment</div><div class="kpi sm">${fmt$(c.netInvest)}</div>
+            <div style="margin-top:8px">${overLine?'<span class="pill bad">Over line by '+fmt$(c.netInvest-creditLine)+'</span>':'<span class="pill good">Within line &middot; '+pct(util)+' used</span>'}</div>
+          </div>
+        </div>
+        <div class="tiny muted" style="margin-top:10px">Open-to-buy proxy = 1.5&times; PY26 sell-in. Replace with the Oracle credit master when available.</div>
+      </div>
+      <div class="card">
+        <h3>Tier achieved &amp; return</h3>
+        <div class="flex" style="align-items:center;gap:12px"><span class="pill ${tier.toLowerCase()}" style="font-size:13px;padding:5px 12px;color:#fff;background:${TIERCLR[tier]}">${tier} Partner</span>
+          <span class="muted">${pct(c.premShare)} premium &middot; ${pct(c.bookingPct)} of milestone</span></div>
+        <div class="grid cards" style="margin-top:12px;grid-template-columns:1fr 1fr">
+          <div><div class="sub">Total program return</div><div class="kpi sm" style="color:var(--good)">${fmt$(c.totalReturn)}</div></div>
+          <div><div class="sub">Earned margin</div><div class="kpi sm">${pct1(c.earnedMargin)}</div></div>
+          <div><div class="sub">Δ vs PY26 invest</div><div class="kpi sm ${dInvest>=0?'':''}">${(dInvest>=0?'+':'')+fmt$(dInvest)}</div></div>
+          <div><div class="sub">Free freight</div><div class="kpi sm">${c.units>=R.freight.bikesUnits||c.bikeCost>=R.freight.bikesUSD?'<span class="pill good">Earned</span>':'<span class="pill std">Add more</span>'}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;text-align:center">
+    <h3 style="text-align:left">Generate Oracle upload</h3>
+    <p class="muted" style="text-align:left;margin:6px 0 14px">Confirming locks this order and produces a SKU-level upload sheet using PY27 Order Form orderable bike products only, in the Pre-Book <b>Upload</b> layout.
+      Equipment remains a planning-only placeholder and is intentionally excluded until a PY27 equipment bridge is approved.</p>
+    <button class="btn primary lg" id="confirmBtn">✓ Confirm order &amp; generate upload</button>
+    <div class="confirmbox" id="confirmBox">
+      <b>Order confirmed.</b> Upload file generated for <b>${RET[curRet].name}</b> (Acct ${RET[curRet].acct}).
+      <div class="flex" style="justify-content:center;margin-top:12px;flex-wrap:wrap">
+        <button class="btn primary" id="saveOrder">▣ Save order</button>
+        <button class="btn" id="saveVariant">◇ Save variant</button>
+        <button class="btn primary" id="dlXlsx">⬇ Oracle upload — Excel (.xlsx, Upload-tab layout)</button>
+        <button class="btn" id="dlUpload">⬇ Oracle upload (CSV)</button>
+        <button class="btn" id="dlSummary">⬇ Order summary (CSV)</button>
+      </div>
+      <div class="tiny muted" style="margin-top:10px">Export safety: every bike row must resolve to a PY27 Order Form SKU. Legacy products and unresolved SKU placeholders are blocked.</div>
+    </div>
+  </div>
+  <div class="flex" style="margin-top:16px"><button class="btn" onclick="go(2)">&larr; Optimize</button></div>`;
+  document.getElementById("confirmBtn").onclick=()=>{document.getElementById("confirmBox").classList.add("show");
+    document.getElementById("confirmBtn").disabled=true;document.getElementById("confirmBtn").textContent="✓ Confirmed";};
+  document.getElementById("saveOrder").onclick=()=>saveOrderRecord(false);
+  document.getElementById("saveVariant").onclick=()=>saveOrderRecord(true);
+  document.getElementById("dlXlsx").onclick=downloadUploadXLSX;
+  document.getElementById("dlUpload").onclick=downloadUpload;
+  document.getElementById("dlSummary").onclick=downloadSummary;
+}
+function gauge(u){ const p=Math.min(1.15,u); const ang=Math.min(180,p*180); const r=58,cx=70,cy=70;
+  const x=cx+r*Math.cos(Math.PI-ang*Math.PI/180), y=cy-r*Math.sin(ang*Math.PI/180);
+  const clr=u>1?'#c01722':u>0.85?'#b26a00':'#0a8f4e';
+  return `<svg width="140" height="84" viewBox="0 0 140 84">
+    <path d="M12 70 A58 58 0 0 1 128 70" fill="none" stroke="#eef0f3" stroke-width="13" stroke-linecap="round"/>
+    <path d="M12 70 A58 58 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${clr}" stroke-width="13" stroke-linecap="round"/>
+    <text x="70" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="${clr}">${pct(u)}</text></svg>`;
+}
+
+// ====== LOCAL RECORD PERSISTENCE ======
+let savedOrderId=null;
+async function saveOrderRecord(asVariant){
+  const r=RET[curRet], c=compute(order,equip,tier,anticip), params=new URLSearchParams(location.search);
+  if(!asVariant || !savedOrderId) savedOrderId=`${r.acct}-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  const label=asVariant ? (prompt("Variant label", "growth-case")||"saved-variant") : "saved-order";
+  const lines=Object.entries(order).filter(([,qty])=>Number(qty)>0).map(([mi,qty])=>{const m=MODELS[mi],f=factFor(mi),price=m.prog||unitCost(f);return {sku:m.sku,product_name:m.model,category:m.lens||"Bike",family:m.family||"",model:m.model,tier:m.tier||"",quantity:qty,unit_price:price,recommendation_source:"V1 PY27 optimizer",reason_code:"saved-order"};});
+  const horizonProfile=supplyProfile(), horizonShare=selectedDemandShare(), horizonMonths=selectedSupplyMonthNames();
+  const payload={orderId:savedOrderId,parentOrderId:savedOrderId,variantLabel:label,status:"saved",savedAt:new Date().toISOString(),actor:"Local BDM",hierarchy:{market:r.market||"us",country:"us",regionId:r.region||"unassigned",regionName:r.region||"Unassigned",territoryId:r.terr||"unassigned",territoryCode:r.terr||"Unassigned",retailerId:params.get("retailerId")||`acct-${r.acct}`,retailerName:r.name},header:{accountNumber:r.acct,programYear:R.py,supplyMonths:horizonMonths,sellInLeadMonths:window.PREBOOK_SUPPLY_MONTHS.SELL_IN_LEAD_MONTHS,demandShare:horizonShare,demandProfileSource:horizonProfile.source},eventNotes:[`Sell-in horizon: ${horizonMonths.length?horizonMonths.join(', '):'none'} (${pct1(horizonShare)} demand covered), sized from prior-year sell-through two months later. ${horizonProfile.source}.`],lines,summary:{total_units:c.units,gross_value:c.orderCost,discount_value:c.onInvoice,net_value:c.netInvest,projected_sell_through:c.premShare,margin_estimate:c.earnedMargin,program_tier:tier,booking_status:foundation.booking?"verified":"not_verified",selected_supply_months:horizonMonths,sell_in_lead_months:window.PREBOOK_SUPPLY_MONTHS.SELL_IN_LEAD_MONTHS,demand_share:horizonShare,demand_profile_source:horizonProfile.source}};
+  const button=document.getElementById(asVariant?"saveVariant":"saveOrder"); button.disabled=true; const prior=button.textContent; button.textContent="Saving…";
+  try { const res=await fetch("/local/records/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); if(!res.ok) throw new Error("local record storage unavailable"); const saved=await res.json(); button.textContent=`✓ Saved ${saved.variantId}`; } catch(error) { button.textContent="Save failed — run through Vite local server"; console.error(error); } finally { setTimeout(()=>{button.disabled=false;if(!button.textContent.startsWith("✓"))button.textContent=prior;},2800); }
+}
+
+// ====== EXPORTS ======
+function shipDate(){return R.keyDates.close;}
+function buildUploadRows(){
+  // blocks: BIKE-IL, BIKE-NIL, EQUIP-IL(placeholder), EQUIP-NIL
+  const acct=RET[curRet].acct, sd=shipDate(); const rows=[["BLOCK","ACC NO","SKU","QTY","PRICE","SHIP DATE","MODEL/DESC"]];
+  for(const mi in order){ const m=MODELS[mi]; const f=factFor(mi); const price=(m.prog||unitCost(f)).toFixed(2);
+    if(!m || !m.py27 || !m.sku) throw new Error("Export blocked: a non-PY27 order row was detected.");
+    const block=m.il? "BIKE - INLINE":"BIKE - NON-INLINE"; const sku=m.sku;
+    rows.push([block,acct,sku,order[mi],price,sd,m.model]); }
+  return rows;
+}
+function toCSV(rows){ return rows.map(r=>r.map(x=>{const s=String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(",")).join("\n"); }
+function dl(name,csv){ const b=new Blob([csv],{type:"text/csv"}); const a=document.createElement("a");
+  a.href=URL.createObjectURL(b); a.download=name; a.click(); }
+function downloadUpload(){ const r=RET[curRet]; dl(`PY27_Prebook_Upload_${r.name.replace(/[^A-Za-z0-9]+/g,'_')}_Acct${r.acct}.csv`, toCSV(buildUploadRows())); }
+function downloadSummary(){
+  const c=compute(order,equip,tier,anticip); const r=RET[curRet],horizonProfile=supplyProfile(),horizonShare=selectedDemandShare(),horizonMonths=selectedSupplyMonthNames();
+  const rows=[["PY27 Tailwind Prebook — Order Summary"],["Retailer",r.name],["Account",r.acct],["State",r.state],["Tier",tier],["Supply months",horizonMonths.length?horizonMonths.join(', '):'None'],["Demand share",pct1(horizonShare)],["Demand profile source",horizonProfile.source],
+    [],["Metric","Value"],
+    ["Order units",c.units],["Gross order cost",Math.round(c.orderCost)],["On-invoice savings",Math.round(c.onInvoice)],
+    ["Net investment",Math.round(c.netInvest)],["Rebate credits (H1+H2)",Math.round(c.rebate)],
+    ["Total program return",Math.round(c.totalReturn)],["Effective net cost",Math.round(c.netCost)],
+    ["Base margin",pct1(c.baseMarginPct)],["Earned margin",pct1(c.earnedMargin)],
+    ["Premium share",pct(c.premShare)],["Booking vs milestone",pct(c.bookingPct)]];
+  dl(`PY27_Prebook_Summary_${r.name.replace(/[^A-Za-z0-9]+/g,'_')}.csv`, toCSV(rows));
+}
+
+// ====== NATIVE XLSX (offline, pure JS — mirrors PY26 Upload tab's 4 blocks) ======
+const _crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=_crcT[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function u8(s){return new TextEncoder().encode(s);}
+function zipStore(files){ // files:[{name,bytes}] -> Uint8Array (method 0, no compression)
+  const parts=[],central=[];let off=0;
+  const w16=(a,v)=>{a.push(v&255,(v>>>8)&255);}, w32=(a,v)=>{a.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255);};
+  files.forEach(f=>{const nb=u8(f.name),data=f.bytes,crc=crc32(data);
+    const lh=[];w32(lh,0x04034b50);w16(lh,20);w16(lh,0);w16(lh,0);w16(lh,0);w16(lh,0);
+    w32(lh,crc);w32(lh,data.length);w32(lh,data.length);w16(lh,nb.length);w16(lh,0);
+    const lhb=new Uint8Array(lh); parts.push(lhb,nb,data);
+    const cd=[];w32(cd,0x02014b50);w16(cd,20);w16(cd,20);w16(cd,0);w16(cd,0);w16(cd,0);w16(cd,0);
+    w32(cd,crc);w32(cd,data.length);w32(cd,data.length);w16(cd,nb.length);w16(cd,0);w16(cd,0);w16(cd,0);w16(cd,0);w32(cd,0);w32(cd,off);
+    central.push(new Uint8Array(cd),nb);
+    off+=lhb.length+nb.length+data.length;
+  });
+  let cdSize=0;central.forEach(p=>cdSize+=p.length);const cdOff=off;
+  const end=[];const we16=(v)=>{end.push(v&255,(v>>>8)&255);},we32=(v)=>{end.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255);};
+  we32(0x06054b50);we16(0);we16(0);we16(files.length);we16(files.length);we32(cdSize);we32(cdOff);we16(0);
+  const all=[...parts,...central,new Uint8Array(end)];let tot=0;all.forEach(p=>tot+=p.length);
+  const out=new Uint8Array(tot);let p=0;all.forEach(b=>{out.set(b,p);p+=b.length;});return out;
+}
+function colL(n){let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-(m+1))/26;}return s;}
+function xmlE(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function sheetXML(grid){ // grid: array of rows; each row array of {v,n?}  (n=true numeric)
+  let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+  grid.forEach((row,r)=>{ x+=`<row r="${r+1}">`;
+    row.forEach((cell,ci)=>{ if(cell==null||cell.v===""||cell.v==null)return; const ref=colL(ci)+(r+1);
+      if(cell.n) x+=`<c r="${ref}"><v>${cell.v}</v></c>`;
+      else x+=`<c r="${ref}" t="inlineStr"><is><t>${xmlE(cell.v)}</t></is></c>`; });
+    x+="</row>"; });
+  return x+"</sheetData></worksheet>";
+}
+function buildUploadGrid(){
+  const acct=RET[curRet].acct, sd=shipDate();
+  const inlineBike=[],nilBike=[],inlineEq=[],nilEq=[];
+  for(const mi in order){ const m=MODELS[mi]; const f=factFor(mi);
+    if(!m || !m.py27 || !m.sku) throw new Error("Export blocked: a non-PY27 order row was detected.");
+    const price=Math.round((m.prog||unitCost(f))*100)/100; const rec=[acct,m.sku,order[mi],price,sd];
+    (m.il?inlineBike:nilBike).push(rec); }
+  const blocks=[["US BIKE PREBOOK ORDER — INLINE",inlineBike],["US BIKE PREBOOK ORDER — NON-INLINE",nilBike],
+                ["US EQUIP PREBOOK ORDER — INLINE (excluded pending PY27 equipment bridge)",inlineEq],["US EQUIP PREBOOK ORDER — NON-INLINE",nilEq]];
+  const hdr=["ACC NO","SKU","QTY","PRICE","SHIP DATE"];
+  const maxR=Math.max(1,...blocks.map(b=>b[1].length));
+  const grid=[];
+  // row1 titles, row2 headers
+  const r1=[],r2=[];
+  blocks.forEach((b,bi)=>{ const base=bi*6; r1[base]={v:b[0]}; hdr.forEach((h,k)=>r2[base+k]={v:h}); });
+  grid.push(r1,r2);
+  for(let i=0;i<maxR;i++){ const row=[];
+    blocks.forEach((b,bi)=>{ const base=bi*6; const rec=b[1][i]; if(rec){ rec.forEach((val,k)=>{
+      const numeric=(k===0||k===2||k===3); row[base+k]={v:val,n:numeric}; }); } });
+    grid.push(row); }
+  return grid;
+}
+function buildUploadXLSXBytes(){
+  const sheet=sheetXML(buildUploadGrid());
+  const files=[
+   {name:"[Content_Types].xml",bytes:u8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>')},
+   {name:"_rels/.rels",bytes:u8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')},
+   {name:"xl/workbook.xml",bytes:u8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Upload" sheetId="1" r:id="rId1"/></sheets></workbook>')},
+   {name:"xl/_rels/workbook.xml.rels",bytes:u8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>')},
+   {name:"xl/worksheets/sheet1.xml",bytes:u8(sheet)},
+  ];
+  return zipStore(files);
+}
+function downloadUploadXLSX(){ const r=RET[curRet];
+  const b=new Blob([buildUploadXLSXBytes()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);
+  a.download=`PY27_Prebook_Upload_${r.name.replace(/[^A-Za-z0-9]+/g,'_')}_Acct${r.acct}.xlsx`;a.click(); }
+
+// ====== NAV ======
+let page=0;
+function go(p){ page=p; render(p); document.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("active",i===p));
+  document.querySelectorAll(".panel").forEach((s,i)=>s.classList.toggle("active",i===p)); window.scrollTo({top:0,behavior:"smooth"}); }
+function render(p,flash){
+  if(p===0) renderOverview();
+  else if(p===1) renderRecommended();
+  else if(p===2) renderOptimize(flash);
+  else if(p===3) renderReview();
+}
+document.querySelectorAll(".step").forEach((s)=>s.onclick=()=>go(+s.dataset.p));
+
+// ====== INIT ======
+function selectRetailer(ri){ curRet=ri; baseline=buildBaseline(ri); loadOrderFromBaseline(); render(page,false); }
+
+// ---- Market > Region > Territory > Shop cascade ----
+const RV={}; RET.forEach(r=>{RV[r.i]=(RFACTS[r.i]||[]).reduce((a,f)=>a+f.sinr,0);});
+const ACTIVE=RET.filter(r=>RV[r.i]>0);
+const REGION_ORDER=["Northwest","Southwest","Central","Southeast","Northeast","Unassigned"];
+const uniq=a=>[...new Set(a)];
+function markets(){ return uniq(ACTIVE.map(r=>r.market)).sort(); }
+function regions(m){ return uniq(ACTIVE.filter(r=>r.market===m).map(r=>r.region))
+  .sort((a,b)=>REGION_ORDER.indexOf(a)-REGION_ORDER.indexOf(b)); }
+function territories(m,rg){ return uniq(ACTIVE.filter(r=>r.market===m&&r.region===rg).map(r=>r.terr)).sort(); }
+function shops(m,rg,t){ return ACTIVE.filter(r=>r.market===m&&r.region===rg&&r.terr===t).sort((a,b)=>RV[b.i]-RV[a.i]); }
+function opt(v,label,on){ return `<option value="${String(v).replace(/"/g,'&quot;')}"${on?' selected':''}>${label}</option>`; }
+function fillCascade(m,rg,t,shopIdx){
+  const sm=document.getElementById("selMarket"),sr=document.getElementById("selRegion"),
+        st=document.getElementById("selTerr"),ss=document.getElementById("selShop");
+  const ms=markets(); if(!ms.includes(m)) m=ms[0];
+  sm.innerHTML=ms.map(x=>opt(x,x,x===m)).join("");
+  const rgs=regions(m); if(!rgs.includes(rg)) rg=rgs[0];
+  sr.innerHTML=rgs.map(x=>opt(x,x,x===rg)).join("");
+  const ts=territories(m,rg); if(!ts.includes(t)) t=ts[0];
+  st.innerHTML=ts.map(x=>opt(x,(x||"—"),x===t)).join("");
+  const sh=shops(m,rg,t); let chosen=sh.some(r=>r.i===shopIdx)?shopIdx:(sh[0]&&sh[0].i);
+  ss.innerHTML=sh.map(r=>opt(r.i,`${r.name} — ${r.state} ($${Math.round(RV[r.i]).toLocaleString()})`,r.i===chosen)).join("");
+  return chosen;
+}
+function wireCascade(){
+  const sm=document.getElementById("selMarket"),sr=document.getElementById("selRegion"),
+        st=document.getElementById("selTerr"),ss=document.getElementById("selShop");
+  sm.onchange=()=>selectRetailer(fillCascade(sm.value));
+  sr.onchange=()=>selectRetailer(fillCascade(sm.value,sr.value));
+  st.onchange=()=>selectRetailer(fillCascade(sm.value,sr.value,st.value));
+  ss.onchange=()=>selectRetailer(+ss.value);
+}
+function requestedRetailer(){
+  const params=new URLSearchParams(window.location.search);
+  // Account number is the governed cross-app identity. Name matching is a fallback
+  // for older links and must never override a valid account match.
+  const requestedAccount=String(params.get("accountNumber")||"").trim();
+  if(requestedAccount){
+    const byAccount=RET.find(r=>String(r.acct||"").trim()===requestedAccount);
+    if(byAccount) return byAccount;
+    // SalesPoint's account number is also carried as a distinct trailing token
+    // in the legacy Prebook retailer display name (not its internal Prebook acct).
+    const escaped=requestedAccount.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    const accountToken=new RegExp(`(^|[^0-9])${escaped}(?![0-9])`);
+    const byDisplayAccount=RET.find(r=>accountToken.test(String(r.name||"")));
+    if(byDisplayAccount) return byDisplayAccount;
+  }
+  const requestedName=(params.get("retailerName")||"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+  if(!requestedName) return null;
+  return RET.find(r=>{
+    const candidate=String(r.name||"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+    return candidate===requestedName;
+  }) || null;
+}
+(function init(){ try{
+  const requested=requestedRetailer();
+  // A SalesPoint-routed retailer may have zero historical Prebook facts but must
+  // still be selectable for manual PY27 planning rather than falling to the top seller.
+  if(requested&&!ACTIVE.includes(requested)) ACTIVE.push(requested);
+  const top=requested||ACTIVE.slice().sort((a,b)=>RV[b.i]-RV[a.i])[0];
+  const chosen=fillCascade(top.market,top.region,top.terr,top.i);
+  wireCascade();
+  document.getElementById("foot").innerHTML=`PY27 Tailwind Prebook Auto-Builder &middot; ${ACTIVE.length.toLocaleString()} active retailers across ${markets().length} market(s) &middot; PY26 source: ${(D.meta.py26SellInQty).toLocaleString()} units in / ${(D.meta.py26SellThruQty).toLocaleString()} sold-through &middot; Built on PY26 Pre-Book USA Order Form (Upload layout). Region is derived from each territory's dominant US region; equipment values are placeholders pending PY27 assortment. Tier, rebate &amp; margin rules per Tailwind PY27 program docs.`;
+  selectRetailer(chosen);
+  }catch(err){var b=document.getElementById('booterr');if(b)b.textContent='Startup error: '+((err&&err.message)||err);
+    var bm=document.getElementById('bootmsg');if(bm){var h=bm.querySelector('h2');if(h)h.textContent='Couldn’t start the app';}}
+})();
+</script>
+</body>
+</html>

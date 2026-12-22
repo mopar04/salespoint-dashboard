@@ -35,8 +35,15 @@ retailer names, account numbers, rep names/emails or sales figures from real fil
 "Code only" never means less data at runtime. The dashboard, Audit and PreBook need
 full sales history, on-hand inventory and every other feed to make recommendations
 and buying decisions; those load at runtime from the secured data source.
-PreBook: code lives in git; its data (`APPDATA`, on-hand, monthly sell-through
-profiles) loads at runtime from the secured data source, never from `app/public/`.
+PreBook: code lives in git (`app/public/prebook/index.html` is a code-only shell);
+its data loads at runtime from `<data root>/prebook/` via `/local/prebook/*`:
+`appdata.js` (window.APPDATA), `onhand_feed.js`, `monthly_model_sellthrough_profiles.js`.
+Never put data back into `app/public/`.
+
+Data root = `$SALESPOINT_DATA_DIR` if set, else `../data/secured` (vite.config.ts).
+One-time setup from an older V3 copy whose index.html still embeds APPDATA:
+`node tools/migrate-prebook-data.mjs --from "<old V3 root>" [--data-dir <root>]`
+(copies byte-for-byte and checks sha256; prints hashes and counts only).
 
 ## Non-negotiables (from the Copilot handoff)
 
