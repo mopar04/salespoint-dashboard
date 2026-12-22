@@ -15,7 +15,8 @@ What it does:
     byCategory (sell-through units), byCategoryIn (sell-in units),
     byLineRev (sell-in revenue by category) and byTier;
   * keeps every other section of the current sales.json (retailers, stores,
-    territories, regions, audits) as the template, and adds a minimal
+    territories, regions, audits) as the template, moves retailers whose
+    territory number changed in the export, and adds a minimal
     retailer + store entry for any account with sales in the window that the
     template does not know yet;
   * never emits SKUs or recommendations: this is history aggregated by
@@ -187,6 +188,36 @@ def resolve_territory(code, index):
     return next(iter(hits)) if len(hits) == 1 else ("", "")
 
 
+def current_territories(records, index):
+    """{account: (territoryId, regionId) or None} from the latest activity.
+
+    An export can list one account under several territories when it moved
+    during the history. The one with the most recent non-zero month is where
+    it sits now. None means a tie between territories, which the caller must
+    not guess. Accounts whose code can't be resolved are left out.
+    """
+    latest = {}
+    for rec in records:
+        acct = str(rec.get("account") or "").strip()
+        place = resolve_territory(rec.get("territory"), index)
+        if not acct or not place[0]:
+            continue
+        last = -1
+        for series in (rec.get("metrics") or {}).values():
+            for i in range(len(series) - 1, last, -1):
+                if _num(series[i]):
+                    last = i
+                    break
+        slot = latest.setdefault(acct, {})
+        slot[place] = max(slot.get(place, -1), last)
+    out = {}
+    for acct, places in latest.items():
+        top = max(places.values())
+        winners = [p for p, i in places.items() if i == top]
+        out[acct] = winners[0] if len(winners) == 1 else None
+    return out
+
+
 def build(bikesales: dict, template: dict, months: int | None = None):
     """Return (sales_json, summary). `summary` holds counts only."""
     all_months = list(bikesales.get("meta", {}).get("months") or [])
@@ -225,12 +256,30 @@ def build(bikesales: dict, template: dict, months: int | None = None):
 
     added_retailers = unassigned = 0
     territories = territory_index(template)
+    placed = current_territories(bikesales.get("records", []), territories)
+
+    # Existing retailers follow the export: a changed territory number moves
+    # the retailer and its store(s). Ties and unknown numbers change nothing.
+    moved = set()
+    ties = 0
+    for r in result.get("retailers", []):
+        acct = str(r.get("id") or "")[2:]
+        if acct not in placed:
+            continue
+        if placed[acct] is None:
+            ties += 1
+        elif placed[acct][0] != r.get("territoryId"):
+            r["territoryId"] = placed[acct][0]
+            moved.add(r["id"])
+    for s in result.get("stores", []):
+        if s.get("retailerId") in moved:
+            s["territoryId"], s["regionId"] = placed[s["retailerId"][2:]]
     for rid in sorted(first_rec):
         if rid in known:
             continue
         rec = first_rec[rid]
         acct = rid[2:]
-        tid, region = resolve_territory(rec.get("territory"), territories)
+        tid, region = placed.get(acct) or ("", "")
         unassigned += not tid
         result.setdefault("retailers", []).append({
             "id": rid, "name": _retailer_name(rec.get("customer"), acct),
@@ -261,6 +310,7 @@ def build(bikesales: dict, template: dict, months: int | None = None):
         "months": n, "firstMonth": window[0], "lastMonth": window[-1],
         "retailers": len(result["sales"]), "retailersAdded": added_retailers,
         "addedWithoutTerritory": unassigned,
+        "retailersMoved": len(moved), "territoryTiesLeftAlone": ties,
         "recordsContributing": contributing,
     }
     return result, summary

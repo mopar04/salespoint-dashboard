@@ -62,7 +62,9 @@ One-time setup from an older V3 copy whose index.html still embeds APPDATA:
 promotes feeds into the V3 folder (`destinations.py` resolves it; never "Cowork 1").
 Bikes: once the legacy->PY27 bridge is clear, the pipeline places `bikesales.json`
 and rebuilds `sales.json` from it (`pipeline/sales-extract/build_sales_json.py`;
-trailing window = the current sales.json's month count, 13 today). The header flags
+trailing window = the current sales.json's month count, 13 today). Each rebuild also moves
+retailers to the territory number they last had activity under in the export (PO decision,
+Dec 22); ties and unknown numbers stay put. The header flags
 "bikes shown through <month>" whenever sales.json lags the freshness stamp.
 
 ## Hosting direction
