@@ -38,6 +38,7 @@ from datetime import datetime
 
 import sales_extract as sx
 import analysis as an
+import build_sales_json as bsj
 import npi_calendar as npi
 import premium as pm
 import quadrant as qd
@@ -1037,6 +1038,21 @@ def run_pipeline(plan, runtime_root, staging_dir, promote=False,
                 _backup(dest)
                 shutil.copy2(written["bikesales"], dest)
                 placed.append(dest)
+                # The app reads sales.json, not bikesales.json: rebuild it
+                # from the feed just placed, using the current sales.json as
+                # the structure template (retailers, stores, territories).
+                sales_dest = os.path.join(runtime_root, SECURED, "sales.json")
+                with open(written["bikesales"], encoding="utf-8") as f:
+                    bikes_feed = json.load(f)
+                template = {}
+                if os.path.exists(sales_dest):
+                    with open(sales_dest, encoding="utf-8") as f:
+                        template = json.load(f)
+                built, summary = bsj.build(bikes_feed, template)
+                _backup(sales_dest)
+                bsj.write_atomic(sales_dest, built)
+                placed.append(sales_dest)
+                st_.data["salesJson"] = summary
 
         st_.status = OK
         st_.detail = f"Placed {len(placed)} file(s)."
@@ -1093,6 +1109,10 @@ def run_pipeline(plan, runtime_root, staging_dir, promote=False,
         if "E" in ctx["feeds"]:
             checks.append(("equipment/index.json", os.path.exists(idx),
                            os.path.getsize(idx) if os.path.exists(idx) else 0))
+        if "B" in ctx["feeds"] and not bike_blocked:
+            sj = os.path.join(runtime_root, SECURED, "sales.json")
+            checks.append(("data/secured/sales.json", os.path.exists(sj),
+                           os.path.getsize(sj) if os.path.exists(sj) else 0))
         oh = os.path.join(runtime_root, PREBOOK_DATA, "onhand_feed.js")
         if ctx.get("onhandCombined"):
             checks.append(("data/secured/prebook/onhand_feed.js", os.path.exists(oh),
