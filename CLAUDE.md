@@ -48,9 +48,11 @@ One-time setup from an older V3 copy whose index.html still embeds APPDATA:
 (copies byte-for-byte and checks sha256; prints hashes and counts only).
 
 Raw exports: one shared folder feeds the refresh and Zac's other tools (PO decision, Dec 22):
-Cowork `Retailer Analysis and Compliance/imported/Retailer Analysis Automation/
-1 - Sales Data (linked to Refresh Dashboard App)`. Resolved by `destinations.find_exports_folder()`
-(`$SALESPOINT_EXPORTS_DIR` overrides). Newest pull per domain + markets wins. Zac's Desktop
+`<OneDrive>/Retailer Analysis Automation/1 - Sales Data (linked to Refresh Dashboard App)`,
+at the top of OneDrive, outside Cowork. Cowork holds an older same-named copy: never read it.
+Resolved by `destinations.find_exports_folder()` (`$SALESPOINT_EXPORTS_DIR` overrides). Newest pull per domain + markets wins. Columns are
+read by name; from Nov 2026 the exports add Channel, and only INDEPENDENT RETAIL rows are used
+(own stores and e-commerce are left out, matching earlier exports). Zac's Desktop
 "... alias" is a Finder alias to it: fine for drag and drop, but code must use the real path.
 
 ## Non-negotiables (from the Copilot handoff)

@@ -55,6 +55,13 @@ N_STRUCT = len(STRUCT_COLUMNS)          # 9 structural columns
 METRIC_COL = N_STRUCT                   # index 9 — the blank-header metric column
 FIRST_MONTH_COL = N_STRUCT + 1          # index 10 — first month column
 
+# Exports from November 2026 on also cover Specialized's own stores and
+# e-commerce, in a Channel column. The dashboard is about independent retailers
+# and earlier exports held only those, so other channels are left out (and
+# counted). Without this, US totals jump by a quarter or more.
+CHANNEL_COLUMN = "Channel"
+IN_SCOPE_CHANNELS = {"INDEPENDENT RETAIL"}
+
 # Source metric label -> canonical feed key
 METRIC_KEYS = OrderedDict([
     ("Sell In Revenue USD", "sellInRevenueUSD"),
@@ -740,6 +747,53 @@ def classify_family(family: str, category: str, model: str):
 # Header
 # ---------------------------------------------------------------------------
 
+def column_order(cols):
+    """Source positions of the contract columns, or None for the plain layout.
+
+    Since November 2026 the exports carry extra columns (Channel, Terr Region,
+    Location City) between the ones we use. When every contract column is
+    present by name, rows are put back in contract order; extra columns are
+    dropped. Returns (positions, first_month, channel) with positions covering
+    the nine structural columns plus the blank metric column, and channel the
+    position of the Channel column or None.
+    """
+    names = [c.strip().lstrip("\ufeff") for c in cols]
+    if names[:N_STRUCT] == STRUCT_COLUMNS:
+        return None
+    if any(names.count(c) != 1 for c in STRUCT_COLUMNS) or "" not in names:
+        return None                       # unknown layout: read_header reports it
+    metric = names.index("")
+    positions = [names.index(c) for c in STRUCT_COLUMNS]
+    if max(positions) > metric:
+        return None
+    channel = names.index(CHANNEL_COLUMN) if CHANNEL_COLUMN in names else None
+    return positions + [metric], metric + 1, channel
+
+
+def contract_row(parts, order):
+    """Reorder one split row (or header) to the contract layout."""
+    if order is None:
+        return parts
+    positions, first_month, _ = order
+    if len(parts) < first_month:
+        return []                         # short row: counted and skipped
+    return [parts[i] for i in positions] + parts[first_month:]
+
+
+def other_channel(parts, order):
+    """The channel of a source row when it is out of scope, else None."""
+    if order is None or order[2] is None or len(parts) <= order[2]:
+        return None
+    channel = parts[order[2]].strip().upper()
+    return None if channel in IN_SCOPE_CHANNELS else channel or "(blank)"
+
+
+def read_order(path: str):
+    """Column order of an export, for contract_row()."""
+    with open_source(path) as fh:
+        return column_order(fh.readline().rstrip("\r\n").split("\t"))
+
+
 def read_header(path: str):
     """Read + validate the header row. Returns (months, warnings)."""
     with open_source(path) as fh:
@@ -747,6 +801,7 @@ def read_header(path: str):
     if not line:
         raise ContractError("File is empty.")
     cols = line.rstrip("\r\n").split("\t")
+    cols = contract_row(cols, column_order(cols))
     if len(cols) < FIRST_MONTH_COL + 1:
         raise ContractError(
             f"Expected at least {FIRST_MONTH_COL + 1} tab-separated columns, "
@@ -813,6 +868,7 @@ def extract(path: str, domain: str, progress=None,
         "shortRowsSkipped": 0,
         "offDomainRowsSkipped": 0,
         "offDomainBreakdown": Counter(),
+        "otherChannelRows": Counter(),
         "unknownMetricRowsSkipped": 0,
         "unknownMetrics": Counter(),
         "blankCells": 0,
@@ -833,12 +889,14 @@ def extract(path: str, domain: str, progress=None,
         "commodityModelTerms": sorted(_rules[1]),
     }
 
+    order = read_order(path)
     with open_source(path) as fh:
         fh.readline()  # header
         for lineno, line in enumerate(fh, start=2):
             if not line.strip():
                 continue
-            parts = line.rstrip("\r\n").split("\t")
+            source = line.rstrip("\r\n").split("\t")
+            parts = contract_row(source, order)
             diag["rowsRead"] += 1
             if progress and diag["rowsRead"] % 25000 == 0:
                 progress(diag["rowsRead"])
@@ -848,6 +906,10 @@ def extract(path: str, domain: str, progress=None,
                 continue
             if is_total_row(parts):
                 diag["totalRowsSkipped"] += 1
+                continue
+            channel = other_channel(source, order)
+            if channel:
+                diag["otherChannelRows"][channel] += 1
                 continue
 
             line_code = parts[5].strip()
@@ -1005,7 +1067,7 @@ def extract(path: str, domain: str, progress=None,
         diag[k] = dict(Counter(diag[k]).most_common(25))
     for k in ("markets", "territories", "categories"):
         diag[k] = dict(Counter(diag[k]).most_common(50))
-    for k in ("familyReclassified", "nonProductRows"):
+    for k in ("familyReclassified", "nonProductRows", "otherChannelRows"):
         diag[k] = dict(Counter(diag[k]).most_common())
     diag["commodityRowCount"] = sum(Counter(diag["commodityRows"]).values())
     diag["commodityRows"] = dict(Counter(diag["commodityRows"]).most_common(30))
