@@ -79,6 +79,36 @@ class BuildSalesJson(unittest.TestCase):
         self.assertEqual((store["territoryId"], store["regionId"]), ("us-xx-12", "us-xx"))
         self.assertEqual(summary["addedWithoutTerritory"], 0)
 
+    def _move(self, *rows):
+        t = template(3)
+        t["retailers"][0]["territoryId"] = "us-xx-12"
+        t["stores"] = [
+            {"id": "S-9000001", "retailerId": "R-9000001", "territoryId": "us-xx-12", "regionId": "us-xx"},
+            {"id": "S-9000009", "retailerId": "R-9000009", "territoryId": "us-yy-13", "regionId": "us-yy"}]
+        self.bikes["records"] = []
+        for code, si in rows:
+            r = rec("9000001", "TARMAC", "TARMAC", si, [0] * 4, [0] * 4)
+            r["territory"] = code
+            self.bikes["records"].append(r)
+        out, summary = B.build(self.bikes, t)
+        self.assertEqual(t["retailers"][0]["territoryId"], "us-xx-12")  # template untouched
+        store = out["stores"][0]
+        return out["retailers"][0]["territoryId"], store["territoryId"], store["regionId"], summary
+
+    def test_existing_retailer_moves_with_its_store(self):
+        r, st, reg, summary = self._move(("US-13", [1, 1, 1, 1]))
+        self.assertEqual((r, st, reg), ("us-yy-13", "us-yy-13", "us-yy"))
+        self.assertEqual(summary["retailersMoved"], 1)
+
+    def test_latest_activity_wins_when_history_spans_territories(self):
+        self.assertEqual(self._move(("US-12", [9, 9, 9, 0]), ("US-13", [0, 0, 0, 1]))[0], "us-yy-13")
+        self.assertEqual(self._move(("US-13", [9, 9, 9, 0]), ("US-12", [0, 0, 0, 1]))[0], "us-xx-12")
+
+    def test_tie_or_unknown_territory_does_not_move(self):
+        r, _, _, summary = self._move(("US-12", [0, 0, 0, 1]), ("US-13", [0, 0, 0, 1]))
+        self.assertEqual((r, summary["territoryTiesLeftAlone"]), ("us-xx-12", 1))
+        self.assertEqual(self._move(("US-99", [1, 1, 1, 1]))[0], "us-xx-12")
+
     def test_ambiguous_or_unknown_territory_is_left_blank(self):
         idx = B.territory_index({"stores": [
             {"territoryId": "us-xx-12", "regionId": "us-xx"},
