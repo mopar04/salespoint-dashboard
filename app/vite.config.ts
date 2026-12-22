@@ -7,7 +7,9 @@ import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const securedRoot = path.resolve(here, '..', 'data', 'secured')
+// Runtime data lives outside git. Default is ../data/secured; set SALESPOINT_DATA_DIR
+// to point the app at another copy (OneDrive today, a synced SharePoint library later).
+const securedRoot = path.resolve(process.env.SALESPOINT_DATA_DIR || path.resolve(here, '..', 'data', 'secured'))
 const recordsRoot = path.join(securedRoot, 'Operational Records')
 const csv = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`
 const slug = (value: unknown, fallback: string) => {
@@ -71,7 +73,7 @@ function rebuildIndexes() {
   }
   writeAtomic(path.join(indexRoot, 'manifest.json'), JSON.stringify({ generatedAt: new Date().toISOString(), auditCount: rows.length, rebuildable: true }, null, 2) + '\n')
 }
-function contentType(file: string) { return file.endsWith('.png') ? 'image/png' : file.endsWith('.pdf') ? 'application/pdf' : file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream' }
+function contentType(file: string) { return file.endsWith('.json') ? 'application/json' : file.endsWith('.js') ? 'text/javascript; charset=utf-8' : file.endsWith('.png') ? 'image/png' : file.endsWith('.pdf') ? 'application/pdf' : file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream' }
 function requestBody(req: import('node:http').IncomingMessage): Promise<Buffer> { return new Promise((resolve, reject) => { const chunks: Buffer[] = []; req.on('data', (chunk) => chunks.push(Buffer.from(chunk))); req.on('end', () => resolve(Buffer.concat(chunks))); req.on('error', reject) }) }
 function savedOrder(payload: Record<string, unknown>) {
   const h = (payload.hierarchy ?? {}) as Hierarchy
@@ -151,7 +153,7 @@ function securedLocalData(): Plugin {
       const file = path.resolve(securedRoot, name)
       if (!file.startsWith(`${securedRoot}${path.sep}`)) { res.statusCode = 403; res.end('{}'); return }
       if (req.method === 'POST' && name.endsWith('.json')) { writeAtomic(file, await requestBody(req)); res.setHeader('Content-Type', 'application/json'); res.end('{"ok":true}'); return }
-      if (req.method === 'GET' && fs.existsSync(file)) { res.setHeader('Content-Type', 'application/json'); fs.createReadStream(file).pipe(res); return }
+      if (req.method === 'GET' && fs.existsSync(file)) { res.setHeader('Content-Type', contentType(file)); res.setHeader('Cache-Control', 'no-store'); fs.createReadStream(file).pipe(res); return }
       res.statusCode = 404; res.end('{}')
     } catch (error) { console.error('[secured-local-data]', error); res.statusCode = 500; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ok: false, error: 'local record operation failed' })) }
   }) } }

@@ -115,7 +115,7 @@ limit, so the 300 MB Bike file needs no `--server.maxUploadSize` bump. The **Qua
 any held-out positions; the threshold is adjustable in the sidebar.
 
 ### Verify integration
-1. Copy `onhand_feed.js` into `app/public/prebook/data/`.
+1. Copy `onhand_feed.js` into `data/secured/prebook/` (or `$SALESPOINT_DATA_DIR/prebook/`).
 2. It sets `window.PREBOOK_ONHAND`; look up an order line with `onhand[curRet][MODELS[mi].model]`.
 3. The consuming **BDM offset slider** is the next build — this job produces the data half.
 

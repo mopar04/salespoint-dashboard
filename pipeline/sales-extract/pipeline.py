@@ -1095,7 +1095,7 @@ def run_pipeline(plan, runtime_root, staging_dir, promote=False,
                            os.path.getsize(idx) if os.path.exists(idx) else 0))
         oh = os.path.join(runtime_root, PREBOOK_DATA, "onhand_feed.js")
         if ctx.get("onhandCombined"):
-            checks.append(("prebook/data/onhand_feed.js", os.path.exists(oh),
+            checks.append(("data/secured/prebook/onhand_feed.js", os.path.exists(oh),
                            os.path.getsize(oh) if os.path.exists(oh) else 0))
         missing = [c[0] for c in checks if not c[1]]
         st_.data = {"checks": [{"file": c[0], "present": c[1], "bytes": c[2]}

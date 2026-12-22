@@ -7,13 +7,17 @@ Version N" folder, verified against the live V3 layout:
 
     <version root>/
       app/
-        public/prebook/data/          <- PreBook runtime side-car feeds (.js globals)
-          onhand_feed.js
-          monthly_model_sellthrough_profiles.js
-          supply_month_logic.js
+        public/prebook/index.html     <- PreBook code shell (in git; no data)
+        public/prebook/data/
+          supply_month_logic.js       <- PreBook code (in git)
         vite.config.ts                <- serves /local/* from ../data/secured
+                                         (or $SALESPOINT_DATA_DIR)
       data/
-        secured/                      <- dashboard runtime feeds (fetched at runtime)
+        secured/                      <- runtime feeds, never in git
+          prebook/                    <- PreBook runtime feeds (.js globals)
+            appdata.js                   window.APPDATA (moved byte-for-byte)
+            onhand_feed.js
+            monthly_model_sellthrough_profiles.js
           sales.json
           roster.json
           equipment/
@@ -95,7 +99,9 @@ EQUIP_SOURCE_DIR = os.path.join(SECURED, "equipment-source")
 # Deterministic retailer analysis packs: compact index + lazy per-retailer
 # detail files, mirroring the equipment feed's shape.
 ANALYSIS_DIR = os.path.join(SECURED, "analysis")
-PREBOOK_DATA = os.path.join("app", "public", "prebook", "data")
+# PreBook runtime feeds live with the other secured data (outside git) and are
+# served to PreBook at /local/prebook/* by the app's dev server.
+PREBOOK_DATA = os.path.join(SECURED, "prebook")
 EQ_BUILDER = os.path.join("tools", "build-equipment-feed.mjs")
 
 
