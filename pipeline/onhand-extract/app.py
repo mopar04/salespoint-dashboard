@@ -156,7 +156,7 @@ dl1.download_button("Download onhand_feed.json", feed_json + "\n",
                     file_name="onhand_feed.json", mime="application/json", use_container_width=True)
 dl2.download_button("Download onhand_feed.js", f"window.PREBOOK_ONHAND={feed_json};\n",
                     file_name="onhand_feed.js", mime="application/javascript", use_container_width=True)
-st.caption("Drop these into the app at `app/public/prebook/data/`. The `.js` sets `window.PREBOOK_ONHAND`; "
+st.caption("Drop these into `data/secured/prebook/`. The `.js` sets `window.PREBOOK_ONHAND`; "
            "look up on-hand with `onhand[retailerIndex][MODELS[mi].model]` — no normalization needed.")
 
 st.divider()

@@ -14,7 +14,6 @@ data/secured/*
 !data/secured/*.sample.json
 app/public/prebook/data/onhand_feed.js
 app/public/prebook/data/monthly_model_sellthrough_profiles.js
-app/public/prebook/index.html
 source-authority/prebook/monthly_model_sellthrough_profiles.json
 **/audits.json
 !app/src/data/audits.json
