@@ -163,9 +163,11 @@ def describe_targets(domain, runtime_root, written):
                     "before they can become recommendations or export SKUs. "
                     "Promoting it directly would replace the runtime feed with "
                     "unbridged data."),
-            "note": ("Run legacy-sku-map first and clear its review queue, then "
-                     "build sales.json from the bridged output. Keep this file "
-                     "in staging until then."),
+            "note": ("Do not copy this file over sales.json. Run legacy-sku-map "
+                     "first and clear its review queue. The Refresh pipeline then "
+                     "rebuilds sales.json from it automatically (build_sales_json.py). "
+                     "By hand: python3 build_sales_json.py --bikesales <this file> "
+                     "--template data/secured/sales.json --out data/secured/sales.json"),
         })
 
     # --- on-hand side-car: same for both domains ----------------------------

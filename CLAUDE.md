@@ -53,9 +53,10 @@ profiles) loads at runtime from the secured data source, never from `app/public/
 
 `Refresh Dashboard.command` -> `pipeline/sales-extract/pipeline_app.py` -> pipeline.py
 promotes feeds into the V3 folder (`destinations.py` resolves it; never "Cowork 1").
-Known gap: bikes are promoted to `data/secured/bikesales.json`, but the app reads
-`data/secured/sales.json`; nothing converts one to the other, while the header shows
-`data_freshness.json`'s latest month. See the first open issue/PR.
+Bikes: once the legacy->PY27 bridge is clear, the pipeline places `bikesales.json`
+and rebuilds `sales.json` from it (`pipeline/sales-extract/build_sales_json.py`;
+trailing window = the current sales.json's month count, 13 today). The header flags
+"bikes shown through <month>" whenever sales.json lags the freshness stamp.
 
 ## Hosting direction
 

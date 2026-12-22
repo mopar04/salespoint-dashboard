@@ -79,7 +79,7 @@ export function AppShell() {
               {db.meta?.source === 'local' ? 'Live data' : 'Sample data'}
             </Badge>
             </div>
-            <FreshnessLine freshness={db.freshness} />
+            <FreshnessLine freshness={db.freshness} salesMonths={db.salesMonths} />
           </div>
           <div className="flex items-center gap-2">
             <Button size="sm" onClick={loadRoster} title="Reload roster + sales from data/secured/">
@@ -108,8 +108,14 @@ export function AppShell() {
 /** Data-freshness stamp: how current the loaded data is, and when it was pulled.
  *  Renders nothing when no stamp is present, so an older data set simply shows
  *  no claim rather than a false one. */
-function FreshnessLine({ freshness }: { freshness?: DataFreshness }) {
+function FreshnessLine({ freshness, salesMonths }: { freshness?: DataFreshness; salesMonths?: string[] }) {
   if (!freshness?.latestMonth && !freshness?.pullDate) return null
+  // The stamp describes what the pipeline extracted; the bike panels show what
+  // sales.json actually holds. Say so when the two disagree instead of letting
+  // the stamp vouch for older numbers.
+  const bikesStamped = freshness.domains?.find((d) => d.domain === 'B')?.latestMonth
+  const bikesLoaded = salesMonths?.length ? salesMonths[salesMonths.length - 1] : undefined
+  const bikesBehind = !!bikesStamped && !!bikesLoaded && bikesStamped !== bikesLoaded
   const pulled = freshness.pullDate
     ? new Date(freshness.pullDate + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
     : null
@@ -123,6 +129,9 @@ function FreshnessLine({ freshness }: { freshness?: DataFreshness }) {
         Data updated up to <strong className="font-semibold text-gray-600">{freshness.latestMonth ?? 'unknown'}</strong>
         {pulled && <> as of data pull on <strong className="font-semibold text-gray-600">{pulled}</strong></>}
       </span>
+      {bikesBehind && (
+        <span className="rounded bg-amber-50 px-1 text-amber-700" title={`The latest extract runs through ${bikesStamped}, but the bike figures on screen (sales.json) end at ${bikesLoaded}. Re-run the refresh to rebuild sales.json.`}>bikes shown through {bikesLoaded}</span>
+      )}
       {freshness.mixedLatestMonths && (
         <span className="rounded bg-amber-50 px-1 text-amber-700" title="Bikes and Equipment are current through different months">mixed months</span>
       )}
