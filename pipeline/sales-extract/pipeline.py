@@ -207,9 +207,11 @@ def classify_file(path):
     # (a CA+MX file looks CA-only if you stop after the first 40k rows).
     lines = Counter()
     markets = Counter()
+    channels = Counter()
     scanned = 0
     try:
         size = info["size"]
+        order = sx.read_order(path)
         with sx.open_source(path) as fh:
             fh.readline()
 
@@ -222,10 +224,17 @@ def classify_file(path):
                     line = fh.readline()
                     if not line:
                         return
-                    parts = line.rstrip("\r\n").split("\t")
+                    source = line.rstrip("\r\n").split("\t")
+                    parts = sx.contract_row(source, order)
                     if len(parts) < sx.FIRST_MONTH_COL:
                         continue
                     if sx.is_total_row(parts):
+                        continue
+                    if sx.other_channel(source, order):
+                        channels[sx.other_channel(source, order)] += 1
+                        n += 1
+                        if n >= limit:
+                            return
                         continue
                     lines[parts[5].strip()] += 1
                     markets[parts[0].strip()] += 1
@@ -270,20 +279,24 @@ def classify_file(path):
     if minority:
         info["note"] = (f"{minority:,} off-domain rows present — they will be "
                         "excluded automatically.")
+    if channels:
+        info["note"] = " ".join(filter(None, [info["note"], (
+            "Left out, not independent retailers: "
+            + ", ".join(sorted(c.title() for c in channels)) + ".")]))
     return info
 
 
 def classify_folder(folder):
     """Classify every file in a dropped folder.
 
-    Notes, Excel lock files and schema samples ("format reference") are
+    Notes, zip bundles, Excel lock files and schema samples ("format reference") are
     skipped: the shared Sales Data folder documents that they are ignored.
     """
     out = []
     for entry in sorted(os.listdir(folder)):
         p = os.path.join(folder, entry)
         low = entry.lower()
-        if (entry.startswith((".", "~$")) or low.endswith(".md")
+        if (entry.startswith((".", "~$")) or low.endswith((".md", ".zip"))
                 or "format reference" in low):
             continue
         if os.path.isfile(p):

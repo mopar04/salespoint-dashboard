@@ -260,9 +260,15 @@ CALENDAR_FILE_NAME = "NPI and Promo Calendar.xlsx"
 #
 # A Finder alias to this folder works for dragging files in, but code can't
 # follow one: an alias is a small file, not a folder. Always use the real path.
+#
+# The real folder sits at the top of OneDrive, OUTSIDE Cowork. Cowork holds an
+# older copy with the same name (October 2026 exports only). It is deliberately
+# not a fallback for exports: reading it would refresh from stale data silently.
 
 SALES_DATA_FOLDER_NAME = "1 - Sales Data (linked to Refresh Dashboard App)"
 AUTOMATION_FOLDER = os.path.join(
+    "Library", "CloudStorage", "OneDrive-*", "Retailer Analysis Automation")
+COWORK_AUTOMATION_COPY = os.path.join(
     "Library", "CloudStorage", "OneDrive-*", "Cowork",
     "Retailer Analysis and Compliance", "imported",
     "Retailer Analysis Automation")
@@ -300,6 +306,8 @@ def find_npi_calendar():
     home = os.path.expanduser("~")
     patterns = [
         os.path.join(home, AUTOMATION_FOLDER, "2 - Reference Files",
+                     CALENDAR_FILE_NAME),
+        os.path.join(home, COWORK_AUTOMATION_COPY, "2 - Reference Files",
                      CALENDAR_FILE_NAME),
         os.path.join(home, "Library", "CloudStorage", "OneDrive-*",
                      "Documents", "Retailer Analysis Master Prompt",
