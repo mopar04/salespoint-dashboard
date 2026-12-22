@@ -45,6 +45,12 @@ One-time setup from an older V3 copy whose index.html still embeds APPDATA:
 `node tools/migrate-prebook-data.mjs --from "<old V3 root>" [--data-dir <root>]`
 (copies byte-for-byte and checks sha256; prints hashes and counts only).
 
+Raw exports: one shared folder feeds the refresh and Zac's other tools (PO decision, Dec 22):
+Cowork `Retailer Analysis and Compliance/imported/Retailer Analysis Automation/
+1 - Sales Data (linked to Refresh Dashboard App)`. Resolved by `destinations.find_exports_folder()`
+(`$SALESPOINT_EXPORTS_DIR` overrides). Newest pull per domain + markets wins. Zac's Desktop
+"... alias" is a Finder alias to it: fine for drag and drop, but code must use the real path.
+
 ## Non-negotiables (from the Copilot handoff)
 
 - Bikes and Equipment stay separate domains.

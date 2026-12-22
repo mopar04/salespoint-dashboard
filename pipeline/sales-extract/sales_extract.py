@@ -246,7 +246,10 @@ def pull_date_from_filename(path):
                 y = int(y)
                 y = y + 2000 if y < 100 else y
             else:
-                y = datetime.now().year
+                # No year stamped: a pull can't be in the future, so a
+                # "12.20" file read in January belongs to last year.
+                today = datetime.now()
+                y = today.year - ((mo, d) > (today.month, today.day))
             return f"{y:04d}-{mo:02d}-{d:02d}", "filename"
 
     # MMDDYY as a trailing token
@@ -612,6 +615,27 @@ def _last_reported_value(series):
     return None
 
 
+def find_overrides_file():
+    """Where the governed suppressions live.
+
+    They name real retailers, so they are never in git. A copy beside this
+    module wins, then $SALESPOINT_OVERRIDES, then the Cowork original, so a
+    run from a repo clone applies the same approved rules.
+    """
+    import glob
+
+    if os.path.isfile(OVERRIDES_FILE):
+        return OVERRIDES_FILE
+    configured = os.environ.get("SALESPOINT_OVERRIDES")
+    if configured:
+        return os.path.expanduser(configured)
+    hits = sorted(glob.glob(os.path.join(
+        os.path.expanduser("~"), "Library", "CloudStorage", "OneDrive-*",
+        "Cowork", "Data Intake Studio", "tools", "sales-extract",
+        "data_overrides.json")))
+    return hits[0] if hits else OVERRIDES_FILE
+
+
 def load_overrides(path: str = None):
     """Load governed data-quality suppressions.
 
@@ -619,7 +643,7 @@ def load_overrides(path: str = None):
     suppressions — failing open here is correct, because the failure mode of
     a bad parse must be "show the real data", never "silently hide rows".
     """
-    path = path or OVERRIDES_FILE
+    path = path or find_overrides_file()
     try:
         with open(path, encoding="utf-8") as fh:
             raw = json.load(fh)

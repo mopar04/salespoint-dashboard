@@ -274,13 +274,40 @@ def classify_file(path):
 
 
 def classify_folder(folder):
-    """Classify every file in a dropped folder."""
+    """Classify every file in a dropped folder.
+
+    Notes, Excel lock files and schema samples ("format reference") are
+    skipped: the shared Sales Data folder documents that they are ignored.
+    """
     out = []
     for entry in sorted(os.listdir(folder)):
         p = os.path.join(folder, entry)
-        if os.path.isfile(p) and not entry.startswith("."):
+        low = entry.lower()
+        if (entry.startswith((".", "~$")) or low.endswith(".md")
+                or "format reference" in low):
+            continue
+        if os.path.isfile(p):
             out.append(classify_file(p))
     return out
+
+
+def newest_exports(exports):
+    """Split exports into (kept, superseded): newest pull per domain + markets.
+
+    Only files covering exactly the same markets replace each other. Two files
+    with the same pull date, or partly overlapping markets, are all kept so the
+    duplicate check still stops the run instead of picking one silently.
+    """
+    groups = OrderedDict()
+    for c in exports:
+        groups.setdefault((c["domain"], tuple(c["markets"])), []).append(c)
+    kept, superseded = [], []
+    for files in groups.values():
+        dated = [(sx.resolve_pull_date(c["path"])["pullDate"], c) for c in files]
+        newest = max(d for d, _ in dated)
+        for d, c in dated:
+            (kept if d == newest else superseded).append(c)
+    return kept, superseded
 
 
 # ---------------------------------------------------------------------------
@@ -290,6 +317,7 @@ def classify_folder(folder):
 def build_plan(classified):
     """Group classified files into an executable plan."""
     exports = [c for c in classified if c["kind"] == "export" and not c["error"]]
+    exports, superseded = newest_exports(exports)
     refs = {}
     price_lists = []
     for c in classified:
@@ -342,6 +370,7 @@ def build_plan(classified):
         "priceLists": price_lists,
         "problems": problems,
         "issues": issues,
+        "superseded": superseded,
         "allFiles": classified,
         "canRunBridge": "pricelist" in refs and "orderform" in refs,
         "markets": sorted({m for c in exports for m in c["markets"]}),
