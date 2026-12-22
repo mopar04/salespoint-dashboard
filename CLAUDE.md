@@ -20,6 +20,7 @@ source-authority/       PY27 bridge/catalog contracts, Azure + storage contracts
 - Runtime port is **5200** (pinned in vite.config.ts, strictPort). Older docs saying 5190 are stale.
 - Dashboard: http://127.0.0.1:5200/ · PreBook: http://127.0.0.1:5200/prebook/index.html
 - Build check: `cd app && npm run build`. Pipeline tests: `cd pipeline/sales-extract && python -m pytest`.
+- PreBook test (synthetic data): `node app/public/prebook/tests/supply-month-selector.test.mjs`.
 
 ## Data boundary (hard rule)
 
@@ -40,7 +41,8 @@ its data loads at runtime from `<data root>/prebook/` via `/local/prebook/*`:
 `appdata.js` (window.APPDATA), `onhand_feed.js`, `monthly_model_sellthrough_profiles.js`.
 Never put data back into `app/public/`.
 
-Data root = `$SALESPOINT_DATA_DIR` if set, else `../data/secured` (vite.config.ts).
+Data root = `$SALESPOINT_DATA_DIR` if set (shell, or git-ignored `app/.env.local`; see
+`app/.env.example`), else `../data/secured` (vite.config.ts).
 One-time setup from an older V3 copy whose index.html still embeds APPDATA:
 `node tools/migrate-prebook-data.mjs --from "<old V3 root>" [--data-dir <root>]`
 (copies byte-for-byte and checks sha256; prints hashes and counts only).

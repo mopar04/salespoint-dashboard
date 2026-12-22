@@ -14,7 +14,8 @@ the authenticated API in the Azure target).
 | `roster.json` | ❌ **No — git-ignored** | **Real personnel data. Never commit.** |
 
 This whole folder is git-ignored except this README and `*.sample.json`. Point the
-app at a different copy with `SALESPOINT_DATA_DIR=/path/to/secured npm run dev`.
+app at a different copy by setting `SALESPOINT_DATA_DIR` in `app/.env.local` (copy
+`app/.env.example`), or for one run with `SALESPOINT_DATA_DIR=/path/to/secured npm run dev`.
 
 ## Why roster.json is not in the repo
 

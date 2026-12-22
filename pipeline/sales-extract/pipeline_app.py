@@ -199,10 +199,10 @@ if cls:
                        "to its path.")
 
     if not plan["canRunBridge"] and plan["bikes"]:
-        st.warning(
-            "No pricelist / order-form workbooks in the folder, so the bridge "
-            "won't be rebuilt. Bike data will be staged but not promoted — add "
-            "both workbooks to complete the bike path.")
+        st.info(
+            "No pricelist / order-form workbooks in the folder, so the existing "
+            "SKU bridge is kept. Bike data still updates when you promote. Add "
+            "both workbooks only when you want to rebuild the bridge.")
 
 # ---------------------------------------------------------------------------
 # 2 · Run

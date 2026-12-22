@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
@@ -9,7 +9,13 @@ import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 // Runtime data lives outside git. Default is ../data/secured; set SALESPOINT_DATA_DIR
 // to point the app at another copy (OneDrive today, a synced SharePoint library later).
-const securedRoot = path.resolve(process.env.SALESPOINT_DATA_DIR || path.resolve(here, '..', 'data', 'secured'))
+// It can be set in the shell, or once in the git-ignored app/.env.local (see
+// .env.example). The shell wins when both are set.
+const configuredRoot = loadEnv('development', here, 'SALESPOINT_').SALESPOINT_DATA_DIR
+const securedRoot = path.resolve(here, configuredRoot || path.join('..', 'data', 'secured'))
+if (configuredRoot && !fs.existsSync(securedRoot)) {
+  console.warn(`\nSALESPOINT_DATA_DIR points to a folder that does not exist:\n  ${securedRoot}\n`)
+}
 const recordsRoot = path.join(securedRoot, 'Operational Records')
 const csv = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`
 const slug = (value: unknown, fallback: string) => {
