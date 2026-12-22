@@ -10,7 +10,7 @@
 // entities are deliberately avoided: React escapes '&', so an entity written
 // into a string would render as literal text instead of the symbol.
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 export const fmtUsd = (n: number | null | undefined): string => {
   if (n === null || n === undefined) return '—'

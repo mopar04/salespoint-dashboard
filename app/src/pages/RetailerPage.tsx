@@ -209,7 +209,7 @@ export function RetailerPage() {
             scopeKey={[terr.id, terr.code]}
             scopeLabel={terr.code}
             level="retailer"
-            focusAccount={analysisAccount}
+            focusAccount={analysisAccount ?? undefined}
           />
         ) : null}
         <RetailerAnalysis domain="B" account={analysisAccount} retailerName={retailer.name} />

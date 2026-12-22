@@ -8,8 +8,21 @@ const context = { globalThis: {} };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(`${root}/data/supply_month_logic.js`, 'utf8'), context);
 const logic = context.globalThis.PREBOOK_SUPPLY_MONTHS;
-const feed = JSON.parse(fs.readFileSync(`${root}/data/monthly_model_sellthrough_profiles.json`, 'utf8'));
-const catalog = JSON.parse(fs.readFileSync(`${root}/data/py27_catalog_runtime.json`, 'utf8'));
+
+// Synthetic data in the runtime shapes. The real feeds never enter git.
+// Profiles are monthly sell-through, Sep..Aug. Facts are
+// [retailer, model, sellInQty, unused, sellThroughQty].
+const feed = { profiles: { 0: {
+  0: [2, 2, 1, 1, 1, 2, 4, 6, 9, 12, 10, 6],
+  1: [9, 7, 5, 4, 3, 3, 4, 5, 5, 4, 4, 5],
+} } };
+const catalog = { facts: [
+  [0, 0, 60, 0, 56],
+  [0, 1, 50, 0, 58],
+  [0, 2, 24, 0, 24], // no monthly profile: exercises the even-month fallback
+  [0, 3, 10, 0, 0],  // no sell-through: excluded from the baseline
+  [1, 0, 30, 0, 30], // another retailer: excluded
+] };
 
 function annualBaseline(ri) {
   const result = {};
@@ -55,6 +68,9 @@ const optimizeOrder = { ...reupBaseline };
 assert(same(optimizeOrder, reupBaseline), 'Optimize order must initialize from the recomputed horizon baseline');
 const restored = selectedBaseline(retailerIndex, all);
 assert(same(restored, annual), 'reselecting all months must restore the exact original baseline');
+assert.equal(summaryAll.fallbackModels, 1, 'a model with no profile must use the even-month fallback');
+assert.deepEqual(Object.keys(annual), ['0', '1', '2'], 'baseline must cover only this retailer\'s models with sell-through');
+
 console.log(JSON.stringify({
   status: 'pass', retailerIndex, profileSource: reupSummary.source,
   mappedModels: reupSummary.mappedModels, fallbackModels: reupSummary.fallbackModels,

@@ -595,8 +595,7 @@ def run_pipeline(plan, runtime_root, staging_dir, promote=False,
         if not plan["canRunBridge"]:
             st_.status = SKIPPED
             st_.detail = ("No pricelist / order-form workbooks supplied — "
-                          "keeping the existing bridge. Bike promotion stays "
-                          "blocked unless a current bridge already exists.")
+                          "keeping the existing bridge. Bikes still promote.")
             return
         if not plan["bikes"]:
             st_.status = SKIPPED
