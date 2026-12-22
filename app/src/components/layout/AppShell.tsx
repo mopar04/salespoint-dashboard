@@ -5,6 +5,7 @@ import { Bike, Download, Upload, RefreshCw } from 'lucide-react'
 import { dbAtom } from '@/state/atoms'
 import { loadLocalData, type DataFreshness } from '@/lib/localData'
 import { exportJson, exportStoresCsv, parseDbJson, download } from '@/lib/export'
+import { platform } from '@/lib/platform'
 import { SideNav } from '@/components/SideNav'
 import { Button, Badge } from '@/components/ui'
 
@@ -28,7 +29,7 @@ export function AppShell() {
   async function loadRoster() {
     const r = await loadLocalData()
     if (r) setDb(r)
-    else alert('No data/secured/roster.json found. Drop the roster there — see data/secured/SALES_DATA_FORMAT.md.')
+    else alert(platform().noDataMessage)
   }
 
   function onRestore(e: ChangeEvent<HTMLInputElement>) {
@@ -46,10 +47,10 @@ export function AppShell() {
     reader.readAsText(f)
   }
 
-  if (!dataReady) return <div className="flex min-h-screen items-center justify-center bg-[color:var(--color-canvas)] text-sm text-ink-500">Loading secured dashboard data…</div>
+  if (!dataReady) return <div className="flex min-h-[var(--app-height)] items-center justify-center bg-[color:var(--color-canvas)] text-sm text-ink-500">Loading secured dashboard data…</div>
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-[var(--app-height)] overflow-hidden">
       {/* Persistent left-nav tree (dark shell) */}
       <aside className="no-print flex w-72 shrink-0 flex-col bg-ink-900 text-ink-100">
         <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3.5">
@@ -65,7 +66,7 @@ export function AppShell() {
           <SideNav />
         </div>
         <div className="border-t border-white/10 p-3 text-[11px] text-ink-500">
-          {db.meta?.source === 'local' ? 'Live data' : 'Sample data'} · local only
+          {db.meta?.source === 'local' ? 'Live data' : 'Sample data'} · {platform().footnote}
         </div>
       </aside>
 
