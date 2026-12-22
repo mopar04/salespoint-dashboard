@@ -8,6 +8,8 @@
 // fetches and caches. It never derives figures of its own, so what the page
 // shows always matches what the pipeline reconciled.
 
+import { platform } from '@/lib/platform'
+
 export type Domain = 'B' | 'E'
 
 export interface AnalysisIndexRow {
@@ -245,23 +247,14 @@ export interface AnalysisPack {
   transfers?: Transfers
 }
 
-async function fetchJson<T>(url: string): Promise<T | null> {
-  try {
-    const res = await fetch(url, { cache: 'no-store' })
-    if (!res.ok) return null
-    const text = await res.text()
-    return text.trim() ? (JSON.parse(text) as T) : null
-  } catch {
-    return null
-  }
-}
+const fetchJson = <T>(path: string) => platform().dataSource.readJson<T>(path)
 
 let indexPromise: Promise<AnalysisIndex | null> | null = null
 const packCache = new Map<string, AnalysisPack | null>()
 
 /** The compact index for every retailer, loaded once and shared. */
 export function loadAnalysisIndex(): Promise<AnalysisIndex | null> {
-  if (!indexPromise) indexPromise = fetchJson<AnalysisIndex>('/local/analysis/index.json')
+  if (!indexPromise) indexPromise = fetchJson<AnalysisIndex>('analysis/index.json')
   return indexPromise
 }
 
@@ -270,7 +263,7 @@ export function loadAnalysisIndex(): Promise<AnalysisIndex | null> {
 export async function loadAnalysisPack(domain: Domain, account: string): Promise<AnalysisPack | null> {
   const key = `${domain}-${account}`
   if (packCache.has(key)) return packCache.get(key) ?? null
-  const pack = await fetchJson<AnalysisPack>(`/local/analysis/details/${key}.json`)
+  const pack = await fetchJson<AnalysisPack>(`analysis/details/${key}.json`)
   packCache.set(key, pack)
   return pack
 }
@@ -298,7 +291,7 @@ let quadIndex: QuadrantIndex | null | undefined
 export async function loadQuadrantIndex(): Promise<QuadrantIndex | null> {
   if (quadIndex === undefined) {
     quadIndex = await fetchJson<QuadrantIndex>(
-      '/local/analysis/quadrant/_index.json')
+      'analysis/quadrant/_index.json')
   }
   return quadIndex ?? null
 }
@@ -353,7 +346,7 @@ export async function loadQuadrant<T extends object>(
     for (const c of candidates) {
       if (!c) continue
       found = await fetchJson<T>(
-        `/local/analysis/quadrant/${c}-${level}-${lens}.json`)
+        `analysis/quadrant/${c}-${level}-${lens}.json`)
       if (found) break
     }
     // Nothing matched by name. Fall back to the manifest and match on the
@@ -383,7 +376,7 @@ export async function loadQuadrant<T extends object>(
           }
         }
         if (match) {
-          found = await fetchJson<T>(`/local/analysis/quadrant/${match}.json`)
+          found = await fetchJson<T>(`analysis/quadrant/${match}.json`)
         }
       }
     }

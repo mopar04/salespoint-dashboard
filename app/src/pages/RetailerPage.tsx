@@ -16,6 +16,7 @@ import { RetailerAnalysis } from '@/components/RetailerAnalysis'
 import { PremiumQuadrantPanel } from '@/components/PremiumQuadrantPanel'
 import { accountForRetailer } from '@/lib/analysisData'
 import { AnalysisHighlights } from '@/components/AnalysisHighlights'
+import { platform } from '@/lib/platform'
 import '@/components/analysis.css'
 import '@/components/quadrant.css'
 import { TrendChart } from '@/components/TrendChart'
@@ -80,9 +81,11 @@ export function RetailerPage() {
     setDb(newDb); await deleteAuditRecord(a.id)
   }
   function launchPrebook() {
-    // Same-domain static module, served by the SalesPoint Vite/Azure Static Web App.
+    const prebookUrl = platform().prebookUrl
+    if (!prebookUrl) return
+    // Same-domain static module next to the dashboard.
     // The query preserves retailer context for the existing PY27 Prebook runtime.
-    const url = new URL('/prebook/index.html', window.location.origin)
+    const url = new URL(prebookUrl, window.location.origin)
     url.searchParams.set('retailerId', retailer!.id)
     url.searchParams.set('accountNumber', retailer!.accountNumber)
     url.searchParams.set('storeId', store.id)
@@ -124,7 +127,7 @@ export function RetailerPage() {
         <div className="no-print flex flex-wrap gap-2">
           <Button size="sm" onClick={() => window.print()}><Printer size={14} /> Print</Button>
           <Button size="sm" onClick={sendToRetail}><Send size={14} /> Send Audit Results to Retail</Button>
-          <Button size="sm" onClick={launchPrebook}><ShoppingCart size={14} /> Build Prebook Order</Button>
+          <Button size="sm" onClick={launchPrebook} disabled={!platform().prebookUrl} title={platform().prebookUrl ? undefined : 'PreBook is not in this pilot version yet'}><ShoppingCart size={14} /> Build Prebook Order</Button>
           <Link to={`/audit/new?store=${store.id}`}><Button size="sm" variant="primary"><Plus size={14} /> New audit</Button></Link>
         </div>
       </div>

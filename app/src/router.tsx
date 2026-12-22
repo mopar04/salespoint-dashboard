@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, createHashRouter } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
 import { NorAmOverviewPage } from './pages/NorAmOverviewPage'
 import { MarketPage } from './pages/MarketPage'
@@ -8,7 +8,7 @@ import { RetailerPage } from './pages/RetailerPage'
 import { NewAuditPage } from './pages/NewAuditPage'
 
 // Market-level jump-offs in the sidebar; tile-based drill-down within pages.
-export const router = createBrowserRouter([
+const routes = [
   {
     path: '/',
     element: <AppShell />,
@@ -21,4 +21,7 @@ export const router = createBrowserRouter([
       { path: 'audit/new', element: <NewAuditPage /> },
     ],
   },
-])
+]
+
+export const createAppRouter = (routing: 'browser' | 'hash') =>
+  routing === 'hash' ? createHashRouter(routes) : createBrowserRouter(routes)

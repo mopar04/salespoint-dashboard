@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "salespoint-dashboard",
+    "id": "8c22e4c2-afc3-45a2-8a12-c211dc55d2a3",
+    "version": "0.1.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": false,
+    "developer": {
+      "name": "Specialized Sales Operations",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "SalesPoint retailer dashboard"
+      },
+      "longDescription": {
+        "default": "Retailer network dashboard with audits and PreBook. Pilot build: sample data only."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "SalesPoint dashboard",
+        "description": "Adds the SalesPoint web part to this site.",
+        "id": "b4a3b269-a06f-4f34-b228-e26539a39b33",
+        "version": "0.1.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/salespoint-dashboard.sppkg"
+  }
+}

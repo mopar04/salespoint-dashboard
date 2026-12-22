@@ -7,6 +7,7 @@ Data Intake Studio pipeline that refreshes its feeds. Product Owner: Zac Weggela
 
 ```
 app/                    React 18 + TS + Vite 6 + Tailwind v4 dashboard; PreBook at app/public/prebook
+sharepoint/             SPFx web part that hosts app/ in SharePoint (pilot; see its README)
 tools/                  build-equipment-feed.mjs (eqsales.json -> equipment/index.json + details/)
 pipeline/sales-extract/ Python refresh pipeline + Streamlit UI (port 8501)
 pipeline/<siblings>/    onhand-extract, legacy-sku-map, bike-sales-build, track-street-sku
@@ -21,6 +22,8 @@ source-authority/       PY27 bridge/catalog contracts, Azure + storage contracts
 - Dashboard: http://127.0.0.1:5200/ · PreBook: http://127.0.0.1:5200/prebook/index.html
 - Build check: `cd app && npm run build`. Pipeline tests: `cd pipeline/sales-extract && python -m pytest`.
 - PreBook test (synthetic data): `node app/public/prebook/tests/supply-month-selector.test.mjs`.
+
+- SharePoint package: `cd sharepoint && npm ci && npm run build && npm test`.
 
 ## Data boundary (hard rule)
 
@@ -40,6 +43,8 @@ PreBook: code lives in git (`app/public/prebook/index.html` is a code-only shell
 its data loads at runtime from `<data root>/prebook/` via `/local/prebook/*`:
 `appdata.js` (window.APPDATA), `onhand_feed.js`, `monthly_model_sellthrough_profiles.js`.
 Never put data back into `app/public/`.
+All feed reads and record saves go through `app/src/lib/dataSource.ts` (chosen per host in
+`platform.ts`); components never call `fetch('/local/...')` themselves.
 
 Data root = `$SALESPOINT_DATA_DIR` if set (shell, or git-ignored `app/.env.local`; see
 `app/.env.example`), else `../data/secured` (vite.config.ts).
@@ -64,7 +69,8 @@ read by name; from Nov 2026 the exports add Channel, and only INDEPENDENT RETAIL
 - Treat PreBook `APPDATA` contents as opaque: never edit its values or shape. Relocating it
   byte-for-byte from index.html into a runtime feed file is approved by the Product Owner (Dec 18).
 - `/local/records/*` endpoints in vite.config.ts are dev adapters, not an API design.
-- No production migration code (Azure/SharePoint) until the Product Owner approves the plan.
+- No Azure migration code until the Product Owner approves it. SharePoint work follows the
+  approved pilot steps below; real data goes on a site only once its access is restricted.
 
 ## Refresh flow (current)
 
@@ -79,9 +85,13 @@ Dec 22); ties and unknown numbers stay put. The header flags
 
 ## Hosting direction
 
-SPFx web part front end on SharePoint + Entra-authenticated API on Azure SQL + Blob
-(see source-authority and azure-migration notes). Sales/equipment feeds stay static,
-prebuilt files. Do not put sales data in SharePoint lists (5,000-item view threshold).
+SharePoint-only pilot, approved by the Product Owner Dec 22, 2026: SPFx web part, feeds in
+a read-only library, saves in a second library, no Azure. Step 1 (web part on sample data)
+is in `sharepoint/`; next are real feeds, then PreBook and saves, then the pilot group.
+Audience: sales ops and commercial leadership (DMD and up), in restricted libraries on the
+Retail Intelligence site. Azure (Entra-authenticated API, SQL, Blob) may come later as
+another `DataSource`. Sales/equipment feeds stay static, prebuilt files. Do not put sales
+data in SharePoint lists (5,000-item view threshold).
 
 ## Working rules
 

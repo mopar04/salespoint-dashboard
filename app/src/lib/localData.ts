@@ -1,6 +1,7 @@
 // Local-first V1 record repository. Legacy audits.json/audit-photos.json are read
 // only as compatibility fallback; all new audit/evidence writes use Operational Records.
 import { seedDb, type Db, type DataFreshness } from '@/data'
+import { platform } from '@/lib/platform'
 import type { Region, Territory, Retailer, Store, SalesSummary, Audit, EvidenceKind } from '@/types'
 
 interface RosterFile { market?: Db['market']; regions: Region[]; territories: Territory[] }
@@ -11,7 +12,7 @@ export interface RecordHierarchy { market: string; country: string; regionId: st
 export interface PhotoFile { name: string; dataUrl?: string; url?: string; file?: File; kind?: EvidenceKind; mime?: string }
 export interface PhotoEntry { audit: PhotoFile[]; appeal: PhotoFile[] }
 
-async function fetchJson<T>(url: string): Promise<T | null> { try { const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) return null; const text = await res.text(); return text.trim() ? JSON.parse(text) as T : null } catch { return null } }
+const fetchJson = <T>(path: string) => platform().dataSource.readJson<T>(path)
 function clone<T>(x: T): T { return JSON.parse(JSON.stringify(x)) as T }
 function applyRoster(seed: Db, roster: RosterFile): Db {
   const db = clone(seed); if (roster.market) db.market = roster.market; db.regions = roster.regions; db.territories = roster.territories
@@ -30,23 +31,23 @@ function hierarchyFor(db: Db, audit: Audit): RecordHierarchy | null {
 }
 
 export async function loadLocalData(): Promise<Db | null> {
-  const roster = await fetchJson<RosterFile>('/local/roster.json'); if (!roster?.regions || !roster.territories) return null
-  let db = applyRoster(seedDb, roster); const sales = await fetchJson<SalesFile>('/local/sales.json'); if (sales) db = applySales(db, sales)
-  const equipment = await fetchJson<EquipmentIndexFile>('/local/equipment/index.json'); if (equipment?.summaries) db = { ...db, equipmentSales: equipment.summaries, equipmentSalesAggregate: equipment.summaries.network, equipmentSalesMonths: equipment.meta?.months }
-  const records = await fetchJson<Audit[]>('/local/records/audits'); if (records?.length) db.audits = records; else { const legacy = await fetchJson<Audit[]>('/local/audits.json'); if (legacy) db.audits = legacy }
-  const overrides = await fetchJson<Record<string, Partial<Retailer>>>('/local/retailer-overrides.json'); if (overrides) db.retailers = db.retailers.map((r) => overrides[r.id] ? { ...r, ...overrides[r.id] } : r)
-  const freshness = await fetchJson<DataFreshness>('/local/data_freshness.json'); if (freshness) db.freshness = freshness
+  const roster = await fetchJson<RosterFile>('roster.json'); if (!roster?.regions || !roster.territories) return null
+  let db = applyRoster(seedDb, roster); const sales = await fetchJson<SalesFile>('sales.json'); if (sales) db = applySales(db, sales)
+  const equipment = await fetchJson<EquipmentIndexFile>('equipment/index.json'); if (equipment?.summaries) db = { ...db, equipmentSales: equipment.summaries, equipmentSalesAggregate: equipment.summaries.network, equipmentSalesMonths: equipment.meta?.months }
+  const records = await platform().dataSource.listAudits(); if (records?.length) db.audits = records; else { const legacy = await fetchJson<Audit[]>('audits.json'); if (legacy) db.audits = legacy }
+  const overrides = await fetchJson<Record<string, Partial<Retailer>>>('retailer-overrides.json'); if (overrides) db.retailers = db.retailers.map((r) => overrides[r.id] ? { ...r, ...overrides[r.id] } : r)
+  const freshness = await fetchJson<DataFreshness>('data_freshness.json'); if (freshness) db.freshness = freshness
   db.meta = { source: 'local', loadedAt: new Date().toISOString() }; return db
 }
 
-export async function saveAuditRecord(db: Db, audit: Audit): Promise<boolean> { const hierarchy = hierarchyFor(db, audit); if (!hierarchy) return false; try { return (await fetch('/local/records/audits', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audit, hierarchy }) })).ok } catch { return false } }
-export async function deleteAuditRecord(id: string): Promise<boolean> { try { return (await fetch(`/local/records/audits/${encodeURIComponent(id)}`, { method: 'DELETE' })).ok } catch { return false } }
+export async function saveAuditRecord(db: Db, audit: Audit): Promise<boolean> { const hierarchy = hierarchyFor(db, audit); if (!hierarchy) return false; return platform().dataSource.saveAudit(audit, hierarchy) }
+export async function deleteAuditRecord(id: string): Promise<boolean> { return platform().dataSource.deleteAudit(id) }
 export async function storeEvidence(db: Db, audit: Audit, file: File, bucket: 'audit' | 'appeal'): Promise<PhotoFile | null> {
   const hierarchy = hierarchyFor(db, audit); if (!hierarchy) return null
-  try { const res = await fetch('/local/records/evidence', { method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream', 'X-Record-Meta': JSON.stringify({ auditId: audit.id, hierarchy, bucket, name: file.name, mime: file.type }) }, body: file }); if (!res.ok) return null; const saved = await res.json() as { url: string }; return { name: file.name, url: saved.url, mime: file.type, kind: file.type.startsWith('image/') ? 'photo' : 'text' } } catch { return null }
+  return platform().dataSource.saveEvidence({ auditId: audit.id, hierarchy, bucket }, file)
 }
-export async function loadPhotos(auditId: string): Promise<PhotoEntry> { const granular = await fetchJson<PhotoEntry>(`/local/records/evidence/${encodeURIComponent(auditId)}/manifest`); if (granular) return granular; const old = await fetchJson<Record<string, PhotoEntry>>('/local/audit-photos.json'); return old?.[auditId] ?? { audit: [], appeal: [] } }
+export async function loadPhotos(auditId: string): Promise<PhotoEntry> { const granular = await platform().dataSource.loadEvidence(auditId); if (granular) return granular; const old = await fetchJson<Record<string, PhotoEntry>>('audit-photos.json'); return old?.[auditId] ?? { audit: [], appeal: [] } }
 // Compatibility exports retained for components not yet calling storeEvidence directly.
 export async function saveAudits(_audits: Audit[]): Promise<boolean> { return true }
 export async function savePhotos(_auditId: string, _entry: PhotoEntry): Promise<boolean> { return true }
-export async function saveRetailerOverride(retailerId: string, fields: Partial<Retailer>): Promise<boolean> { const all = (await fetchJson<Record<string, Partial<Retailer>>>('/local/retailer-overrides.json')) ?? {}; all[retailerId] = { ...all[retailerId], ...fields }; try { return (await fetch('/local/retailer-overrides.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(all, null, 2) })).ok } catch { return false } }
+export async function saveRetailerOverride(retailerId: string, fields: Partial<Retailer>): Promise<boolean> { const all = (await fetchJson<Record<string, Partial<Retailer>>>('retailer-overrides.json')) ?? {}; all[retailerId] = { ...all[retailerId], ...fields }; return platform().dataSource.writeJson('retailer-overrides.json', all) }

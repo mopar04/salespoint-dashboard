@@ -28,8 +28,13 @@
   --color-ink-900: #0f172a;
 }
 
+:root, :host { --app-height: 100vh; }
 html, body, #root { height: 100%; }
-body {
+/* .app-root is the dashboard's own root inside the SharePoint web part. */
+:host { display: block; }
+/* Text styles still pass into a shadow root by inheritance, so start clean. */
+.app-root { all: initial; display: block; font-size: 16px; line-height: 1.5; }
+body, .app-root {
   margin: 0;
   background: var(--color-canvas);
   color: var(--color-ink);
