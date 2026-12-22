@@ -187,8 +187,16 @@ if cls:
     st.subheader("Plan")
     for line in pl.describe_plan(plan):
         st.markdown(f"- {line}")
+    for old in plan["superseded"]:
+        st.markdown(f"- Ignoring older pull: {old['name']}")
     for issue in plan["issues"]:
         st.error(issue)
+
+    if plan["bikes"] or plan["equipment"]:
+        if not os.path.isfile(sx.find_overrides_file()):
+            st.warning("data_overrides.json not found, so approved on-hand "
+                       "suppressions won't be applied. Set SALESPOINT_OVERRIDES "
+                       "to its path.")
 
     if not plan["canRunBridge"] and plan["bikes"]:
         st.warning(

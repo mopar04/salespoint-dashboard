@@ -252,12 +252,39 @@ CALENDAR_FILE_NAME = "NPI and Promo Calendar.xlsx"
 # ---------------------------------------------------------------------------
 # Where this month's raw exports land
 # ---------------------------------------------------------------------------
-# A fixed staging folder outside OneDrive: these files are large, regenerable,
-# and read once, so syncing them costs a lot and buys nothing. Files are never
-# pulled automatically — you press Push files when the folder is complete, so
-# a half-populated drop can't be processed by accident.
+# One shared folder feeds the dashboard and the other consumers of sales data
+# (Product Owner decision, Dec 2026), so exports are dropped once. Old pulls may
+# stay in it; the newest one per domain and market set wins (pipeline.build_plan).
+# Files are never pulled automatically — you press Push files when the folder is
+# complete, so a half-populated drop can't be processed by accident.
+#
+# A Finder alias to this folder works for dragging files in, but code can't
+# follow one: an alias is a small file, not a folder. Always use the real path.
 
-DROP_FOLDER_DEFAULT = os.path.expanduser("~/Desktop/Refresh Drop")
+SALES_DATA_FOLDER_NAME = "1 - Sales Data (linked to Refresh Dashboard App)"
+AUTOMATION_FOLDER = os.path.join(
+    "Library", "CloudStorage", "OneDrive-*", "Cowork",
+    "Retailer Analysis and Compliance", "imported",
+    "Retailer Analysis Automation")
+
+
+def find_exports_folder():
+    """$SALESPOINT_EXPORTS_DIR, else the shared Sales Data folder, else the
+    old Desktop drop folder."""
+    import glob
+
+    configured = os.environ.get("SALESPOINT_EXPORTS_DIR")
+    if configured:
+        return os.path.expanduser(configured)
+    home = os.path.expanduser("~")
+    for hit in sorted(glob.glob(os.path.join(home, AUTOMATION_FOLDER))):
+        folder = os.path.join(hit, SALES_DATA_FOLDER_NAME)
+        if os.path.isdir(folder):
+            return folder
+    return os.path.join(home, "Desktop", "Refresh Drop")
+
+
+DROP_FOLDER_DEFAULT = find_exports_folder()
 
 
 def find_npi_calendar():
@@ -272,6 +299,8 @@ def find_npi_calendar():
 
     home = os.path.expanduser("~")
     patterns = [
+        os.path.join(home, AUTOMATION_FOLDER, "2 - Reference Files",
+                     CALENDAR_FILE_NAME),
         os.path.join(home, "Library", "CloudStorage", "OneDrive-*",
                      "Documents", "Retailer Analysis Master Prompt",
                      CALENDAR_FILE_NAME),
