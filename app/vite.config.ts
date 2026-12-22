@@ -142,7 +142,8 @@ function securedLocalData(): Plugin {
       }
       if (name === 'records/evidence' && req.method === 'POST') {
         const meta = JSON.parse(String(req.headers['x-record-meta'] ?? '{}')) as { auditId: string; hierarchy: Hierarchy; bucket?: 'audit' | 'appeal'; name?: string; mime?: string }
-        const dir = auditRecordDir(meta.hierarchy, { id: meta.auditId }); const bytes = await requestBody(req); const hash = sha(bytes); const ext = (meta.name?.match(/\.[A-Za-z0-9]{1,8}$/)?.[0] ?? (meta.mime === 'image/png' ? '.png' : '.bin')).toLowerCase(); const fileName = `${hash}${ext}`
+        // Evidence belongs beside its audit, which is filed under the audit's own month.
+        const dir = findAuditDirs().find((item) => path.basename(item) === `audit_${safeId(meta.auditId, '')}`) ?? auditRecordDir(meta.hierarchy, { id: meta.auditId }); const bytes = await requestBody(req); const hash = sha(bytes); const ext = (meta.name?.match(/\.[A-Za-z0-9]{1,8}$/)?.[0] ?? (meta.mime === 'image/png' ? '.png' : '.bin')).toLowerCase(); const fileName = `${hash}${ext}`
         fs.mkdirSync(path.join(dir, 'evidence'), { recursive: true }); writeAtomic(path.join(dir, 'evidence', fileName), bytes)
         const manifestFile = path.join(dir, 'evidence-manifest.json'); const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : { audit: [], appeal: [] }; const bucket = meta.bucket === 'appeal' ? 'appeal' : 'audit'
         if (!manifest[bucket].some((item: { sha256: string }) => item.sha256 === hash)) manifest[bucket].push({ sha256: hash, file: fileName, name: meta.name ?? fileName, mime: meta.mime ?? 'application/octet-stream', bytes: bytes.length, url: `/local/records/evidence/${encodeURIComponent(meta.auditId)}/${encodeURIComponent(fileName)}` })
